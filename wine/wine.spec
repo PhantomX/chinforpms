@@ -48,7 +48,7 @@
 %global with_debug 0
 %global winegecko 2.47.4
 %global winemono  11.3.0
-%global winevulkan 1.4.363
+%global winevulkan 1.4.369
 %global opencl    1
 
 %global winecapstone 5.0.9
@@ -78,7 +78,7 @@
 # build with staging-patches, see:  https://wine-staging.com/
 # 1 to enable; 0 to disable.
 %global wine_staging 1
-%global wine_stagingver 11.22
+%global wine_stagingver 11.23
 %global wine_stg_url https://gitlab.winehq.org/wine/wine-staging
 %if 0%(echo %{wine_stagingver} | grep -q \\. ; echo $?) == 0
 %global strel v
@@ -89,7 +89,7 @@
 %global ge_id 0fdd9b74b7fad38fb1c483d74efc738bb02c9e59
 %global ge_url https://github.com/GloriousEggroll/proton-ge-custom/raw/%{ge_id}/patches
 
-%global tkg_id 52f7004f7b95c0d9565b7ce051f5445166ef4ff2
+%global tkg_id 37259617863cd2f4d1dcba67b67c68fb18049e09
 %global tkg_url https://github.com/Frogging-Family/wine-tkg-git/raw/%{tkg_id}/wine-tkg-git/wine-tkg-patches
 %global tkg_cid a6a468420c0df18d51342ac6864ecd3f99f7011e
 %global tkg_curl https://github.com/Frogging-Family/community-patches/raw/%{tkg_cid}/wine-tkg-git
@@ -126,7 +126,7 @@
 
 Name:           wine
 # If rc, use "~" instead "-", as ~rc1
-Version:        11.22
+Version:        11.23
 Release:        100%{?dist}
 Summary:        A compatibility layer for windows applications
 
@@ -2480,6 +2480,9 @@ fi
 
 
 %changelog
+* Sat Nov 28 2026 Phantom X <megaphantomx at hotmail dot com> - 3:11.23-100
+- 11.23
+
 * Sun Nov 15 2026 Phantom X <megaphantomx at hotmail dot com> - 3:11.22-100
 - 11.22
 

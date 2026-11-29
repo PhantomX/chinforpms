@@ -26,7 +26,7 @@ BuildArch:      noarch
 %bcond snapshot 0
 
 %bcond debug 0
-%bcond gplasync 0
+%bcond gplasync 1
 %bcond spirv 0
 %bcond vulkan 1
 
@@ -40,11 +40,11 @@ BuildArch:      noarch
 %global shortcommit6 %(c=%{commit6}; echo ${c:0:7})
 %global srcname6 Vulkan-Headers
 
-%global commit7 275e6459c7ab1ddd4b125f28d0440716e4888078
+%global commit7 e31831929007a7b46c4150a43597a2ba73d0db76
 %global shortcommit7 %(c=%{commit7}; echo ${c:0:7})
 %global srcname7 libdisplay-info
 
-%global commit8 bf14419e5fa7eacb817b7b632f03cb61d61bbad7
+%global commit8 43d274a81abd3196725b2e6f9d0e9145f7e6d4d3
 %global shortcommit8 %(c=%{commit8}; echo ${c:0:7})
 %global srcname8 dxbc-spirv
 
@@ -60,7 +60,7 @@ BuildArch:      noarch
 %if %{with snapshot}
 %global gplasync_ver master
 %else
-%global gplasync_ver 3.0-1
+%global gplasync_ver 3.1.1-1
 %endif
 
 %global winecommonver 7.1
@@ -76,8 +76,8 @@ BuildArch:      noarch
 %global valve_url https://github.com/ValveSoftware/dxvk
 
 Name:           wine-%{pkgname}
-Version:        3.1.1
-Release:        101%{?dist}
+Version:        3.2
+Release:        100%{?dist}
 Epoch:          1
 Summary:        Vulkan-based D3D8, D3D9, D3D10 and D3D11 implementation for Linux / Wine
 
@@ -108,7 +108,7 @@ Source5:        %{kg_url}/%{srcname5}/archive/%{commit5}/%{srcname5}-%{shortcomm
 %if %{without vulkan}
 Source6:        %{kg_url}/%{srcname6}/archive/%{commit6}/%{srcname6}-%{shortcommit6}.tar.gz
 %endif
-Source7:        https://gitlab.freedesktop.org/JoshuaAshton/%{srcname7}/-/archive/%{commit7}/%{srcname7}-%{shortcommit7}.tar.gz
+Source7:        https://github.com/doitsujin/%{srcname7}/archive/%{commit7}/%{srcname7}-%{shortcommit7}.tar.gz
 Source8:        https://github.com/doitsujin/%{srcname8}/archive/%{commit8}/%{srcname8}-%{shortcommit8}.tar.gz
 
 ExclusiveArch:  %{ix86} x86_64
@@ -311,6 +311,9 @@ install -pm0755 wine%{pkgname}cfg %{buildroot}%{_bindir}/
 
 
 %changelog
+* Thu Nov 26 2026 Phantom X <megaphantomx at hotmail dot com> - 1:3.2-100
+- 3.2
+
 * Mon Sep 21 2026 Phantom X <megaphantomx at hotmail dot com> - 1:3.1.1-101
 - Update script
 

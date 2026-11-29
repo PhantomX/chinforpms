@@ -1,6 +1,6 @@
-%global commit 8e7b8bd32bc676b7e5c6b42fe7d2daca986c4a0d
+%global commit 47d794151b2b64f6aba60304e6480f4f5a2bc24b
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20260910
+%global date 20261011
 %bcond snapshot 1
 
 %if %{with snapshot}
@@ -12,7 +12,7 @@
 
 Name:           libchdr
 Version:        0.3.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Standalone library for reading MAME's CHDv1-v5 formats
 
 License:        BSD-3-Clause AND (Unlicense OR MIT-0)

@@ -47,9 +47,9 @@
 # Enable system yaml-cpp (need -fexceptions support)
 %bcond yamlcpp 0
 
-%global commit aa9ebd2f8643d28e592169fffbb76e379c6d7620
+%global commit 0ca5eb0efe50ec4e8aa07892ab86d57842246eb4
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261023
+%global date 20261125
 %bcond snapshot 1
 
 %global commit10 c8033ce9d039e7f9d134877c363397b3cfe20816
@@ -119,10 +119,11 @@
 %global vc_url  https://github.com/RPCS3
 %global kg_url https://github.com/KhronosGroup
 
+# git rev-list HEAD --count
 %global sbuild %%(echo %{version} | cut -d. -f4)
 
 Name:           rpcs3
-Version:        0.0.43.20387
+Version:        0.0.43.20663
 Release:        1%{?dist}
 Summary:        PS3 emulator/debugger
 

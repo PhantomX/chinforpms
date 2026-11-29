@@ -4,6 +4,7 @@
 %global _build_id_links none
 %global __strip /bin/true
 
+%global appname com.microsoft.VSCode
 %global pkgname code
 %global pkgdistro el8
 
@@ -14,7 +15,7 @@
 %endif
 
 Name:           visual-studio-code
-Version:        1.138.0
+Version:        1.148.0
 Release:        1%{?dist}
 Summary:        Code editing. Redefined.
 
@@ -104,13 +105,13 @@ desktop-file-install \
   --dir %{buildroot}%{_datadir}/applications \
   --set-key=Exec \
   --set-value="%{pkgname} %F" \
-  usr/share/applications/%{pkgname}.desktop
+  usr/share/applications/%{appname}.desktop
 
 desktop-file-install \
   --dir %{buildroot}%{_datadir}/applications \
   --set-key=Exec \
   --set-value="%{pkgname} --open-url %U" \
-  usr/share/applications/%{pkgname}-url-handler.desktop
+  usr/share/applications/%{appname}.UrlHandler.desktop
 
 mkdir -p %{buildroot}%{_datadir}/icons/hicolor/1024x1024/apps
 install -pm0644 usr/share/pixmaps/vscode.png \
@@ -128,7 +129,7 @@ install -pm0644 usr/share/mime/packages/%{pkgname}-workspace.xml \
   %{buildroot}%{_datadir}/mime/packages/
 
 mkdir -p %{buildroot}%{_metainfodir}
-install -pm0644 usr/share/appdata/%{pkgname}.appdata.xml \
+install -pm0644 usr/share/appdata/%{appname}.appdata.xml \
   %{buildroot}%{_metainfodir}/
 
 rm -f %{name}.lang.temp
@@ -146,9 +147,9 @@ grep -v -E 'en_US|lang\(en\)' %{name}.lang.temp > %{name}.lang
 
 
 %check
-desktop-file-validate %{buildroot}%{_datadir}/applications/%{pkgname}.desktop
-desktop-file-validate %{buildroot}%{_datadir}/applications/%{pkgname}-url-handler.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{pkgname}.appdata.xml
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.UrlHandler.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{appname}.appdata.xml
 
 
 %files -f %{name}.lang
@@ -166,15 +167,18 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{pkgname}.app
 %dir %{_libdir}/%{name}/locales
 %{_libdir}/%{name}/locales/en-US*.pak
 %{_libdir}/%{name}/resources
-%{_datadir}/applications/%{pkgname}.desktop
-%{_datadir}/applications/%{pkgname}-url-handler.desktop
+%{_datadir}/applications/%{appname}.desktop
+%{_datadir}/applications/%{appname}.UrlHandler.desktop
 %{_datadir}/icons/hicolor/*/apps/*.*
-%{_metainfodir}/%{pkgname}.appdata.xml
+%{_metainfodir}/%{appname}.appdata.xml
 %{_datadir}/mime/packages/%{pkgname}-workspace.xml
 %{bash_completions_dir}/%{pkgname}
 %{zsh_completions_dir}/_%{pkgname}
 
 %changelog
+* Fri Nov 27 2026 - 1.148.0-1
+- 1.148.0
+
 * Mon Sep 21 2026 - 1.138.0-1
 - 1.138.0
 
