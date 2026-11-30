@@ -1,5 +1,8 @@
 %undefine _cmake_shared_libs
 
+# Use vendor tarball
+%bcond vendor 1
+
 # Telegram Desktop's constants...
 %global appname org.telegram.desktop
 %global binname Telegram
@@ -15,11 +18,16 @@
 %global da_url https://github.com/desktop-app
 %global ltdp_url https://github.com/Layerex/telegram-desktop-patches/raw/%{ltdp_id}
 
+%global vendor_name nova-safe-1.0.0
+%global vendor_hash cafff5b130f4ed051ac22556f338d656
+%global vendor_name2 twidget-0.1.0
+%global vendor_hash2 c414cc7c93ee44c03fa32506abc53300
+
 %bcond bin 0
 
 # Enable or disable build with support...
 # https://github.com/telegramdesktop/tdesktop/issues/23899
-%bcond bundled_fonts 1
+%bcond bundled_fonts 0
 %bcond qt_private 1
 %bcond wayland 1
 %bcond x11 1
@@ -41,7 +49,7 @@
 %global cppgir_ver 47cf94f
 
 Name:           telegram-desktop
-Version:        7.4.5
+Version:        7.4.7
 Release:        100%{?dist}
 Summary:        Telegram Desktop official messaging app
 
@@ -72,9 +80,12 @@ Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-full.
 %if %{with bin}
 Source1:        %{url}/releases/download/v%{version}/tsetup.%{version}.tar.xz
 %endif
+%if %{with vendor}
+# cargo vendor --versioned-dirs && tar --numeric-owner -cvJf ../%%{name}-%%{version}-vendor.tar.xz vendor/
+Source2:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_name}-vendor.tar.xz/%{vendor_hash}/%{vendor_name}-vendor.tar.xz
+Source3:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_name2}-vendor.tar.xz/%{vendor_hash2}/%{vendor_name2}-vendor.tar.xz
+%endif
 Source20:       thunar-sendto-%{binname}.desktop
-
-Patch100:       %{name}-build-fix.patch
 
 # Do not mess input text
 # https://github.com/telegramdesktop/tdesktop/issues/522
@@ -125,6 +136,9 @@ BuildRequires:  cmake(tde2e)
 BuildRequires:  tlottie-devel
 BuildRequires:  wallet-engine-devel
 
+BuildRequires:  cargo
+BuildRequires:  cargo-rpm-macros >= 26
+BuildRequires:  rust-packaging
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -263,6 +277,28 @@ cp %{P:1014} .
 # Unbundling libraries...
 rm -rf Telegram/ThirdParty/{QR,dispatch,expected,fcitx5-qt,fcitx-qt5,hime,hunspell,kcoreaddons,kimageformats,lz4,nimf,plasma-wayland-protocols,range-v3,wayland-protocols,xxHash}
 
+%if %{with vendor}
+pushd Telegram/ThirdParty/nova-safe
+tar xf %{S:2}
+%cargo_prep -v vendor
+popd
+pushd Telegram/ThirdParty/twidget/rust
+tar xf %{S:3}
+%cargo_prep -v vendor
+popd
+%else
+pushd Telegram/ThirdParty/nova-safe
+%cargo_prep
+%generate_buildrequires
+%cargo_generate_buildrequires
+popd
+pushd Telegram/ThirdParty/twidget/rust
+%cargo_prep
+%generate_buildrequires
+%cargo_generate_buildrequires
+popd
+%endif
+
 sed -e 's|DESKTOP_APP_USE_PACKAGED|\0_DISABLED|g' \
   -i cmake/external/gsl/CMakeLists.txt
 
@@ -384,6 +420,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.desktop
 %doc README.md changelog.txt
 %license LICENSE LEGAL
 %{_bindir}/%{binname}
+%{_libexecdir}/TelegramDesktop/TelegramWidgetHelper
 %{_datadir}/applications/%{appname}.desktop
 %{_datadir}/dbus-1/services/%{appname}.service
 %{_datadir}/icons/hicolor/*/apps/*.*
@@ -395,6 +432,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.desktop
 
 
 %changelog
+* Mon Nov 30 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.4.7-100
+- 7.4.7
+
 * Fri Nov 20 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.4.5-100
 - 7.4.5
 

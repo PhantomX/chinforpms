@@ -1,14 +1,14 @@
-From 2f20c4696420fea27d11c1dab5ecdcfc2969b647 Mon Sep 17 00:00:00 2001
+From b2d18e5e8240cfa19b46fe37ad486d9ad4ccbdeb Mon Sep 17 00:00:00 2001
 From: Phantom X <PhantomX@users.noreply.github.com>
 Date: Wed, 1 Apr 2026 18:02:51 -0300
 Subject: [PATCH] Fix ltdp 0005 patch
 
 ---
- ltdp-0005-Option-to-disable-stories.patch | 62 +++++++++++------------
- 1 file changed, 31 insertions(+), 31 deletions(-)
+ ltdp-0005-Option-to-disable-stories.patch | 64 +++++++++++------------
+ 1 file changed, 32 insertions(+), 32 deletions(-)
 
 diff --git a/ltdp-0005-Option-to-disable-stories.patch b/ltdp-0005-Option-to-disable-stories.patch
-index 665f5d3..44d5f53 100644
+index 665f5d3..eac3d8c 100644
 --- a/ltdp-0005-Option-to-disable-stories.patch
 +++ b/ltdp-0005-Option-to-disable-stories.patch
 @@ -5,16 +5,16 @@ index 0d9671f..f77cf4e 100644
@@ -20,13 +20,12 @@ index 665f5d3..44d5f53 100644
  +#include "api/api_report.h"
  +#include "base/options.h"
 - #include "base/unixtime.h"
-- #include "apiwrap.h"
+  #include "apiwrap.h"
 - #include "core/application.h"
 -@@ -47,6 +49,13 @@ constexpr auto kPollingViewsPerPage = Story::kRecentViewersMax;
 -
-+ #include "data/data_story_edit_sources.h"
-+ #include "data/data_story_drafts.h"
 + #include "base/const_string.h"
++ #include "base/unixtime.h"
 +@@ -49,6 +51,13 @@ constexpr auto kPollingViewsPerPage = Story::kRecentViewersMax;
 + 
   using UpdateFlag = StoryUpdate::Flag;
@@ -98,12 +97,12 @@ index 665f5d3..44d5f53 100644
  +++ b/Telegram/SourceFiles/settings/settings_experimental.cpp
  @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 - #include "core/application.h"
-  #include "core/launcher.h"
-+ #include "core/sandbox.h"
+- #include "core/launcher.h"
++ #include "boxes/moderate_messages_box.h"
++ #include "chat_helpers/stickers_list_widget.h"
   #include "chat_helpers/tabbed_panel.h"
  +#include "data/data_stories.h"
-+ #include "dialogs/dialogs_entry.h"
-  #include "dialogs/dialogs_widget.h"
+- #include "dialogs/dialogs_widget.h"
 - #include "info/profile/info_profile_actions.h"
 - #include "lang/lang_keys.h"
 -@@ -140,6 +141,7 @@ void SetupExperimental(
@@ -114,7 +113,9 @@ index 665f5d3..44d5f53 100644
 - 	addToggle(ChatHelpers::kOptionTabbedPanelShowOnClick);
 - 	addToggle(Dialogs::kOptionForumHideChatsList);
 - 	addToggle(Core::kOptionFractionalScalingEnabled);
-+ #include "dialogs/ui/dialogs_layout.h"
++ #include "core/application.h"
++ #include "core/launcher.h"
++ #include "core/sandbox.h"
 +@@ -203,6 +204,7 @@ void SetupExperimental(
 + 		{
 + 			u"Chats"_q,

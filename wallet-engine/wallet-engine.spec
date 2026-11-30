@@ -12,7 +12,7 @@
 
 Name:           wallet-engine
 Version:        0.0.7
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Rust library for drawing Lottie animations
 
 URL:            https://github.com/i582/%{name}
@@ -26,7 +26,7 @@ Source2:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/ch
 %endif
 
 Patch0:         %{url}/commit/e59e0d89d7ee90c388bf36e3334c5b276f396697.patch#/%{name}-gh-e59e0d8.patch
-Patch1:         https://github.com/desktop-app/patches/raw/aec474953ff7ee9b6e4cd9b8658288ea86d124f3/wallet-engine.patch#/%{name}-gh-desktop-app-wallet-engine.patch
+Patch1:         https://github.com/desktop-app/patches/raw/75138602fbfd1bd00e123767960657e84c8b13d4/wallet-engine.patch#/%{name}-gh-desktop-app-wallet-engine.patch
 
 ExclusiveArch:  %{rust_arches}
 
@@ -410,6 +410,9 @@ install -pm0644 bindings/cpp-experimental/wallet_engine*.{c,h}pp %{buildroot}%{_
 
 
 %changelog
+* Sun Nov 29 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.7-2
+- Update desktop-app patch
+
 * Sun Oct 11 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.7-1
 - Initial spec
 
