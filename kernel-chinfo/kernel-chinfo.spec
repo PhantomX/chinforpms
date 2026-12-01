@@ -203,7 +203,7 @@ Summary: The Linux kernel
 %global released_kernel 1
 
 # define buildid .local
-%define specrpmversion 7.3.6
+%define specrpmversion 7.3.7
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
 %define baserelease 500
@@ -1378,6 +1378,8 @@ Patch7059:  %{pf_url}/43ee6e28b9664ff811815654aa8805a307819120.patch%{pf_antibot
 Patch7060:  %{pf_url}/2fc8cc15ba6066937a6d11fd6d9b0c38a060acaf.patch%{pf_antibot}#/pf-cb-2fc8cc1.patch
 Patch7061:  %{pf_url}/e9de1b2d62be735138eeace5a077e7a338656920.patch%{pf_antibot}#/pf-cb-e9de1b2.patch
 Patch7062:  %{pf_url}/a2432bcd8b59ee246e9c6be0144cd99ebaee8095.patch%{pf_antibot}#/pf-cb-a2432bc.patch
+Patch7063:  0001-pf-18b1996-fixup-1.patch
+Patch7064:  0001-pf-18b1996-fixup-2.patch
 # zstd (7070)
 Patch7070:  %{pf_url}/5e061cb76f27bfd87dc161209733b751e376f8ac.patch%{pf_antibot}#/pf-cb-5e061cb.patch
 Patch7071:  %{pf_url}/0fa6cca9cb97aadcf253751e330b679c03138b31.patch%{pf_antibot}#/pf-cb-0fa6cca.patch
@@ -2335,7 +2337,9 @@ ApplyPatch %{PATCH7054}
 ApplyPatch %{PATCH7055}
 ApplyPatch %{PATCH7056}
 ApplyPatch %{PATCH7057}
+ApplyPatch %{PATCH7063}
 ApplyPatch %{PATCH7058}
+ApplyPatch %{PATCH7064}
 ApplyPatch %{PATCH7059}
 ApplyPatch %{PATCH7060}
 ApplyPatch %{PATCH7061}
@@ -5199,6 +5203,9 @@ fi\
 #
 #
 %changelog
+* Mon Nov 30 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.7-500.chinfo
+- 7.3.7
+
 * Mon Nov 23 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.6-500.chinfo
 - 7.3.6
 

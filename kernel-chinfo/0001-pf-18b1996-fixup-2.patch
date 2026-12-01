@@ -1,0 +1,24 @@
+From d97116f5bfdb3532580c7fee2e30663247fb59d0 Mon Sep 17 00:00:00 2001
+From: Phantom X <PhantomX@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 17:52:44 -0300
+Subject: [PATCH] pf 18b1996 fixup 2
+
+---
+ net/ipv4/tcp.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index f9c5f3f..8c25d16 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -3495,6 +3495,7 @@ int tcp_disconnect(struct sock *sk, int flags)
+ 	tp->rx_opt.dsack = 0;
+ 	tp->rx_opt.num_sacks = 0;
+ 	tp->rcv_ooopack = 0;
++	tp->rcv_collapse_credit = 0;
+ 	tp->fast_ack_mode = 0;
+ 
+ 
+-- 
+2.56.1
+
