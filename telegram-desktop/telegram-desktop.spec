@@ -289,13 +289,9 @@ popd
 %else
 pushd Telegram/ThirdParty/nova-safe
 %cargo_prep
-%generate_buildrequires
-%cargo_generate_buildrequires
 popd
 pushd Telegram/ThirdParty/twidget/rust
 %cargo_prep
-%generate_buildrequires
-%cargo_generate_buildrequires
 popd
 %endif
 

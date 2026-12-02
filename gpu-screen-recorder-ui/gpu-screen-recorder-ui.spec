@@ -1,7 +1,7 @@
 %global vc_url  https://git.dec05eba.com/%{name}
 
 Name:           gpu-screen-recorder-ui
-Version:        1.15.1
+Version:        2.0.1
 Release:        1%{dist}
 Summary:        A fullscreen overlay UI for GPU Screen Recorder
 
@@ -21,6 +21,15 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(xcomposite)
 BuildRequires:  pkgconfig(xfixes)
 BuildRequires:  pkgconfig(xi)
+# gsr-video-player'
+BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavfilter)
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavutil)
+BuildRequires:  pkgconfig(libswresample)
+BuildRequires:  pkgconfig(libva)
+BuildRequires:  pkgconfig(opengl)
 # mglpp
 BuildRequires:  pkgconfig(libglvnd)
 BuildRequires:  pkgconfig(pangoft2)
@@ -48,7 +57,7 @@ the style of ShadowPlay.
 %prep
 %autosetup -c -p1
 
-cp -p depends/mglpp/depends/mgl/LICENSE LICENSE.mglpp
+sed -e '/licenses_path/d' -i meson.build
 
 rm -rf fonts
 sed \
@@ -74,15 +83,20 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/gpu-screen-recorder.d
 
 
 %files
-%license LICENSE LICENSE.mglpp
+%license LICENSE
+%license external_licenses/LICENSE-*
 %doc README.md
 %caps(cap_setuid+ep) %{_bindir}/gsr-global-hotkeys
 %{_bindir}/gsr-game-tracker
-%{_bindir}/gsr-gnome-helper
-%{_bindir}/gsr-kwin-helper
 %{_bindir}/gsr-ui
 %{_bindir}/gsr-ui-cli
 %{_bindir}/gsr-wayland-bridge
+%{_libexecdir}/gsr-ui/gsr-gnome-helper
+%{_libexecdir}/gsr-ui/gsr-kwin-helper
+%{_libexecdir}/gsr-ui/gsr-video-editor
+%{_libexecdir}/gsr-ui/gsr-video-metadata
+%{_libexecdir}/gsr-ui/gsr-video-player
+%{_libexecdir}/gsr-ui/gsr-video-thumbnailer
 %{_datadir}/gsr-ui
 %{_datadir}/applications/gpu-screen-recorder.desktop
 %{_datadir}/icons/hicolor/*/*/gpu-screen-recorder.*
@@ -90,6 +104,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/gpu-screen-recorder.d
 
 
 %changelog
+* Wed Dec 02 2026 Phantom X <megaphantomx at hotmail dot com> - 2.0.1-1
+- 2.0.1
+
 * Thu Nov 05 2026 Phantom X <megaphantomx at hotmail dot com> - 1.15.1-1
 - 1.15.1
 

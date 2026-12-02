@@ -399,7 +399,7 @@ Obsoletes: sgabios-bin <= 1:0.20180715git-10.fc38
 Summary:        QEMU is a FAST! processor emulator
 Name:           qemu
 # If rc, use "~" instead "-", as ~rc1
-Version:        11.1.3
+Version:        11.1.4
 Release:        100%{?dist}
 Epoch:          2
 
@@ -3292,6 +3292,9 @@ popd
 
 
 %changelog
+* Tue Dec 01 2026 Phantom X <megaphantomx at hotmail dot com> - 2:11.1.4-100
+- 11.1.4
+
 * Fri Oct 30 2026 Phantom X <megaphantomx at hotmail dot com> - 2:11.1.3-100
 - 11.1.3
 

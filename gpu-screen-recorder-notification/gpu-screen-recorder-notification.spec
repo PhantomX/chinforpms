@@ -1,7 +1,7 @@
 %global vc_url  https://git.dec05eba.com/%{name}
 
 Name:           gpu-screen-recorder-notification
-Version:        1.3.9
+Version:        1.3.11
 Release:        1%{dist}
 Summary:        A notification in the style of ShadowPlay
 
@@ -37,7 +37,7 @@ GPU Screen Recorder Notification is a notification in the style of ShadowPlay.
 %prep
 %autosetup -c -p1
 
-cp -p depends/mglpp/depends/mgl/LICENSE LICENSE.mglpp
+sed -e '/licenses_path/d' -i meson.build
 
 
 %build
@@ -53,13 +53,17 @@ cp -p depends/mglpp/depends/mgl/LICENSE LICENSE.mglpp
 %meson_test
 
 %files
-%license LICENSE LICENSE.mglpp
+%license LICENSE
+%license external_licenses/LICENSE-*
 %doc README.md
 %{_bindir}/gsr-notify
 %{_datadir}/gsr-notify
 
 
 %changelog
+* Wed Dec 02 2026 Phantom X <megaphantomx at hotmail dot com> - 1.3.11-1
+- 1.3.11
+
 * Thu Nov 05 2026 Phantom X <megaphantomx at hotmail dot com> - 1.3.9-1
 - 1.3.9
 

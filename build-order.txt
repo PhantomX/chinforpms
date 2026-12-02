@@ -287,6 +287,7 @@ restricted-ssh-commands
 -retext
 rmg
 rust-u4pak
+rustconn
 -SDL1
 -sdl12-compat
 -sdl2-controllermap

@@ -1,11 +1,11 @@
 %global vc_url  https://git.dec05eba.com/%{name}
 
 Name:           gpu-screen-recorder
-Version:        6.1.7
+Version:        6.2.1
 Release:        1%{dist}
 Summary:        A shadowplay-like screen recorder
 
-License:        GPL-3.0-or-later
+License:        GPL-3.0-or-later AND MIT
 URL:            %{vc_url}/about
 
 Source0:        https://dec05eba.com/snapshot/%{name}.git.%{version}.tar.gz
@@ -58,6 +58,8 @@ Development files for %{name} plugins.
 %prep
 %autosetup -c -p1
 
+sed -e '/share\/licenses/d' -i meson.build
+
 %build
 %meson \
   -Dcapabilities=false \
@@ -75,6 +77,7 @@ Development files for %{name} plugins.
 
 %files
 %license LICENSE
+%license external_licenses/LICENSE-*
 %doc README.md
 %{_bindir}/gpu-screen-recorder
 %{_bindir}/gsr-cli
@@ -89,6 +92,9 @@ Development files for %{name} plugins.
 
 
 %changelog
+* Wed Dec 02 2026 Phantom X <megaphantomx at hotmail dot com> - 6.2.1-1
+- 6.2.1
+
 * Thu Nov 05 2026 Phantom X <megaphantomx at hotmail dot com> - 6.1.7-1
 - 6.1.7
 
