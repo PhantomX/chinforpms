@@ -117,7 +117,7 @@ index 6037cb6..341274d 100644
  -	return (_history && !_history->peer->allowsForwarding())
 --		|| (_message && _message->forbidsSaving());
 +-		|| (_message && _message->forbidsSaving())
-+-		|| (_history && _screenshotProtected);
++-		|| _screenshotProtected;
  +	return false;
   }
 -

@@ -19,9 +19,9 @@
 %global ltdp_url https://github.com/Layerex/telegram-desktop-patches/raw/%{ltdp_id}
 
 %global vendor_name nova-safe-1.0.0
-%global vendor_hash cafff5b130f4ed051ac22556f338d656
+%global vendor_hash c961496f4e68805b5ee1c2168c4a6f72
 %global vendor_name2 twidget-0.1.0
-%global vendor_hash2 c414cc7c93ee44c03fa32506abc53300
+%global vendor_hash2 be11880f8706adcaf75d36ad012e73d3
 
 %bcond bin 0
 
@@ -49,7 +49,7 @@
 %global cppgir_ver 47cf94f
 
 Name:           telegram-desktop
-Version:        7.4.7
+Version:        7.5.0
 Release:        100%{?dist}
 Summary:        Telegram Desktop official messaging app
 
@@ -116,7 +116,6 @@ BuildRequires:  cmake(OpenAL)
 BuildRequires:  cmake(range-v3)
 BuildRequires:  cmake(tl-expected)
 
-BuildRequires:  cmake(ada)
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  boost-devel
 BuildRequires:  cmake(fmt)
@@ -428,6 +427,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.desktop
 
 
 %changelog
+* Thu Dec 03 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.5.0-100
+- 7.5.0
+
 * Mon Nov 30 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.4.7-100
 - 7.4.7
 

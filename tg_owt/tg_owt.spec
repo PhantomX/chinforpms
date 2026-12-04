@@ -1,21 +1,25 @@
 # shared/static conditional, good luck with unsupported shared one
 %bcond static 0
 # Use system abseil-cpp
-%bcond absl 1
+%bcond absl 0
 
 %if %{with static}
 %global debug_package %{nil}
 %endif
 
-%global commit0 642ddb107b42da7c8d152401b71cd429475e5266
+%global commit0 a9aea5d1b0bb02a9646941906d671186e9b8bace
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global date 20261115
+%global date 20261130
 
-%global commit1 04821d1e7d60845525e8db55c7bcd41ef5be9406
+%global commit1 1e2e3a35993609da1d89ac170b907719d555f4b3
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 %global srcname1 libyuv
 
-%global commit3 d7aaad83b488fd62bd51c81ecf16cd938532cc0a
+%global commit2 6a37f061f4eda0c6594c91ecf99b5ff498c8c124
+%global shortcommit2 %(c=%{commit2}; echo ${c:0:7})
+%global srcname2 sframe
+
+%global commit3 2065f4ded0558c6f89fee67c8e5228feb4eb960e
 %global shortcommit3 %(c=%{commit3}; echo ${c:0:7})
 %global srcname3 abseil-cpp
 
@@ -27,7 +31,7 @@
 
 Name:           tg_owt
 Version:        0
-Release:        158%{?dist}
+Release:        159%{?dist}
 Summary:        WebRTC library for the Telegram messenger
 
 # Main project - BSD
@@ -35,13 +39,15 @@ Summary:        WebRTC library for the Telegram messenger
 # libyuv - BSD-3-Clause
 # pffft - BSD-3-Clause
 # rnnoise - BSD-3-Clause
-License:        BSD-3-Clause%{!?with_absl: AND Apache-2.0}
+# sframe - BSD-2-Clause
+License:        BSD-3-Clause AND BSD-2-Clause%{!?with_absl: AND Apache-2.0}
 URL:            https://github.com/desktop-app/%{name}
 
 ExclusiveArch:  x86_64 aarch64
 
 Source0:        %{url}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source1:        %{cvc_url}/libyuv/libyuv/+archive/%{shortcommit1}.tar.gz#/%{srcname1}-%{shortcommit1}.tar.gz
+Source2:        https://github.com/cisco/%{srcname2}/archive/%{commit2}/%{name}-%{shortcommit2}.tar.gz
 %if %{without absl}
 Source3:        https://github.com/abseil/%{srcname3}/archive/%{commit3}/%{srcname3}-%{shortcommit3}.tar.gz
 %endif
@@ -52,7 +58,6 @@ Patch1000:      0001-fix-build-with-bundled-absl.patch
 BuildRequires:  cmake(absl) >= 20220623
 %endif
 BuildRequires:  pkgconfig(alsa)
-BuildRequires:  cmake(Crc32c)
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(gbm)
@@ -97,7 +102,6 @@ Requires:       mesa-libEGL%{?_isa}
 Requires:       mesa-libGL%{?_isa}
 Requires:       pipewire-libs%{?_isa}
 
-Provides:       bundled(base64) = 0~git
 %if %{without absl}
 Provides:       bundled(abseil-cpp) = 0~git%{shortcommit3}
 %endif
@@ -107,10 +111,9 @@ Provides:       bundled(fft4g) = 0~git
 Provides:       bundled(g711) = 0~git
 Provides:       bundled(g722) = 0~git
 Provides:       bundled(pffft) = 0~git%{pffft_ver}
-Provides:       bundled(portaudio) = 0~git
 Provides:       bundled(libwebm) = 0~git
 Provides:       bundled(libyuv) = 0~git%{shortcommit1}
-Provides:       bundled(sigslot) = 0~git
+Provides:       bundled(sframe) = 0~git%{shortcommit2}
 Provides:       bundled(spl_sqrt_floor) = 0~git
 
 
@@ -121,7 +124,6 @@ Special fork of the OpenWebRTC library for the Telegram messenger.
 Summary:        Development files for %{name}
 %if %{with static}
 Requires:       pkgconfig(alsa)
-Requires:       cmake(Crc32c)
 Requires:       pkgconfig(egl)
 Requires:       pkgconfig(gl)
 Requires:       pkgconfig(gbm)
@@ -158,17 +160,15 @@ Provides:       %{name}-static%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release
 Provides:       bundled(abseil-cpp) = 0~git%{absl_ver}
 %endif
 Provides:       bundled(rnnoise) = 0~git91ef40
-Provides:       bundled(base64) = 0~git
 Provides:       bundled(dcsctp) = 0~git
 Provides:       bundled(fft) = 0~git
 Provides:       bundled(fft4g) = 0~git
 Provides:       bundled(g711) = 0~git
 Provides:       bundled(g722) = 0~git
 Provides:       bundled(pffft) = 0~git%{pffft_ver}
-Provides:       bundled(portaudio) = 0~git
 Provides:       bundled(libwebm) = 0~git
 Provides:       bundled(libyuv) = 0~git%{shortcommit1}
-Provides:       bundled(sigslot) = 0~git
+Provides:       bundled(sframe) = 0~git%{shortcommit2}
 Provides:       bundled(spl_sqrt_floor) = 0~git
 Provides:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      %{name} < %{?epoch:%{epoch}:}%{version}-%{release}
@@ -178,7 +178,6 @@ Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 %if %{with absl}
 Requires:       cmake(absl)
 %endif
-Requires:       cmake(Crc32c)
 
 
 %description devel
@@ -189,9 +188,8 @@ Requires:       cmake(Crc32c)
 %autopatch -p1 -M 999
 
 tar -xf %{S:1} -C src/third_party/libyuv
-
-rm -rf src/third_party/crc32c
-sed -e '/libcrc32c.cmake/d' -i CMakeLists.txt
+mkdir -p src/third_party/sframe/src
+tar -xf %{S:2} -C src/third_party/sframe/src --strip-components 1
 
 mkdir legal
 %if %{with static}
@@ -210,10 +208,7 @@ cp -f -p src/third_party/pffft/README.chromium legal/README.pffft
 cp -f -p src/third_party/libyuv/LICENSE legal/LICENSE.libyuv
 cp -f -p src/third_party/libyuv/PATENTS legal/PATENTS.libyuv
 cp -f -p src/third_party/libyuv/README.chromium legal/README.libyuv
-cp -f -p src/rtc_base/third_party/base64/LICENSE legal/LICENSE.base64
-cp -f -p src/rtc_base/third_party/base64/README.chromium legal/README.base64
-cp -f -p src/rtc_base/third_party/sigslot/LICENSE legal/LICENSE.sigslot
-cp -f -p src/rtc_base/third_party/sigslot/README.chromium legal/README.sigslot
+cp -f -p src/third_party/sframe/src/LICENSE legal/LICENSE.sframe
 cp -f -p src/common_audio/third_party/spl_sqrt_floor/LICENSE legal/LICENSE.spl_sqrt_floor
 cp -f -p src/common_audio/third_party/spl_sqrt_floor/README.chromium legal/README.spl_sqrt_floor
 cp -f -p src/modules/third_party/fft/LICENSE legal/LICENSE.fft
@@ -222,8 +217,6 @@ cp -f -p src/modules/third_party/g711/LICENSE legal/LICENSE.g711
 cp -f -p src/modules/third_party/g711/README.chromium legal/README.g711
 cp -f -p src/modules/third_party/g722/LICENSE legal/LICENSE.g722
 cp -f -p src/modules/third_party/g722/README.chromium legal/README.g722
-cp -f -p src/modules/third_party/portaudio/LICENSE legal/LICENSE.portaudio
-cp -f -p src/modules/third_party/portaudio/README.chromium legal/README.portaudio
 
 sed \
   -e '/if (BUILD_SHARED_LIBS)/{n;n;s/WARNING/DEBUG/}' \
@@ -249,20 +242,22 @@ sed \
 %cmake_install
 
 mkdir _tmpheaders
-mv %{buildroot}%{_includedir}/%{name}/rtc_base/third_party/{base64,sigslot} _tmpheaders/
 mv %{buildroot}%{_includedir}/%{name}/third_party/libyuv/include _tmpheaders/libyuv_include
+mv %{buildroot}%{_includedir}/%{name}/third_party/sframe/src/include _tmpheaders/sframe_src_include
 %if !%{with absl}
 mv %{buildroot}%{_includedir}/%{name}/third_party/abseil-cpp/absl _tmpheaders/abseil-cpp_absl
 %endif
 
-rm -rf %{buildroot}%{_includedir}/%{name}/rtc_base/third_party/*
 rm -rf %{buildroot}%{_includedir}/%{name}/common_audio/third_party
 rm -rf %{buildroot}%{_includedir}/%{name}/modules/third_party
 rm -rf %{buildroot}%{_includedir}/%{name}/third_party
 
-mv _tmpheaders/{base64,sigslot} %{buildroot}%{_includedir}/%{name}/rtc_base/third_party/
 mkdir -p %{buildroot}%{_includedir}/%{name}/third_party/libyuv/include
 mv _tmpheaders/libyuv_include/* %{buildroot}%{_includedir}/%{name}/third_party/libyuv/include/
+
+mkdir -p %{buildroot}%{_includedir}/%{name}/third_party/sframe/src/include
+mv _tmpheaders/sframe_src_include/* %{buildroot}%{_includedir}/%{name}/third_party/sframe/src/include/
+
 %if !%{with absl}
 mkdir -p %{buildroot}%{_includedir}/%{name}/third_party/abseil-cpp/absl/
 mv _tmpheaders/abseil-cpp_absl/* %{buildroot}%{_includedir}/%{name}/third_party/abseil-cpp/absl/

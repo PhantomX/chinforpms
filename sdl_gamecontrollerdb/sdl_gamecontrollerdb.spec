@@ -1,6 +1,6 @@
-%global commit c0f11d40b91f57853ce9714c703e119d8243f91c
+%global commit 7593c5fe37f730b9a0dba7f60e1cb2d22ee6e4de
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261109
+%global date 20261203
 %bcond snapshot 1
 
 BuildArch:      noarch
@@ -12,7 +12,7 @@ BuildArch:      noarch
 %global pkgname SDL_GameControllerDB
 
 Name:           sdl_gamecontrollerdb
-Version:        1699
+Version:        1715
 Release:        1%{?dist}
 Summary:        A database of game controller mappings
 
@@ -34,7 +34,7 @@ Provides:       %{pkgname} = %{version}-%{release}
 
 %description
 SDL_GameControllerDB is a community source database of game controller mappings
-to be used with SDL2 Game Controller functionality.
+to be used with SDL3 Game Controller functionality.
 
 %prep
 %autosetup -n %{pkgname}-%{?with_snapshot:%{commit}}%{!?with_snapshot:%{version}} -p1

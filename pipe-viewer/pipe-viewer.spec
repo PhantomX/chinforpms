@@ -10,7 +10,7 @@ BuildArch:      noarch
 %endif
 
 Name:           pipe-viewer
-Version:        0.5.8
+Version:        0.6.0
 Release:        1%{?dist}
 Summary:        A lightweight YouTube client for Linux
 
@@ -142,6 +142,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/gtk-%{name}.desktop
 
 
 %changelog
+* Fri Dec 04 2026 Phantom X <megaphantomx at hotmail dot com> - 0.6.0-1
+- 0.6.0
+
 * Fri Jun 19 2026 Phantom X <megaphantomx at hotmail dot com> - 0.5.8-1
 - 0.5.8
 

@@ -1,4 +1,5 @@
 %undefine _cmake_shared_libs
+%global _lto_cflags %{nil}
 
 %global toolchain clang
 
@@ -6,20 +7,21 @@
 %global shortcommit10 %(c=%{commit10}; echo ${c:0:7})
 %global srcname10 DirectX-Headers
 
-%global commit11 29981f65241605e08b0ede4cfeb999fe3b723c6a
+%global commit11 fb1379425b16e58dcbdda7be0f8604a7f5cdce78
 %global shortcommit11 %(c=%{commit11}; echo ${c:0:7})
 %global srcname11 SPIRV-Headers
 
-%global commit12 1c336172641682bab6e066767d09fdff1d826467
+%global commit12 340b4c41f92610d914abbf3754ba2354856a580f
 %global shortcommit12 %(c=%{commit12}; echo ${c:0:7})
 %global srcname12 SPIRV-Tools
 
 %global kg_url https://github.com/KhronosGroup
+%global arch_id 193a190c43c93c0eb4c271f325b4e6348fadd637
 
 %global pkgname DirectXShaderCompiler
 
 Name:           directx-shader-compiler
-Version:        1.10.2605.37
+Version:        1.10.2611
 Release:        1%{?dist}
 Summary:        Compiler for HLSL to DXIL
 
@@ -31,7 +33,8 @@ Source10:       https://github.com/microsoft/%{srcname10}/archive/%{commit10}/%{
 Source11:       %{kg_url}/%{srcname11}/archive/%{commit11}/%{srcname11}-%{shortcommit11}.tar.gz
 Source12:       %{kg_url}/%{srcname12}/archive/%{commit12}/%{srcname12}-%{shortcommit12}.tar.gz
 
-Patch0:         https://gitlab.archlinux.org/archlinux/packaging/packages/%{name}/-/raw/62ef9ecfc19cc6d15f518d3f3c625ffd7dea6638/0001-Install-more-components.patch#/%{name}-archlinux-0001-Install-more-components.patch
+Patch0:         https://gitlab.archlinux.org/archlinux/packaging/packages/%{name}/-/raw/%{arch_id}/0001-Install-more-components.patch#/%{name}-archlinux-0001-Install-more-components.patch
+Patch1:         https://gitlab.archlinux.org/archlinux/packaging/packages/%{name}/-/raw/%{arch_id}/0002-clang-format-some-headers.patch#/%{name}-archlinux-0002-clang-format-some-headers.patch
 
 
 BuildRequires:  cmake
@@ -124,6 +127,9 @@ rm -rf %{buildroot}/%{_datadir}/llvm*
 
 
 %changelog
+* Thu Dec 03 2026 Phantom X <megaphantomx at hotmail dot com> - 1.10.2611-1
+- 1.10.2611
+
 * Mon Sep 14 2026 Phantom X <megaphantomx at hotmail dot com> - 1.10.2605.37-1
 - Initial spec
 

@@ -1,0 +1,38 @@
+From 11208f1be139a01d6d3b5daf2a559e31c4e6cb50 Mon Sep 17 00:00:00 2001
+From: Phantom X <PhantomX@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 19:46:15 -0300
+Subject: [PATCH] Add another 8BitDo Ultimate 2C id
+
+---
+ src/joystick/SDL_gamepad_db.h  | 1 +
+ src/joystick/controller_list.h | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/joystick/SDL_gamepad_db.h b/src/joystick/SDL_gamepad_db.h
+index cc9b28d..f8e736b 100644
+--- a/src/joystick/SDL_gamepad_db.h
++++ b/src/joystick/SDL_gamepad_db.h
+@@ -533,6 +533,7 @@ static const char *s_GamepadMappings[] = {
+     "05000000c82d00000261000000010000,8BitDo SN30 Pro+,a:b1,b:b0,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b2,leftshoulder:b6,leftstick:b13,lefttrigger:b8,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:b9,rightx:a2,righty:a3,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,",
+     "030000003512000020ab000010010000,8BitDo SNES30 Gamepad,a:b1,b:b0,back:b10,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,leftshoulder:b6,rightshoulder:b7,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,",
+     "05000000202800000900000000010000,8BitDo SNES30 Gamepad,a:b1,b:b0,back:b10,dpdown:b122,dpleft:b119,dpright:b120,dpup:b117,leftshoulder:b6,rightshoulder:b7,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,",
++    "0300604ec82d00000a31000014010000,8BitDo Ultimate 2C Wired,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b2,y:b3,platform:Linux,",
+     "05000000c82d00001b30000001000000,8BitDo Ultimate 2C Wireless,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,paddle1:b5,paddle2:b2,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,", /* Bluetooth */
+     "03000000c82d00001130000011010000,8BitDo Ultimate Wired Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc1:b26,paddle1:b24,paddle2:b25,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,",
+     "03000000c82d00001330000011010000,8BitDo Ultimate Wireless Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc1:b26,paddle1:b23,paddle2:b19,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,",
+diff --git a/src/joystick/controller_list.h b/src/joystick/controller_list.h
+index af07e8c..906cde1 100644
+--- a/src/joystick/controller_list.h
++++ b/src/joystick/controller_list.h
+@@ -466,7 +466,7 @@ static const ControllerDescription_t arrControllers[] = {
+ 	{ MAKE_CONTROLLER_ID( 0x2dc8, 0x200a ), k_eControllerType_XBoxOneController, NULL },	// 8BitDo M30 Wired Controller for Xbox
+ 	{ MAKE_CONTROLLER_ID( 0x2dc8, 0x201e ), k_eControllerType_XBoxOneController, NULL },    // 8BitDo Pro 2 Wired Controller for Xbox
+ 	{ MAKE_CONTROLLER_ID( 0x2dc8, 0x3106 ), k_eControllerType_XBoxOneController, NULL },	// 8BitDo Ultimate Wired Controller. Windows, Android, Switch.
+-	{ MAKE_CONTROLLER_ID( 0x2dc8, 0x310a ), k_eControllerType_XBoxOneController, NULL },	// 8BitDo Ultimate 2C Wireless Controller
++	{ MAKE_CONTROLLER_ID( 0x2dc8, 0x310a ), k_eControllerType_XBoxOneController, "8BitDo Ultimate 2C Controller" },	// 8BitDo Ultimate 2C Wireless Controller
+ 	{ MAKE_CONTROLLER_ID( 0x2e24, 0x0423 ), k_eControllerType_XBoxOneController, NULL },	// Hyperkin DuchesS
+ 	{ MAKE_CONTROLLER_ID( 0x2e24, 0x0652 ), k_eControllerType_XBoxOneController, NULL },	// Hyperkin Duke
+ 	{ MAKE_CONTROLLER_ID( 0x2e24, 0x072e ), k_eControllerType_XBoxOneController, NULL },    // Hyperkin Xenon
+-- 
+2.56.1
+

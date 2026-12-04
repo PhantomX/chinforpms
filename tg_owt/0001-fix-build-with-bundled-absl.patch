@@ -18,8 +18,8 @@ index 22cdeb9..2796550 100644
 -    if (TG_OWT_PACKAGED_BUILD)
 +    if (TG_OWT_PACKAGED_BUILD_DISABLED)
          find_package(absl)
-         set(absl_FOUND ${absl_FOUND} PARENT_SCOPE)
-         if (absl_FOUND)
+         # ABSL_REFACTOR_INLINE, used by rtc_base/ssl_fingerprint.h, is in 20260107 and later.
+         if (absl_FOUND AND (NOT absl_VERSION OR absl_VERSION VERSION_LESS 20260107))
 -- 
 2.35.1
 

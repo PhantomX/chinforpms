@@ -20,10 +20,24 @@
 
 
 Name:           SDL3
-Version:        3.4.20
+Version:        3.4.22
 Release:        100%{?dist}
 Summary:        Cross-platform multimedia library
-License:        Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 OR MIT)
+
+# Original SDL3 code is Zlib.
+# Apache:
+# - src/video/khronos/EGL/
+# - src/video/khronos/vk_video/
+# - src/video/khronos/vulkan/
+# MIT:
+# - src/video/khronos/GLES2/
+# - src/video/khronos/GLES3/
+# Unlicense:
+# - src/video/miniz.h
+# Public Domain:
+# - src/video/stb_image.h
+License:        Zlib AND MIT AND Apache-2.0 AND Unlicense AND LicenseRef-Fedora-Public-Domain
+
 URL:            http://www.libsdl.org/
 Source0:        http://www.libsdl.org/release/%{name}-%{version}.tar.gz
 Source1:        SDL3_revision.h
@@ -31,6 +45,8 @@ Source1:        SDL3_revision.h
 # Patches from upstream
 
 # Patches proposed upstream
+
+Patch100:       0001-Add-another-8BitDo-Ultimate-2C-id.patch
 
 BuildRequires:  git-core
 BuildRequires:  cmake
@@ -89,6 +105,14 @@ Requires:       (libdecor-%{libdecor_majver}.so.%{libdecor_majver}%{libsymbolsuf
 
 # Long ago forked hidraw customized for SDL
 Provides:       bundled(hidraw)
+
+# Modified version of miniz, adding extra arguments to some functions.
+# See: src/video/miniz.h
+Provides:       bundled(miniz) = 1.15
+
+# Modified version of stb_image, adding new types and extra arguments to some functions.
+# See: src/video/stb_image.h
+Provides:       bundled(stb_image) = 2.30
 
 %description
 Simple DirectMedia Layer (SDL) is a cross-platform multimedia library designed
@@ -199,6 +223,9 @@ install -p -m 644 %{SOURCE1} %{buildroot}%{_includedir}/SDL3/SDL_revision.h
 
 
 %changelog
+* Thu Dec 03 2026 Phantom X <megaphantomx at hotmail dot com> - 3.4.22-100
+- 3.4.22
+
 * Wed Nov 04 2026 Phantom X <megaphantomx at hotmail dot com> - 3.4.20-100
 - 3.4.20
 

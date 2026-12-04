@@ -51,7 +51,7 @@
 %global xbyak_ver 7.41.1
 
 Name:           pcsx2
-Version:        2.9.150
+Version:        2.9.210
 Release:        1%{?dist}
 Summary:        A Sony Playstation2 emulator
 
@@ -169,7 +169,7 @@ Provides:       bundled(xbyak) = %{xbyak_ver}
 BuildRequires:  pkgconfig(zlib)
 %if %{with vulkan}
 BuildRequires:  cmake(VulkanHeaders) >= 1.4.362
-BuildRequires:  cmake(VulkanMemoryAllocator) >= 3.4.0
+BuildRequires:  cmake(VulkanMemoryAllocator) >= 3.5.0
 %endif
 BuildRequires:  fonts-rpm-macros
 BuildRequires:  extra-cmake-modules
