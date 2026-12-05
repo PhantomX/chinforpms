@@ -30,19 +30,19 @@ BuildArch:      noarch
 
 %global buildcommit %(c=%{commit}; echo ${c:0:15})
 
-%global commit1 8b48f0e0392d76be4fdcea2a3ba3ea99dddaae5b
+%global commit1 7ce4a2d2aae92fd4a078c10a59178bafa0668af0
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 %global srcname1 dxil-spirv
 
-%global commit100 8dae2d8573af08378c6059aca3d5987da99d20b5
+%global commit100 ffb2ce3d07acbeebcc0599a6de97c6972a5cea4e
 %global shortcommit100 %(c=%{commit100}; echo ${c:0:7})
 %global srcname100 dxbc-spirv
 
-%global commit2 199cb207b911501ddd76dcddf100a6e21c15ef23
+%global commit2 ce1291d6b94ff29a7421c8bb9a67c3c2bc224f79
 %global shortcommit2 %(c=%{commit2}; echo ${c:0:7})
 %global srcname2 SPIRV-Tools
 
-%global commit3 be71ee8c12cd7dc5ca8fa9581f708c2e8561fe2a
+%global commit3 c8eacd0f807daa80d7c80762eda6343b03f50c9b
 %global shortcommit3 %(c=%{commit3}; echo ${c:0:7})
 %global srcname3 SPIRV-Cross
 
@@ -50,7 +50,7 @@ BuildArch:      noarch
 %global shortcommit4 %(c=%{commit4}; echo ${c:0:7})
 %global srcname4 Vulkan-Headers
 
-%global commit5 c63848ecf2200425511319fd8bf2c17b751e501e
+%global commit5 f6f78c717057ac7f5f3ea021f3f962aaf9d4da7e
 %global shortcommit5 %(c=%{commit5}; echo ${c:0:7})
 %global srcname5 SPIRV-Headers
 
@@ -78,7 +78,7 @@ BuildArch:      noarch
 %global ver     %%(echo %{version} | tr -d '~|^')
 
 Name:           wine-%{pkgname}
-Version:        3.1
+Version:        3.2
 Release:        1%{?dist}
 Summary:        Direct3D 12 to Vulkan translation library
 
@@ -319,6 +319,9 @@ install -pm0755 winevkd3dcfg %{buildroot}%{_bindir}/
 
 
 %changelog
+* Sat Dec 05 2026 Phantom X <megaphantomx at hotmail dot com> - 3.2-1
+- 3.2
+
 * Wed Oct 28 2026 Phantom X <megaphantomx at hotmail dot com> - 3.1-1
 - 3.1
 

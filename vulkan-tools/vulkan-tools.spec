@@ -1,7 +1,7 @@
 %global with_sdk 0
 
 Name:           vulkan-tools
-Version:        1.4.369
+Version:        1.4.370
 Release:        100%{?dist}
 Summary:        Vulkan tools
 
@@ -14,6 +14,7 @@ Source0:        %{url}/archive/sdk-%{version}.tar.gz#/Vulkan-Tools-sdk-%{version
 Source0:        %{url}/archive/v%{version}.tar.gz#/Vulkan-Tools-%{version}.tar.gz
 %endif
 
+BuildRequires:  desktop-file-utils
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
@@ -78,13 +79,30 @@ EOF
 
 done
 
+for d in vkcube vkcubepp ;do
+  desktop-file-edit \
+    --remove-category="Development" \
+    %{buildroot}%{_datadir}/applications/${d}.desktop
+done
+
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/vkcube.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/vkcubepp.desktop
+
 
 %files
 %license LICENSE.txt
 %doc README.md CONTRIBUTING.md
 %{_bindir}/*
+%{_datadir}/applications/vkcube*.desktop
+%{_datadir}/icons/hicolor/*/apps/vkcube*.*
+
 
 %changelog
+* Sat Dec 05 2026 Phantom X <megaphantomx at hotmail dot com> - 1.4.370-100
+- 1.4.370
+
 * Fri Nov 20 2026 Phantom X <megaphantomx at hotmail dot com> - 1.4.369-100
 - 1.4.369
 
