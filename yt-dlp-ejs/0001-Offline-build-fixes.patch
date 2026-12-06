@@ -1,39 +1,30 @@
-From bdae1b3015d5f5437b910d2396a32be3209b17ba Mon Sep 17 00:00:00 2001
+From f1445e2268147c08b72e36cbece2d5b7701b1420 Mon Sep 17 00:00:00 2001
 From: Phantom X <PhantomX@users.noreply.github.com>
 Date: Wed, 12 Nov 2025 07:33:33 -0300
 Subject: [PATCH] Offline build fixes
 
 ---
- hatch_build.py | 10 ----------
- pyproject.toml |  1 +
- 2 files changed, 1 insertion(+), 10 deletions(-)
+ hatch_build.py | 1 -
+ pyproject.toml | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/hatch_build.py b/hatch_build.py
-index 54fffb6..684b736 100755
+index 00b0f3f..738a0ba 100755
 --- a/hatch_build.py
 +++ b/hatch_build.py
-@@ -11,16 +11,6 @@ except ImportError:
+@@ -136,7 +136,6 @@ def create_builds(externals: list[Package]) -> list[ESBuildOptions]:
  
  class CustomBuildHook(BuildHookInterface):
      def initialize(self, version, build_data):
--        name, cmds, env = build_bundle_cmds()
--        if cmds is None:
--            raise RuntimeError(
--                "One of 'pnpm', 'deno', 'bun', or 'npm' could not be found. "
--                "Please install one of them to proceed with the build."
--            )
--        print(f"Building with {name}...")
--
--        for cmd in cmds:
--            subprocess.run(cmd, env=env, check=True)
- 
+-        run()
          build_data["force_include"].update(
              {
+                 "dist/yt.solver.core.min.js": "yt_dlp_ejs/yt/solver/core.min.js",
 diff --git a/pyproject.toml b/pyproject.toml
-index a2968e1..073b3dd 100644
+index 5ae561b..b799f80 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -42,6 +42,7 @@ Source = "https://github.com/yt-dlp/ejs"
+@@ -53,6 +53,7 @@ Source = "https://github.com/yt-dlp/ejs"
  
  [tool.hatch.version]
  source = "vcs"
@@ -42,5 +33,5 @@ index a2968e1..073b3dd 100644
  [tool.hatch.build.targets.sdist]
  exclude = [
 -- 
-2.52.0
+2.56.1
 

@@ -2,7 +2,7 @@
 %global modname yt_dlp_ejs
 
 Name:           yt-dlp-%{pkgname}
-Version:        0.8.0
+Version:        0.9.0
 Release:        1%{?dist}
 Summary:        External JavaScript for yt-dlp supporting many runtimes
 
@@ -57,6 +57,9 @@ sed -e 's|_RPM_VERSION_|%{version}|g' -i pyproject.toml
 
 
 %changelog
+* Sun Dec 06 2026 Phantom X <megaphantomx at hotmail dot com> - 0.9.0-1
+- 0.9.0
+
 * Wed Mar 18 2026 Phantom X <megaphantomx at hotmail dot com> - 0.8.0-1
 - 0.8.0
 

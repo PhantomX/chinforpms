@@ -203,7 +203,7 @@ Summary: The Linux kernel
 %global released_kernel 1
 
 # define buildid .local
-%define specrpmversion 7.3.7
+%define specrpmversion 7.3.8
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
 %define baserelease 500
@@ -1259,6 +1259,7 @@ Patch5000: https://cdn.kernel.org/pub/linux/kernel/v%{kversion}.x/%{stable_patch
 %if !%{nopatches}
 
 Patch1: patch-%{patchversion}-redhat.patch
+Patch2: %{ark_url}/50a1d3b6874ec2efcc8e0d8b4f1d848223e9910b.patch#/kernel-ark-50a1d3b.patch
 
 # empty final patch to facilitate testing of kernel patches
 Patch999999: linux-kernel-test.patch
@@ -1273,7 +1274,6 @@ Patch1010: %{opensuse_url}/vfs-add-super_operations-get_inode_dev#/openSUSE-vfs-
 Patch1011: %{opensuse_url}/btrfs-provide-super_operations-get_inode_dev#/openSUSE-btrfs-provide-super_operations-get_inode_dev.patch
 Patch1012: %{opensuse_url}/KVM-x86-tdx-Do-not-print-error-message-on-non-presen.patch#/openSUSE-KVM-x86-tdx-Do-not-print-error-message-on-non-presen.patch
 Patch1013: %{opensuse_url}/drm-qxl-fix-use-after-free-and-NULL-pointer-deref.patch#/openSUSE-drm-qxl-fix-use-after-free-and-NULL-pointer-deref.patch
-Patch1014: %{opensuse_url}/ring-buffer-Do-not-check-si_mem_available-during-SYSTEM_BOOTING.patch#/openSUSE-ring-buffer-Do-not-check-si_mem_available-during-SYSTEM_BOOTING.patch
 
 Patch1500: %{kernel_url}/?id=4e5eb180d37cb222ed3c9b6772c6044e16c2a1c3#/kernel-stable-revert-4e5eb18.patch
 Patch1501: %{kernel_url}/?id=590c8856baadbc45c2e797b05f81152419f40cad#/kernel-stable-revert-590c885.patch
@@ -2321,6 +2321,7 @@ ApplyPatch %{PATCH5000}
 %endif
 
 ApplyOptionalPatch %{PATCH1}
+ApplyOptionalPatch %{PATCH2}
 
 ApplyOptionalPatch %{PATCH999999}
 
@@ -2358,7 +2359,6 @@ ApplyPatch %{PATCH1010}
 ApplyPatch %{PATCH1011}
 ApplyPatch %{PATCH1012}
 ApplyPatch %{PATCH1013}
-ApplyPatch %{PATCH1014}
 
 ApplyPatch %{PATCH2000}
 ApplyPatch %{PATCH2001}
@@ -5203,6 +5203,9 @@ fi\
 #
 #
 %changelog
+* Sun Dec 06 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.8-500.chinfo
+- 7.3.5
+
 * Mon Nov 30 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.7-500.chinfo
 - 7.3.7
 

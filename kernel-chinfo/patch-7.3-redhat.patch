@@ -54,7 +54,6 @@
  drivers/media/i2c/cvs/v4l2.c                       |  82 ---
  drivers/media/pci/intel/ipu-bridge.c               | 189 ++++++-
  drivers/pci/quirks.c                               |  24 +
- drivers/phy/qualcomm/phy-qcom-qmp-pcie.c           |  31 +-
  drivers/pwm/Kconfig                                |   7 +
  drivers/pwm/Makefile                               |   1 +
  drivers/pwm/pwm-rp1.c                              | 428 ++++++++++++++++
@@ -62,7 +61,6 @@
  drivers/rtc/Makefile                               |   1 +
  drivers/rtc/rtc-raspberrypi.c                      | 278 +++++++++++
  drivers/usb/core/hub.c                             |   7 +
- fs/btrfs/extent_io.c                               |   2 +-
  include/linux/crypto.h                             |   2 +
  include/linux/efi.h                                |  22 +-
  include/linux/generic_pt/common.h                  |   6 +
@@ -3403,80 +3401,6 @@ index 50fcb6675357..bd550bff795f 100644
  /*
   * Intersil/Techwell TW686[4589]-based video capture cards have an empty (zero)
   * class code.  Fix it.
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
-index da83358c97ea..17c53ae62fac 100644
---- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
-@@ -5677,7 +5677,6 @@ static int qmp_pcie_init(struct phy *phy)
- 	struct qmp_pcie *qmp = phy_get_drvdata(phy);
- 	const struct qmp_phy_cfg *cfg = qmp->cfg;
- 	void __iomem *pcs = qmp->pcs;
--	bool skip_reset;
- 	int ret;
- 
- 	/*
-@@ -5693,9 +5692,6 @@ static int qmp_pcie_init(struct phy *phy)
- 		qphy_checkbits(pcs, cfg->regs[QPHY_START_CTRL], SERDES_START | PCS_START) &&
- 		qphy_checkbits(pcs, cfg->regs[QPHY_PCS_POWER_DOWN_CONTROL], cfg->pwrdn_ctrl);
- 
--	skip_reset = qmp->skip_init && !qphy_checkbits(pcs, cfg->regs[QPHY_PCS_STATUS],
--							    cfg->phy_status);
--
- 	if (!qmp->skip_init && !cfg->tbls.serdes_num) {
- 		dev_err(qmp->dev, "Init sequence not available\n");
- 		return -ENODATA;
-@@ -5719,16 +5715,14 @@ static int qmp_pcie_init(struct phy *phy)
- 		}
- 	}
- 
--	if (!skip_reset) {
--		ret = reset_control_assert(qmp->nocsr_reset);
--		if (ret) {
--			dev_err(qmp->dev, "no-csr reset assert failed\n");
--			goto err_assert_reset;
--		}
--
--		usleep_range(200, 300);
-+	ret = reset_control_assert(qmp->nocsr_reset);
-+	if (ret) {
-+		dev_err(qmp->dev, "no-csr reset assert failed\n");
-+		goto err_assert_reset;
- 	}
- 
-+	usleep_range(200, 300);
-+
- 	if (!qmp->skip_init) {
- 		ret = reset_control_bulk_deassert(cfg->num_resets, qmp->resets);
- 		if (ret) {
-@@ -5777,11 +5771,8 @@ static int qmp_pcie_power_on(struct phy *phy)
- 	void __iomem *pcs = qmp->pcs;
- 	void __iomem *status;
- 	unsigned int mask, val;
--	bool skip_reset;
- 	int ret;
- 
--	skip_reset = qmp->skip_init && !qphy_checkbits(pcs, cfg->regs[QPHY_PCS_STATUS],
--							    cfg->phy_status);
- 	/*
- 	 * Write CSR register for PHY that doesn't support no_csr reset or has not
- 	 * been initialized.
-@@ -5805,12 +5796,10 @@ static int qmp_pcie_power_on(struct phy *phy)
- 	if (ret)
- 		return ret;
- 
--	if (!skip_reset) {
--		ret = reset_control_deassert(qmp->nocsr_reset);
--		if (ret) {
--			dev_err(qmp->dev, "no-csr reset deassert failed\n");
--			goto err_disable_pipe_clk;
--		}
-+	ret = reset_control_deassert(qmp->nocsr_reset);
-+	if (ret) {
-+		dev_err(qmp->dev, "no-csr reset deassert failed\n");
-+		goto err_disable_pipe_clk;
- 	}
- 
- 	if (qmp->skip_init)
 diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
 index 729776086879..523789e82355 100644
 --- a/drivers/pwm/Kconfig
@@ -4278,19 +4202,6 @@ index b446905b48be..20e60bc403b4 100644
  	/* Lock the device, then check to see if we were
  	 * disconnected while waiting for the lock to succeed. */
  	usb_lock_device(hdev);
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index d7600e5fa3d9..fe4c87dc61ba 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -504,7 +504,7 @@ static bool btrfs_verify_folio(struct fsverity_info *vi, struct folio *folio,
- 
- 	if (!vi || btrfs_folio_test_uptodate(fs_info, folio, start, len))
- 		return true;
--	return fsverity_verify_folio(vi, folio);
-+	return fsverity_verify_blocks(vi, folio, len, offset_in_folio(folio, start));
- }
- 
- static void end_folio_read(struct fsverity_info *vi, struct folio *folio,
 diff --git a/include/linux/crypto.h b/include/linux/crypto.h
 index b7c97f1c47c9..0a484f45b24a 100644
 --- a/include/linux/crypto.h
