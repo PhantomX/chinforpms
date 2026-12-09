@@ -1,0 +1,38 @@
+From 8e6a5fba14b39afef5975c8152684018574dc295 Mon Sep 17 00:00:00 2001
+From: Phantom X <PhantomX@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 00:16:05 -0300
+Subject: [PATCH] Enable cargo-c and install C header
+
+---
+ Cargo.toml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/Cargo.toml b/Cargo.toml
+index 538a842..edf647a 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -17,6 +17,7 @@ std = []
+ threads = ["std"]
+ # C ABI (include/tinylid.h). Without `std` it also carries the allocator / panic runtime a C host needs.
+ c-api = []
++capi = ["c-api"]
+ # WebAssembly exports (same functions plus tinylid_alloc / tinylid_dealloc for the JS host).
+ wasm = []
+ 
+@@ -27,3 +28,13 @@ opt-level = 3
+ lto = "thin" # fat LTO de-vectorizes the wasm GEMM kernel (4.5x slower); thin is as fast as none
+ codegen-units = 1
+ panic = "abort"
++
++[package.metadata.capi.header]
++generation = false
++subdirectory = ""
++
++[package.metadata.capi.install.include]
++asset = [{ from = "include/*.h", to = "" }]
++
++[package.metadata.capi.pkg_config]
++description = "Library for spoken language identification from audio speech"
+-- 
+2.56.1
+

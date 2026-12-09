@@ -311,7 +311,11 @@ steamguard-cli
 -steamtinkerlaunch
 -tde2e
 thrash-protect
-tlottie
+tinyasr
+tinylid
+tmarkdown
+tmath
+-tlottie
 twitter-color-emoji-fonts
 twitter-emoji-mozilla-fonts
 tyrian-data

@@ -3,8 +3,8 @@
 # Use vendor tarball
 %bcond vendor 1
 
-%global vendor_hash eef5d40a00f885d33c3cffc72291efaf
-%global vendor_hash2 e45c78cec540e06edc2a9dd631cbdbb8
+%global vendor_hash ff85e6cc0c6a2b7fa14e30a9bf5a54b4
+%global vendor_hash2 fb54762e61192dcd924af724e5b32cf2
 
 %global uniffi_bindgen_ver 0.9.0
 
@@ -12,7 +12,7 @@
 
 Name:           wallet-engine
 Version:        0.0.7
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Rust library for drawing Lottie animations
 
 URL:            https://github.com/i582/%{name}
@@ -26,7 +26,7 @@ Source2:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/ch
 %endif
 
 Patch0:         %{url}/commit/e59e0d89d7ee90c388bf36e3334c5b276f396697.patch#/%{name}-gh-e59e0d8.patch
-Patch1:         https://github.com/desktop-app/patches/raw/75138602fbfd1bd00e123767960657e84c8b13d4/wallet-engine.patch#/%{name}-gh-desktop-app-wallet-engine.patch
+Patch1:         https://github.com/desktop-app/patches/raw/f7397eae1c8582ae8d177df3e68ec2d1a830cd4c/wallet-engine.patch#/%{name}-gh-desktop-app-wallet-engine.patch
 
 ExclusiveArch:  %{rust_arches}
 
@@ -217,7 +217,7 @@ Provides:       bundled(crate(serde)) = 1.0.229
 Provides:       bundled(crate(serde-aux)) = 4.7.0
 Provides:       bundled(crate(serde_core)) = 1.0.229
 Provides:       bundled(crate(serde_derive)) = 1.0.229
-Provides:       bundled(crate(serde_json)) = 1.0.151
+Provides:       bundled(crate(serde_json)) = 1.0.157
 Provides:       bundled(crate(serde_spanned)) = 1.1.1
 Provides:       bundled(crate(serde_urlencoded)) = 0.7.1
 Provides:       bundled(crate(serde-value)) = 0.7.0
@@ -256,7 +256,7 @@ Provides:       bundled(crate(toml_edit)) = 0.19.15
 Provides:       bundled(crate(toml_edit-0.25.13+spec)) = 1.1.0
 Provides:       bundled(crate(toml_parser-1.1.3+spec)) = 1.1.0
 Provides:       bundled(crate(toml_writer-1.1.2+spec)) = 1.1.0
-Provides:       bundled(crate(ton)) = ton
+Provides:       bundled(crate(ton)) = 0.1.3
 Provides:       bundled(crate(ton_core)) = 0.1.4
 Provides:       bundled(crate(ton_macros)) = 0.1.2
 Provides:       bundled(crate(tower)) = 0.5.3
@@ -346,7 +346,7 @@ developing applications that use %{name}.
 
 
 %prep
-%autosetup -p1 %{?with_vendor:-a1}
+%autosetup -p1
 
 cat > build.rs <<'EOF'
 pub fn main() {
@@ -361,6 +361,7 @@ tar xf %{S:2}
 popd
 mv vendor/ton vendor_ton
 sed -e 's|vendor/ton|vendor_ton|g' -i Cargo.toml
+tar xf %{S:1}
 %cargo_prep -v vendor
 %else
 %cargo_prep
@@ -410,6 +411,9 @@ install -pm0644 bindings/cpp-experimental/wallet_engine*.{c,h}pp %{buildroot}%{_
 
 
 %changelog
+* Wed Dec 09 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.7-3
+- Update desktop-app patch
+
 * Sun Nov 29 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.7-2
 - Update desktop-app patch
 

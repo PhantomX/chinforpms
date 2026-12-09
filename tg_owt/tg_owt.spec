@@ -7,9 +7,9 @@
 %global debug_package %{nil}
 %endif
 
-%global commit0 a9aea5d1b0bb02a9646941906d671186e9b8bace
+%global commit0 3c0cd50d09e268004a9b83702692760da415e3e4
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global date 20261130
+%global date 20261208
 
 %global commit1 1e2e3a35993609da1d89ac170b907719d555f4b3
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
@@ -31,7 +31,7 @@
 
 Name:           tg_owt
 Version:        0
-Release:        159%{?dist}
+Release:        160%{?dist}
 Summary:        WebRTC library for the Telegram messenger
 
 # Main project - BSD

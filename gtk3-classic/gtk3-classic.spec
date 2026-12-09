@@ -22,7 +22,7 @@
 %global __provides_exclude_from ^%{_libdir}/gtk-3.0
 
 %global classic_url https://github.com/lah7/gtk3-classic
-%global classic_ver 3.24.52
+%global classic_ver 3.24.52-2
 %if 0%(echo %{classic_ver} | grep -q \\. ; echo $?) == 0
 %global mspkgver %{classic_ver}
 %else
@@ -37,7 +37,7 @@
 
 Name:           %{pkgname}-classic
 Version:        3.24.52
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        The GIMP ToolKit (GTK+), a library for creating GUIs for X
 
 Epoch:          2
@@ -157,6 +157,7 @@ patch_command file-chooser__file_units.patch
 patch_command file-chooser__typeahead.patch
 patch_command fixes__labels-wrapping.patch
 patch_command fixes__primary_selection.patch
+patch_command fixes__css_background_image_blurry.patch
 patch_command fixes__wayland_dialogs_header_setting.patch
 patch_command other__mnemonics-delay.patch
 patch_command other__remove_dead_keys_underline.patch
@@ -250,6 +251,9 @@ echo "%{_libdir}/%{name}" \
 
 
 %changelog
+* Mon Dec 07 2026 Phantom X <megaphantomx at hotmail dot com> - 2:3.24.52-3
+- 3.24.52-2
+
 * Fri Jul 24 2026 Phantom X <megaphantomx at hotmail dot com> - 2:3.24.52-2
 - Sync Fedora patches
 

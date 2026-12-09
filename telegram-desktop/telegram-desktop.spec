@@ -49,7 +49,7 @@
 %global cppgir_ver 47cf94f
 
 Name:           telegram-desktop
-Version:        7.5.0
+Version:        7.5.2
 Release:        100%{?dist}
 Summary:        Telegram Desktop official messaging app
 
@@ -132,7 +132,11 @@ BuildRequires:  pkgconfig(openh264)
 BuildRequires:  pkgconfig(opus)
 BuildRequires:  pkgconfig(rnnoise)
 BuildRequires:  cmake(tde2e)
-BuildRequires:  tlottie-devel
+BuildRequires:  pkgconfig(tinyasr)
+BuildRequires:  pkgconfig(tinylid)
+BuildRequires:  pkgconfig(tlottie)
+BuildRequires:  pkgconfig(tmarkdown_c)
+BuildRequires:  pkgconfig(tmath_c)
 BuildRequires:  wallet-engine-devel
 
 BuildRequires:  cargo
@@ -427,6 +431,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.desktop
 
 
 %changelog
+* Tue Dec 08 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.5.2-100
+- 7.5.2
+
 * Thu Dec 03 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.5.0-100
 - 7.5.0
 

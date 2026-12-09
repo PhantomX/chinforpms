@@ -36,7 +36,7 @@ BuildArch:      noarch
 %global shortcommit5 %(c=%{commit5}; echo ${c:0:7})
 %global srcname5 SPIRV-Headers
 
-%global commit6 8864cdc896bbc2a9b6eb36b3218fc9ef57908d77
+%global commit6 6802bb4733b63ed5efd3adb308a6c885ef180ea1
 %global shortcommit6 %(c=%{commit6}; echo ${c:0:7})
 %global srcname6 Vulkan-Headers
 
@@ -44,7 +44,7 @@ BuildArch:      noarch
 %global shortcommit7 %(c=%{commit7}; echo ${c:0:7})
 %global srcname7 libdisplay-info
 
-%global commit8 43d274a81abd3196725b2e6f9d0e9145f7e6d4d3
+%global commit8 2ecf5bc90a18faf8ed54d2e54f5bb973fdfc445f
 %global shortcommit8 %(c=%{commit8}; echo ${c:0:7})
 %global srcname8 dxbc-spirv
 
@@ -76,7 +76,7 @@ BuildArch:      noarch
 %global valve_url https://github.com/ValveSoftware/dxvk
 
 Name:           wine-%{pkgname}
-Version:        3.2
+Version:        3.2.1
 Release:        100%{?dist}
 Epoch:          1
 Summary:        Vulkan-based D3D8, D3D9, D3D10 and D3D11 implementation for Linux / Wine
@@ -311,6 +311,9 @@ install -pm0755 wine%{pkgname}cfg %{buildroot}%{_bindir}/
 
 
 %changelog
+* Tue Dec 08 2026 Phantom X <megaphantomx at hotmail dot com> - 1:3.2.1-100
+- 3.2.1
+
 * Thu Nov 26 2026 Phantom X <megaphantomx at hotmail dot com> - 1:3.2-100
 - 3.2
 
