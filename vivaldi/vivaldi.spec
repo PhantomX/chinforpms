@@ -23,7 +23,7 @@
 %global vivaldi_ver %%(echo %{version} | cut -d. -f-2)
 
 Name:           vivaldi
-Version:        8.3.4191.52
+Version:        8.3.4191.55
 Release:        1%{?dist}
 Summary:        Web browser
 
@@ -214,6 +214,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdat
 
 
 %changelog
+* Wed Dec 09 2026 - 8.3.4191.55-1
+- 8.3.4191.55
+
 * Wed Dec 02 2026 - 8.3.4191.52-1
 - 8.3.4191.52
 
