@@ -194,6 +194,7 @@ joy2key
 kdocker
 keepassxc
 -kernel-tools
+keyd
 -kid3
 krename
 -kristall
