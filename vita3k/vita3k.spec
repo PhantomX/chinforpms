@@ -12,9 +12,9 @@
 %{?with_extra_flags:%global _pkg_extra_cxxflags %{?with_extra_flags}}
 %{!?_hardened_build:%global _pkg_extra_ldflags -Wl,-z,now}
 
-%global commit f34f11ee44cf04622826d27921a1ff0a02b8ba33
+%global commit 3bae7db7966341688c93a7a42ab5c6f12edf33c3
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261104
+%global date 20261212
 
 %bcond capstone 0
 %bcond ffmpeg 0
@@ -55,7 +55,7 @@
 %global shortcommit15 %(c=%{commit15}; echo ${c:0:7})
 %global srcname15 dlmalloc
 
-%global commit16 86458a0bd369d63ba4c2ef812cacbb6c9080c065
+%global commit16 dfa9202165da24c4ec93f5623f6d87e6f22bcd50
 %global shortcommit16 %(c=%{commit16}; echo ${c:0:7})
 %global srcname16 dynarmic
 
@@ -87,7 +87,7 @@
 %global shortcommit25 %(c=%{commit25}; echo ${c:0:7})
 %global srcname25 printf
 
-%global commit26 e21df9a74852433f48d6593b8ef203dc7c424e05
+%global commit26 e9c5c7c4489a20ce2cb1a8b517caf00556594a12
 %global shortcommit26 %(c=%{commit26}; echo ${c:0:7})
 %global srcname26 psvpfstools
 
@@ -95,7 +95,7 @@
 %global shortcommit27 %(c=%{commit27}; echo ${c:0:7})
 %global srcname27 stb
 
-%global commit28 05cceee0df3b8d7c6fa87e9638af311dbabc63cb
+%global commit28 f2a4f2529e7e71844c9e434b877770a21ecf7587
 %global shortcommit28 %(c=%{commit28}; echo ${c:0:7})
 %global srcname28 tracy
 
@@ -135,7 +135,7 @@
 %global shortcommit262 %(c=%{commit262}; echo ${c:0:7})
 %global srcname262 libzrif
 
-%global commit263 d14381f871a69009bd18b2aaec2213a6738bebba
+%global commit263 05d43a06a6189302d31091c65e4fc8707476eef3
 %global shortcommit263 %(c=%{commit263}; echo ${c:0:7})
 %global srcname263 psvpfsparser
 
@@ -157,10 +157,11 @@
 %global oc_url https://github.com/ocornut
 %global kw_url https://github.com/korewawatchful
 
+# git rev-list HEAD --count
 %global sbuild %%(echo %{version} | cut -d. -f4)
 
 Name:           vita3k
-Version:        0.2.0.4263
+Version:        0.2.0.4579
 Release:        1%{?dist}
 Summary:        Experimental PlayStation Vita emulator
 
@@ -287,7 +288,7 @@ BuildRequires:  cmake(Qt6Multimedia)
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6Widgets)
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  cmake(Qt6CorePrivate)
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 %if %{with spdlog}
 BuildRequires:  cmake(spdlog) >= 1.15.2
@@ -496,6 +497,7 @@ mv external/ffmpeg/include/linux/x86_64/lib/*.a %{_vpath_builddir}/external/ffmp
 %if %{with ffmpeg}
   -DVITA3K_FORCE_SYSTEM_FFMPEG:BOOL=ON \
 %endif
+  -DVITA3K_USE_SYSTEM_SDL:BOOL=ON \
   -DXXH_X86DISPATCH_ALLOW_AVX:BOOL=ON \
   -DUSE_VITA3K_UPDATE:BOOL=OFF \
   -DUSE_DISCORD_RICH_PRESENCE:BOOL=OFF \

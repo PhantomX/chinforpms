@@ -163,7 +163,7 @@ BuildRequires:  cmake(Qt6ShaderTools)
 BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6Widgets)
 %if %{with qt_private}
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  cmake(Qt6GuiPrivate)
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 %else
 BuildRequires:  cmake(KF6WindowSystem)

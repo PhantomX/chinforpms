@@ -1,6 +1,6 @@
-%global commit dcd7cddafa4b95776cf5d117549ad58e17f23764
+%global commit a68c2574424a06f2058936b3e9aaca0c6cc655d3
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261022
+%global date 20261209
 %bcond snapshot 1
 
 %global commit1 800f5422ac9d9e0ad59cd860a2ef3a679588acb4
@@ -17,7 +17,7 @@
 
 Name:           cubeb
 Version:        0.2
-Release:        59%{?dist}
+Release:        60%{?dist}
 Summary:        Cross platform audio library
 
 License:        ISC

@@ -240,6 +240,7 @@ nicotine+
 noise-suppression-for-voice
 -ntsync
 -ntsync-kmod
+nup
 -nvtop
 openbor
 openbor4

@@ -11,7 +11,7 @@
 
 Name:           ff7tk
 Version:        1.3.1.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A toolkit for making programs that edit final fantasy 7
 
 License:        LGPL-3.0-or-later
@@ -102,6 +102,9 @@ rmdir -p %{buildroot}%{_datadir}/%{name} || :
 
 
 %changelog
+* Sat Dec 12 2026 Phantom X <megaphantomx at hotmail dot com> - 1.3.1.0-5.20260821gitcb876ba
+- Rebuild (qt6)
+
 * Sun May 17 2026 Phantom X <megaphantomx at hotmail dot com> - 1.3.1.0-3.20251209git0118f5e
 - Rebuild (qt6)
 

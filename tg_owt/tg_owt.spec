@@ -7,9 +7,9 @@
 %global debug_package %{nil}
 %endif
 
-%global commit0 3c0cd50d09e268004a9b83702692760da415e3e4
+%global commit0 b0f60203a4348eb4062346a18276170a499f9234
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global date 20261208
+%global date 20261209
 
 %global commit1 1e2e3a35993609da1d89ac170b907719d555f4b3
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
@@ -31,7 +31,7 @@
 
 Name:           tg_owt
 Version:        0
-Release:        160%{?dist}
+Release:        161%{?dist}
 Summary:        WebRTC library for the Telegram messenger
 
 # Main project - BSD
@@ -58,6 +58,7 @@ Patch1000:      0001-fix-build-with-bundled-absl.patch
 BuildRequires:  cmake(absl) >= 20220623
 %endif
 BuildRequires:  pkgconfig(alsa)
+BuildRequires:  pkgconfig(dav1d)
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(gbm)

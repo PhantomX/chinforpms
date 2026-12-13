@@ -1,14 +1,14 @@
-From b7371e82f4676f334252f491a9e6e7c0450509ed Mon Sep 17 00:00:00 2001
+From 039acbf15e736e184e21d00b46a414c438f57bb1 Mon Sep 17 00:00:00 2001
 From: Phantom X <PhantomX@users.noreply.github.com>
 Date: Sun, 12 Nov 2023 10:41:37 -0300
 Subject: [PATCH] Use system libraries
 
 ---
- external/CMakeLists.txt | 96 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 95 insertions(+), 1 deletion(-)
+ external/CMakeLists.txt | 91 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 90 insertions(+), 1 deletion(-)
 
 diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
-index 110a70f..39b909d 100644
+index 4236558..47c9e62 100644
 --- a/external/CMakeLists.txt
 +++ b/external/CMakeLists.txt
 @@ -28,15 +28,24 @@ function(check_submodules_present)
@@ -66,16 +66,9 @@ index 110a70f..39b909d 100644
  
  add_subdirectory(substitute EXCLUDE_FROM_ALL)
  
-@@ -80,8 +103,19 @@ add_subdirectory(libfat16)
- add_library(miniz STATIC miniz/miniz.c miniz/miniz.h)
- target_include_directories(miniz PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/miniz")
- 
-+find_package(SDL3 GLOBAL)
-+if(SDL3_FOUND)
-+	message(STATUS "Using the system sdl3")
-+else()
- add_subdirectory(sdl)
-+endif()
+@@ -84,6 +107,12 @@ if(NOT VITA3K_USE_SYSTEM_SDL)
+ 	add_subdirectory(sdl)
+ endif()
  
 +find_package(cubeb)
 +if(cubeb_FOUND)
@@ -86,7 +79,7 @@ index 110a70f..39b909d 100644
  # Cubeb setup, from https://github.com/RPCS3/rpcs3/blob/master/3rdparty/cubeb/CMakeLists.txt
  set(BUILD_SHARED_LIBS FALSE CACHE BOOL "Don't build shared libs")
  set(BUILD_TESTS FALSE CACHE BOOL "Don't build tests")
-@@ -103,6 +137,7 @@ elseif (ARCHITECTURE STREQUAL "x86_64")
+@@ -105,6 +134,7 @@ elseif (ARCHITECTURE STREQUAL "x86_64")
  		_USE_SSE2
  	)
  endif ()
@@ -94,7 +87,7 @@ index 110a70f..39b909d 100644
  
  if(ANDROID)
  	if(ARCHITECTURE STREQUAL "arm64")
-@@ -137,9 +172,16 @@ endif()
+@@ -143,10 +173,17 @@ endif()
  add_library(vita-toolchain INTERFACE)
  target_include_directories(vita-toolchain INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/vita-toolchain/src")
  
@@ -106,12 +99,13 @@ index 110a70f..39b909d 100644
 +else()
  option(YAML_CPP_BUILD_TOOLS "Enable parse tools" OFF)
  option(YAML_CPP_BUILD_CONTRIB "Enable contrib stuff in library" OFF)
+ option(BUILD_TESTING "Build tests" OFF)
  add_subdirectory(yaml-cpp EXCLUDE_FROM_ALL)
 +endif()
  
  if(USE_DISCORD_RICH_PRESENCE)
  	if(NOT EXISTS "${CMAKE_BINARY_DIR}/external/discord_game_sdk.zip")
-@@ -217,12 +259,22 @@ target_include_directories(dlmalloc PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/dlmalloc
+@@ -224,12 +261,22 @@ target_include_directories(dlmalloc PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/dlmalloc
  target_compile_definitions(dlmalloc PUBLIC ONLY_MSPACES=1)
  target_compile_definitions(dlmalloc PUBLIC USE_LOCK=0)
  
@@ -133,8 +127,8 @@ index 110a70f..39b909d 100644
 +else()
  target_include_directories(vulkan INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/VulkanMemoryAllocator-Hpp/Vulkan-Headers/include")
  if(APPLE)
- 	if(NOT EXISTS "${CMAKE_BINARY_DIR}/external/MoltenVK-macos.tar")
-@@ -261,12 +313,38 @@ elseif(ANDROID AND NOT (CMAKE_BUILD_TYPE STREQUAL "Release"))
+ 	if(VITA3K_USE_SYSTEM_MOLTENVK)
+@@ -275,12 +322,38 @@ elseif(ANDROID AND NOT (CMAKE_BUILD_TYPE STREQUAL "Release"))
  		file(COPY "${CMAKE_BINARY_DIR}/external/validation_layers/${VALIDATION_BINARY}/${ANDROID_ABI}" DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/../android/prebuilt")
  	endif()
  endif()
@@ -173,7 +167,7 @@ index 110a70f..39b909d 100644
  if(ANDROID)
  	set(USE_STATIC_ANDROID_FFMPEG ON)
  endif()
-@@ -275,6 +353,7 @@ if(MINGW)
+@@ -289,6 +362,7 @@ if(MINGW)
  	# libavutil needs bcrypt; Boost.Filesystem used to pull it in
  	target_link_libraries(ffmpeg INTERFACE bcrypt)
  endif()
@@ -181,7 +175,7 @@ index 110a70f..39b909d 100644
  
  if(APPLE OR NOT FORCE_BUILD_OPENSSL_MAC)
  	execute_process(
-@@ -404,6 +483,13 @@ add_library(libatrac9 STATIC ${LIBATRAC9_SOURCES})
+@@ -418,6 +492,13 @@ add_library(libatrac9 STATIC ${LIBATRAC9_SOURCES})
  
  target_include_directories(libatrac9 PUBLIC LibAtrac9/C/src)
  
@@ -195,7 +189,7 @@ index 110a70f..39b909d 100644
  option(BUILD_SHARED_LIBS "Build shared library" OFF)
  option(XXHASH_BUILD_XXHSUM "Build the xxhsum binary" OFF)
  option(XXH_X86DISPATCH_ALLOW_AVX "Allow building XXH3 with AVX even if it crashes on SSE2-Only CPUs" OFF)
-@@ -414,6 +500,7 @@ add_subdirectory(xxHash/cmake_unofficial EXCLUDE_FROM_ALL)
+@@ -428,6 +509,7 @@ add_subdirectory(xxHash/cmake_unofficial EXCLUDE_FROM_ALL)
  if(XXH_X86DISPATCH_ALLOW_AVX)
  	target_compile_definitions(xxhash PRIVATE XXH_X86DISPATCH_ALLOW_AVX)
  endif()
@@ -203,7 +197,7 @@ index 110a70f..39b909d 100644
  
  # Tracy
  if(NOT (CMAKE_BUILD_TYPE STREQUAL "Release"))
-@@ -469,9 +556,16 @@ endif()
+@@ -483,9 +565,16 @@ endif()
  set(NFD_PORTAL ON)
  
  if(NOT ANDROID)
@@ -221,5 +215,5 @@ index 110a70f..39b909d 100644
  endif()
 +endif()
 -- 
-2.56.0
+2.56.1
 

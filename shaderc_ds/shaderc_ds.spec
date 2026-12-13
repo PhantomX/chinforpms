@@ -1,9 +1,9 @@
 # Glslang revision from packaged version
 %global glslang_version 68e3b08d98fd184a22ebe5ea3f1a068dd5eee026
 
-%global commit 4984f691acbbb22d5b11b786330c4b6e6c4a9820
+%global commit 0465ccb0128d8493dffb566fa8e30b3754b31ab4
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261009
+%global date 20261209
 
 %global dist .%{date}git%{shortcommit}%{?dist}
 
@@ -11,7 +11,7 @@
 
 Name:           %{pkgname}_ds
 Version:        2026.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Epoch:          1
 Summary:        Collection of tools, libraries, and tests for Vulkan shader compilation
 

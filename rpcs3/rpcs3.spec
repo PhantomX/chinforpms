@@ -47,9 +47,9 @@
 # Enable system yaml-cpp (need -fexceptions support)
 %bcond yamlcpp 0
 
-%global commit 0ca5eb0efe50ec4e8aa07892ab86d57842246eb4
+%global commit 33afa21ffc9df88724b54fe610661dff569353ef
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261125
+%global date 20261210
 %bcond snapshot 1
 
 %global commit10 c8033ce9d039e7f9d134877c363397b3cfe20816
@@ -80,7 +80,7 @@
 %global shortcommit16 %(c=%{commit16}; echo ${c:0:7})
 %global srcname16 yaml-cpp
 
-%global commit17 9325424011892abacc0ce42b8bb1a8ae20264b9b
+%global commit17 1c688c3e924e22b3173c4475b334a9f2cf48f551
 %global shortcommit17 %(c=%{commit17}; echo ${c:0:7})
 %global srcname17 Fusion
 
@@ -123,7 +123,7 @@
 %global sbuild %%(echo %{version} | cut -d. -f4)
 
 Name:           rpcs3
-Version:        0.0.43.20663
+Version:        0.0.44.20769
 Release:        1%{?dist}
 Summary:        PS3 emulator/debugger
 
@@ -280,11 +280,11 @@ BuildRequires:  cmake(Qt6Core) >= 6.8.0
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  cmake(Qt6GuiPrivate)
 BuildRequires:  cmake(Qt6Multimedia)
 BuildRequires:  cmake(Qt6MultimediaWidgets)
 BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6Widgets)
-BuildRequires:  qt6-qtbase-private-devel
 
 Requires:       hicolor-icon-theme
 Requires:       shared-mime-info
@@ -540,6 +540,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.metain
 
 
 %changelog
+* Sat Dec 12 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.44.20769-1.20261210git33afa21
+- 0.0.44
+
 * Wed Oct 07 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.43.104-1.20261006git55a3aff
 - 0.0.43
 

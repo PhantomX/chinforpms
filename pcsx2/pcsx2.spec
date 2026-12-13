@@ -51,7 +51,7 @@
 %global xbyak_ver 7.41.1
 
 Name:           pcsx2
-Version:        2.9.210
+Version:        2.9.226
 Release:        1%{?dist}
 Summary:        A Sony Playstation2 emulator
 

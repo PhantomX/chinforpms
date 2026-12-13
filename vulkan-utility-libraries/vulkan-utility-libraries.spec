@@ -4,7 +4,7 @@
 %global with_sdk 0
 
 Name:           vulkan-utility-libraries
-Version:        1.4.370
+Version:        1.4.371
 Release:        100%{?dist}
 Summary:        Vulkan utility libraries
 
@@ -72,6 +72,9 @@ Provides:       vulkan-validation-layers-devel%{?_isa} = %{version}-%{release}
 
 
 %changelog
+* Sat Dec 12 2026 Phantom X <megaphantomx at hotmail dot com> - 1.4.371-100
+- 1.4.371
+
 * Sat Dec 05 2026 Phantom X <megaphantomx at hotmail dot com> - 1.4.370-100
 - 1.4.370
 

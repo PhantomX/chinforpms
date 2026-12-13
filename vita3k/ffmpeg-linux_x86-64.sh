@@ -77,6 +77,7 @@ PROTOCOLS="\
     --enable-protocol=file"
 
 EXTRA="\
+    --disable-vulkan \
     --enable-bsf=mjpeg2jpeg \
     --enable-indev=dshow"
 

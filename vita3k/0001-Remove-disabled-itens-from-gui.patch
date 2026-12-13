@@ -1,34 +1,34 @@
-From 0628aaeae8482b7720ffc7782130d134fda275c0 Mon Sep 17 00:00:00 2001
+From 79ddbca83e98868001c4c3c73597b6c4b2371f30 Mon Sep 17 00:00:00 2001
 From: Phantom X <PhantomX@users.noreply.github.com>
 Date: Sun, 26 Jul 2026 21:41:46 -0300
 Subject: [PATCH] Remove disabled itens from gui
 
 ---
  vita3k/gui-qt/CMakeLists.txt               |  1 -
- vita3k/gui-qt/include/gui-qt/main_window.h |  2 --
- vita3k/gui-qt/src/main_window.cpp          | 16 ++++----------
- vita3k/gui-qt/src/main_window.ui           |  5 -----
+ vita3k/gui-qt/include/gui-qt/main_window.h |  3 ---
+ vita3k/gui-qt/src/main_window.cpp          | 18 +++++++---------
+ vita3k/gui-qt/src/main_window.ui           |  7 ------
  vita3k/gui-qt/src/settings_dialog.cpp      | 25 ----------------------
  vita3k/gui-qt/src/settings_dialog.ui       | 21 ------------------
- 6 files changed, 4 insertions(+), 66 deletions(-)
+ 6 files changed, 8 insertions(+), 67 deletions(-)
 
 diff --git a/vita3k/gui-qt/CMakeLists.txt b/vita3k/gui-qt/CMakeLists.txt
-index 57e3a28..dd9a932 100644
+index ddea9d5..123a186 100644
 --- a/vita3k/gui-qt/CMakeLists.txt
 +++ b/vita3k/gui-qt/CMakeLists.txt
-@@ -29,7 +29,6 @@ add_library(gui-qt STATIC
-     src/vita_theme.cpp
+@@ -32,7 +32,6 @@ add_library(gui-qt STATIC
      src/vita_themes_dialog.cpp
+     src/save_data_manager_dialog.cpp
      src/trophy_collection_dialog.cpp
 -    src/update_manager.cpp
      src/gui_language.cpp
      src/user_management_dialog.cpp
      src/welcome_dialog.cpp
 diff --git a/vita3k/gui-qt/include/gui-qt/main_window.h b/vita3k/gui-qt/include/gui-qt/main_window.h
-index 929c45a..75fc080 100644
+index 88cced2..4921ce7 100644
 --- a/vita3k/gui-qt/include/gui-qt/main_window.h
 +++ b/vita3k/gui-qt/include/gui-qt/main_window.h
-@@ -88,7 +88,6 @@ private slots:
+@@ -91,7 +91,6 @@ private slots:
      void on_about_action_triggered();
      void on_about_qt_action_triggered();
      void on_controls_action_triggered();
@@ -36,7 +36,15 @@ index 929c45a..75fc080 100644
      void on_app_selected(const app::AppEntry &app);
      void open_settings(int tab_index = 0);
      void apply_ui_language(const QString &locale_tag);
-@@ -189,7 +188,6 @@ private:
+@@ -153,7 +152,6 @@ private:
+     void update_audio_backend_button();
+     void update_ngs_button();
+     void update_volume_button();
+-    void update_update_available_button();
+     void refresh_status_bar();
+     void save_config();
+     void save_config(const Config &desired_cfg);
+@@ -196,7 +194,6 @@ private:
      CtrlKeyboardFilter *m_kb_filter = nullptr;
      QPointer<DebugWidget> m_debug_widget;
      LiveAreaWidget *m_live_area_widget = nullptr;
@@ -45,10 +53,10 @@ index 929c45a..75fc080 100644
      QPointer<SettingsDialog> m_settings_dialog;
      QPointer<VitaThemesDialog> m_vita_themes_dialog;
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index beb788a..3493103 100644
+index bf9cc28..5ac48cf 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
-@@ -42,7 +42,6 @@
+@@ -46,7 +46,6 @@
  #include <gui-qt/theme_manager.h>
  #include <gui-qt/theme_surface.h>
  #include <gui-qt/trophy_collection_dialog.h>
@@ -56,20 +64,32 @@ index beb788a..3493103 100644
  #include <gui-qt/user_management_dialog.h>
  #include <gui-qt/vita_themes_dialog.h>
  #include <gui-qt/welcome_dialog.h>
-@@ -500,12 +499,6 @@ void MainWindow::initialize() {
+@@ -174,7 +173,6 @@ void MainWindow::changeEvent(QEvent *event) {
+         setWindowTitle(QString::fromStdString(window_title));
+         refresh_emulation_actions();
+         refresh_status_bar();
+-        update_update_available_button();
+         if (m_search_bar)
+             m_search_bar->setPlaceholderText(tr("Search..."));
+         m_ui->toolbar_fullscreen->setText(m_fullscreen ? tr("Exit Fullscreen") : tr("Fullscreen"));
+@@ -527,6 +525,7 @@ void MainWindow::initialize() {
      setAcceptDrops(true);
  
      setup_status_bar();
--    m_update_manager = new UpdateManager(this);
--    connect(m_update_manager, &UpdateManager::update_available_changed, this, [this](const bool available) {
--        m_update_available = available;
--        update_update_available_button();
--    });
--    update_update_available_button();
- 
++#if 0
+     m_update_manager = new UpdateManager(this);
+     connect(m_update_manager, &UpdateManager::update_available_changed, this, [this](const bool available) {
+         m_update_available = available;
+@@ -551,7 +550,7 @@ void MainWindow::initialize() {
+         restart_arguments << QStringLiteral("--keep-config");
+     m_update_manager->set_restart_arguments(restart_arguments);
+     update_update_available_button();
+-
++#endif
      setMinimumSize(350, minimumSizeHint().height());
      restore_window_state();
-@@ -549,6 +542,7 @@ void MainWindow::initialize() {
+ 
+@@ -594,6 +593,7 @@ void MainWindow::initialize() {
          welcome.exec();
      }
  
@@ -77,7 +97,7 @@ index beb788a..3493103 100644
      if (m_update_manager) {
          const auto startup_mode = static_cast<UpdateStartupMode>(emuenv.cfg.check_for_updates_mode);
          if (startup_mode != UPDATE_STARTUP_OFF) {
-@@ -572,6 +566,7 @@ void MainWindow::initialize() {
+@@ -617,6 +617,7 @@ void MainWindow::initialize() {
              });
          }
      }
@@ -85,7 +105,7 @@ index beb788a..3493103 100644
  
      connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this]() {
          apply_stylesheet();
-@@ -775,11 +770,6 @@ void MainWindow::on_controls_action_triggered() {
+@@ -820,11 +821,6 @@ void MainWindow::on_controls_action_triggered() {
      present_tool_window(m_controls_dialog);
  }
  
@@ -97,7 +117,7 @@ index beb788a..3493103 100644
  void MainWindow::open_settings(int tab_index) {
      if (!m_settings_dialog) {
          m_settings_dialog = new SettingsDialog(emuenv, m_gui_settings, *m_theme_manager, {}, tab_index);
-@@ -1980,11 +1970,13 @@ void MainWindow::setup_status_bar() {
+@@ -2107,11 +2103,13 @@ void MainWindow::setup_status_bar() {
      });
      sb->addWidget(m_volume_button);
  
@@ -111,11 +131,52 @@ index beb788a..3493103 100644
  
      update_renderer_button();
      update_accuracy_button();
+@@ -2119,7 +2117,6 @@ void MainWindow::setup_status_bar() {
+     update_audio_backend_button();
+     update_ngs_button();
+     update_volume_button();
+-    update_update_available_button();
+ }
+ 
+ void MainWindow::update_renderer_button() {
+@@ -2194,6 +2191,7 @@ void MainWindow::update_volume_button() {
+     }
+ }
+ 
++#if 0
+ void MainWindow::update_update_available_button() {
+     if (!m_update_available_button)
+         return;
+@@ -2203,6 +2201,7 @@ void MainWindow::update_update_available_button() {
+     m_update_available_button->setVisible(m_update_available);
+     m_update_available_button->setToolTip(tr("Click to review the latest Vita3K release information."));
+ }
++#endif
+ 
+ void MainWindow::refresh_status_bar() {
+     const bool running = m_game_window != nullptr;
+@@ -2218,7 +2217,6 @@ void MainWindow::refresh_status_bar() {
+     m_accuracy_button->setEnabled(!running);
+     m_audio_backend_button->setEnabled(!running);
+     m_ngs_button->setEnabled(!running);
+-    update_update_available_button();
+ }
+ 
+ void MainWindow::save_config() {
 diff --git a/vita3k/gui-qt/src/main_window.ui b/vita3k/gui-qt/src/main_window.ui
-index 811ab37..d8ea746 100644
+index 7a2a3ff..d5ca838 100644
 --- a/vita3k/gui-qt/src/main_window.ui
 +++ b/vita3k/gui-qt/src/main_window.ui
-@@ -186,11 +186,6 @@
+@@ -97,8 +97,6 @@
+     </property>
+     <addaction name="welcome_dialog_action"/>
+     <addaction name="separator"/>
+-    <addaction name="check_for_updates_action"/>
+-    <addaction name="separator"/>
+     <addaction name="about_qt_action"/>
+     <addaction name="about_action"/>
+    </widget>
+@@ -191,11 +189,6 @@
      <string>Controls</string>
     </property>
    </action>
@@ -128,7 +189,7 @@ index 811ab37..d8ea746 100644
     <property name="text">
      <string>About Vita3k</string>
 diff --git a/vita3k/gui-qt/src/settings_dialog.cpp b/vita3k/gui-qt/src/settings_dialog.cpp
-index eeef2da..2644760 100644
+index e37ae6e..d2b9e85 100644
 --- a/vita3k/gui-qt/src/settings_dialog.cpp
 +++ b/vita3k/gui-qt/src/settings_dialog.cpp
 @@ -178,11 +178,8 @@ SettingsDialog::SettingsDialog(EmuEnvState &emuenv,
@@ -143,7 +204,7 @@ index eeef2da..2644760 100644
          m_ui->gb_emu_logging->setVisible(false);
          m_ui->gb_performance_overlay->setVisible(false);
          m_ui->gb_storage->setVisible(false);
-@@ -415,24 +412,9 @@ void SettingsDialog::load_config() {
+@@ -422,24 +419,9 @@ void SettingsDialog::load_config() {
      m_ui->boot_apps_fullscreen->setChecked(emuenv.cfg.boot_apps_full_screen);
      m_ui->show_live_area_screen->setChecked(emuenv.cfg.show_live_area_screen);
      m_ui->show_compile_shaders->setChecked(emuenv.cfg.show_compile_shaders);
@@ -168,7 +229,7 @@ index eeef2da..2644760 100644
  
      m_ui->log_level_box->clear();
      m_ui->log_level_box->addItems({ tr("Trace"), tr("Debug"), tr("Info"),
-@@ -655,14 +637,9 @@ void SettingsDialog::build_desired_config(Config &desired) const {
+@@ -666,14 +648,9 @@ void SettingsDialog::build_desired_config(Config &desired) const {
      desired.boot_apps_full_screen = m_ui->boot_apps_fullscreen->isChecked();
      desired.show_live_area_screen = m_ui->show_live_area_screen->isChecked();
      desired.show_compile_shaders = m_ui->show_compile_shaders->isChecked();
@@ -183,7 +244,7 @@ index eeef2da..2644760 100644
  
      desired.log_level = m_ui->log_level_box->currentIndex();
      desired.performance_overlay = m_ui->perf_overlay_enabled->isChecked();
-@@ -1235,13 +1212,11 @@ void SettingsDialog::setup_connections() {
+@@ -1264,13 +1241,11 @@ void SettingsDialog::setup_connections() {
          { m_ui->boot_apps_fullscreen, tr("Boot Games in Fullscreen"), m_tooltips->boot_fullscreen },
          { m_ui->show_live_area_screen, tr("Show Live Area Before Booting"), m_tooltips->show_live_area },
          { m_ui->show_compile_shaders, tr("Show Shader Compilation Hint"), m_tooltips->show_compile_shaders },
@@ -198,10 +259,10 @@ index eeef2da..2644760 100644
          { m_ui->label_perf_detail, tr("Overlay Detail"), m_tooltips->perf_overlay_detail },
          { m_ui->perf_overlay_detail_box, tr("Overlay Detail"), m_tooltips->perf_overlay_detail },
 diff --git a/vita3k/gui-qt/src/settings_dialog.ui b/vita3k/gui-qt/src/settings_dialog.ui
-index 8ca5c8d..be26073 100644
+index 6991f12..1c81d07 100644
 --- a/vita3k/gui-qt/src/settings_dialog.ui
 +++ b/vita3k/gui-qt/src/settings_dialog.ui
-@@ -1978,20 +1978,6 @@ QGroupBox[flat=&quot;true&quot;]::title {
+@@ -1777,20 +1777,6 @@ QGroupBox[flat=&quot;true&quot;]::title {
                       </property>
                      </widget>
                     </item>
@@ -222,7 +283,7 @@ index 8ca5c8d..be26073 100644
                     <item>
                      <widget class="QCheckBox" name="texture_cache">
                       <property name="text">
-@@ -1999,13 +1985,6 @@ QGroupBox[flat=&quot;true&quot;]::title {
+@@ -1798,13 +1784,6 @@ QGroupBox[flat=&quot;true&quot;]::title {
                       </property>
                      </widget>
                     </item>
@@ -237,5 +298,5 @@ index 8ca5c8d..be26073 100644
                   </widget>
                  </item>
 -- 
-2.55.0
+2.56.1
 
