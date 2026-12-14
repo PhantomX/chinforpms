@@ -5,7 +5,7 @@
 %global forkname youtube-dlc
 
 Name:           yt-dlp
-Version:        2026.12.06
+Version:        2026.12.12
 Release:        100%{?dist}
 Epoch:          1
 Summary:        A command-line program to download videos
@@ -138,6 +138,9 @@ install -pm0644 %{S:1} %{buildroot}%{_sysconfdir}/
 
 
 %changelog
+* Sun Dec 13 2026 Phantom X <megaphantomx at hotmail dot com> - 1:2026.12.12-100
+- 2026.12.12
+
 * Sun Dec 06 2026 Phantom X <megaphantomx at hotmail dot com> - 1:2026.12.06-100
 - 2026.12.06
 

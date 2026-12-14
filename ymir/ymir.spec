@@ -13,16 +13,16 @@
 %bcond avx2 0
 %bcond rtmidi 0
 
-%global commit 54e7e6ab9f0fd6962f3cac3b5374f1f51e6a441c
+%global commit 5729fa0eca35ebda42a36d1f48dbd29dd0fef9cb
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261117
+%global date 20261213
 %bcond snapshot 1
 
-%global commit10 1e2def448e43fb3362123ab5ff039c39e1ba5cfd
+%global commit10 683b9e31ea15eb69f1b81cc1defc7850d5f20b71
 %global shortcommit10 %(c=%{commit10}; echo ${c:0:7})
 %global srcname10 concurrentqueue
 
-%global commit11 b48d1afbe8ee8b238e2961dc363a949dd7304e23
+%global commit11 144727fad6ded3055d388dadc4072c9c25ee1891
 %global shortcommit11 %(c=%{commit11}; echo ${c:0:7})
 %global srcname11 imgui
 
@@ -30,7 +30,7 @@
 %global shortcommit12 %(c=%{commit12}; echo ${c:0:7})
 %global srcname12 mio
 
-%global commit13 31c1ad37456438565541f4919958214b6e762fb4
+%global commit13 21866938dc8288aec83f31bb02e655a0d3847cd7
 %global shortcommit13 %(c=%{commit13}; echo ${c:0:7})
 %global srcname13 stb
 
@@ -49,7 +49,7 @@
 %global pkgname Ymir
 
 Name:           ymir
-Version:        0.4.2
+Version:        0.4.3
 Release:        0.1%{?dist}
 Summary:        A Sega Saturn emulator
 
@@ -104,6 +104,11 @@ BuildRequires:  pkgconfig(alsa)
 Provides:       bundled(rtmidi) = %{rtmidi_ver}~git%{shortcommit14}
 %endif
 BuildRequires:  cmake(SDL3)
+BuildRequires:  cmake(SPIRV-Tools)
+BuildRequires:  cmake(VulkanHeaders)
+BuildRequires:  cmake(VulkanLoader)
+BuildRequires:  glslang
+BuildRequires:  glslc
 BuildRequires:  cmake(tomlplusplus)
 
 Requires:       vulkan-loader%{?_isa}
