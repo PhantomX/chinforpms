@@ -203,7 +203,7 @@ Summary: The Linux kernel
 %global released_kernel 1
 
 # define buildid .local
-%define specrpmversion 7.3.8
+%define specrpmversion 7.3.9
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
 %define baserelease 500
@@ -1259,7 +1259,6 @@ Patch5000: https://cdn.kernel.org/pub/linux/kernel/v%{kversion}.x/%{stable_patch
 %if !%{nopatches}
 
 Patch1: patch-%{patchversion}-redhat.patch
-Patch2: %{ark_url}/50a1d3b6874ec2efcc8e0d8b4f1d848223e9910b.patch#/kernel-ark-50a1d3b.patch
 
 # empty final patch to facilitate testing of kernel patches
 Patch999999: linux-kernel-test.patch
@@ -1278,6 +1277,8 @@ Patch1013: %{opensuse_url}/drm-qxl-fix-use-after-free-and-NULL-pointer-deref.pat
 Patch1500: %{kernel_url}/?id=4e5eb180d37cb222ed3c9b6772c6044e16c2a1c3#/kernel-stable-revert-4e5eb18.patch
 Patch1501: %{kernel_url}/?id=590c8856baadbc45c2e797b05f81152419f40cad#/kernel-stable-revert-590c885.patch
 Patch1502: %{kernel_url}/?id=700b16f5150ca86cc3f0e533738d1c38f19d5d2e#/kernel-stable-revert-700b16f.patch
+Patch1503: %{kernel_url}/?id=05eaf7e921956c1ca320373a9ffae1967e7d2809#/kernel-stable-revert-05eaf7e.patch
+Patch1504: %{kernel_url}/?id=b1faa94fde895e805fd837f171ac149a91ec8027#/kernel-stable-revert-b1faa94.patch
 
 %global patchwork_url https://patchwork.kernel.org
 %global patchwork_xdg_url https://patchwork.freedesktop.org/patch
@@ -1350,6 +1351,7 @@ Patch2072: %{zen_url}/commit/a02aad84ac1ad67c80476ab6c1f8127f250923a8.patch#/zen
 Patch2073: %{zen_url}/commit/19365a2fb4734680ac04d09bc0a7be0b5469adf7.patch#/zen-v%{patchversion}-fixes-19365a2.patch
 Patch2074: 0001-mm-vmscan-avoid-false-positive-Wuninitialized-warnin.patch
 Patch2075: 0001-mm-mglru-Sync-the-MGLRU-FG-backport-with-v5-of-the-s.patch
+Patch2076: 0001-mm-mglru-splice-all-generations-when-reparenting-a-m.patch
 
 # Add native cpu gcc optimization support
 Patch6000: 0001-kbuild-support-x86_64-ISA-levels.patch
@@ -2321,7 +2323,6 @@ ApplyPatch %{PATCH5000}
 %endif
 
 ApplyOptionalPatch %{PATCH1}
-ApplyOptionalPatch %{PATCH2}
 
 ApplyOptionalPatch %{PATCH999999}
 
@@ -2392,6 +2393,8 @@ ApplyPatch %{PATCH2030}
 ApplyPatch %{PATCH2031}
 ApplyPatch %{PATCH2032}
 
+ApplyPatch %{PATCH1504} -R
+ApplyPatch %{PATCH1503} -R
 ApplyPatch %{PATCH1502} -R
 ApplyPatch %{PATCH1501} -R
 ApplyPatch %{PATCH1500} -R
@@ -2431,6 +2434,7 @@ ApplyPatch %{PATCH2072}
 ApplyPatch %{PATCH2073}
 ApplyPatch %{PATCH2074}
 ApplyPatch %{PATCH2075}
+ApplyPatch %{PATCH2076}
 
 ApplyPatch %{PATCH6000}
 ApplyPatch %{PATCH6001}
@@ -5203,8 +5207,11 @@ fi\
 #
 #
 %changelog
+* Mon Dec 14 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.9-500.chinfo
+- 7.3.9
+
 * Sun Dec 06 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.8-500.chinfo
-- 7.3.5
+- 7.3.8
 
 * Mon Nov 30 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.7-500.chinfo
 - 7.3.7

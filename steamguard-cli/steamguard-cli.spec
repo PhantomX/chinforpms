@@ -4,10 +4,10 @@
 # Use vendor tarball
 %bcond vendor 1
 
-%global vendor_hash 63fe011c8eb9893d231bde129a31dc47
+%global vendor_hash a089eaab6ba07314095998dfccd665cc
 
 Name:           steamguard-cli
-Version:        0.18.4
+Version:        0.19.0
 Release:        1%{?dist}
 Summary:        Command line utility to generate Steam 2FA codes
 
@@ -585,6 +585,9 @@ sed \
 
 
 %changelog
+* Mon Dec 14 2026 Phantom X <megaphantomx at hotmail dot com> - 0.19.0-1
+- 0.19.0
+
 * Wed Sep 16 2026 Phantom X <megaphantomx at hotmail dot com> - 0.18.4-1
 - 0.18.4
 

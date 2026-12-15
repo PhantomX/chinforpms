@@ -9,7 +9,7 @@
 %global variantid  %{lua:variantid = string.gsub(rpm.expand("%{?variant}"), "-", "."); print(variantid)}
 
 %global package_name kernel%{?variant}
-%define specrpmversion 7.3.8
+%define specrpmversion 7.3.9
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
 %define baserelease 500
@@ -127,6 +127,9 @@ done
 %{_prefix}/*-linux-gnu/*
 
 %changelog
+* Mon Dec 14 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.9-500.chinfo
+- 7.3.9
+
 * Sun Dec 06 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.8-500.chinfo
 - 7.3.8
 

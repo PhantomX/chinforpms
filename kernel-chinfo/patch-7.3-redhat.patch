@@ -35,7 +35,9 @@
  drivers/firmware/efi/secureboot.c                  |  38 ++
  drivers/firmware/raspberrypi.c                     |  25 +
  .../gpu/drm/i915/display/intel_dp_link_training.c  |  16 +-
+ drivers/hwmon/dell-smm-hwmon.c                     |   8 +
  drivers/hwtracing/coresight/coresight-etm4x-core.c |  19 +
+ drivers/interconnect/qcom/sc8280xp.c               |   2 +
  drivers/iommu/Kconfig                              |  15 +
  drivers/iommu/Makefile                             |   1 +
  drivers/iommu/bcm2712-iommu-cache.c                |  84 ++++
@@ -53,6 +55,7 @@
  drivers/media/i2c/cvs/core.c                       |  14 +-
  drivers/media/i2c/cvs/v4l2.c                       |  82 ---
  drivers/media/pci/intel/ipu-bridge.c               | 189 ++++++-
+ drivers/media/pci/intel/ivsc/mei_csi.c             |  15 +-
  drivers/pci/quirks.c                               |  24 +
  drivers/pwm/Kconfig                                |   7 +
  drivers/pwm/Makefile                               |   1 +
@@ -77,7 +80,7 @@
  tools/testing/selftests/bpf/DENYLIST.rhel          |  76 +++
  tools/testing/selftests/bpf/Makefile               |   4 +-
  tools/testing/selftests/bpf/prog_tests/ksyms_btf.c |  31 --
- 82 files changed, 3030 insertions(+), 245 deletions(-)
+ 82 files changed, 3038 insertions(+), 228 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
 index 2729a542c4f3..7ad6583f7fae 100644
@@ -312,7 +315,7 @@ index 782389bd5cd3..33671e98b824 100644
  M:	Florian Fainelli <florian.fainelli@broadcom.com>
  M:	Ray Jui <rjui@broadcom.com>
 diff --git a/Makefile b/Makefile
-index 28ae92d9d760..9c5d02c52144 100644
+index 28af20dd07c0..23a67bb66a84 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -359,6 +359,17 @@ ifneq ($(filter install,$(MAKECMDGOALS)),)
@@ -425,10 +428,10 @@ index 1f4ebec68370..4f81fbdb85b5 100644
  };
  
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 70994918fab5..82e9d31d471b 100644
+index d353c673826c..767807472135 100644
 --- a/arch/arm64/Kconfig
 +++ b/arch/arm64/Kconfig
-@@ -1574,7 +1574,7 @@ endchoice
+@@ -1612,7 +1612,7 @@ endchoice
  
  config ARM64_FORCE_52BIT
  	bool "Force 52-bit virtual addresses for userspace"
@@ -1151,10 +1154,10 @@ index a670722ddd5a..748d1250a852 100644
  	return ctx.rc;
  }
 diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index e8189849eaa6..c8a54ab16ce4 100644
+index ba2f03854591..6a6cf3e53ae3 100644
 --- a/drivers/acpi/scan.c
 +++ b/drivers/acpi/scan.c
-@@ -1796,6 +1796,15 @@ static bool acpi_device_enumeration_by_parent(struct acpi_device *device)
+@@ -1864,6 +1864,15 @@ static bool acpi_device_enumeration_by_parent(struct acpi_device *device)
  	if (!acpi_match_device_ids(device, ignore_serial_bus_ids))
  		return false;
  
@@ -1622,6 +1625,25 @@ index 9a692f4fdfee..d77f971d9ad1 100644
  		encoder->set_signal_levels(encoder, crtc_state);
  }
  
+diff --git a/drivers/hwmon/dell-smm-hwmon.c b/drivers/hwmon/dell-smm-hwmon.c
+index 6c19d2d67011..4fbeb88c5556 100644
+--- a/drivers/hwmon/dell-smm-hwmon.c
++++ b/drivers/hwmon/dell-smm-hwmon.c
+@@ -1664,6 +1664,14 @@ static const struct dmi_system_id i8k_whitelist_fan_control[] __initconst = {
+ 		},
+ 		.driver_data = (void *)&i8k_fan_control_data[I8K_FAN_30A3_31A3],
+ 	},
++	{
++		.ident = "Dell Pro Precision 7 16 PW716260",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 7 16 PW716260"),
++		},
++		.driver_data = (void *)&i8k_fan_control_data[I8K_FAN_30A3_31A3],
++	},
+ 	{ }
+ };
+ 
 diff --git a/drivers/hwtracing/coresight/coresight-etm4x-core.c b/drivers/hwtracing/coresight/coresight-etm4x-core.c
 index 61e9971bdc6b..63286558662e 100644
 --- a/drivers/hwtracing/coresight/coresight-etm4x-core.c
@@ -1673,6 +1695,26 @@ index 61e9971bdc6b..63286558662e 100644
  	amba_driver_unregister(&etm4x_amba_driver);
  	platform_driver_unregister(&etm4_platform_driver);
  	etm4_pm_clear();
+diff --git a/drivers/interconnect/qcom/sc8280xp.c b/drivers/interconnect/qcom/sc8280xp.c
+index 15e284fcd89a..9b0221938188 100644
+--- a/drivers/interconnect/qcom/sc8280xp.c
++++ b/drivers/interconnect/qcom/sc8280xp.c
+@@ -1988,6 +1988,7 @@ static struct qcom_icc_bcm bcm_cn0 = {
+ 
+ static struct qcom_icc_bcm bcm_cn1 = {
+ 	.name = "CN1",
++	.keepalive = true,
+ 	.num_nodes = 67,
+ 	.nodes = { &qhs_ahb2phy0,
+ 		   &qhs_ahb2phy1,
+@@ -2141,6 +2142,7 @@ static struct qcom_icc_bcm bcm_nsb1 = {
+ 
+ static struct qcom_icc_bcm bcm_pci0 = {
+ 	.name = "PCI0",
++	.keepalive = true,
+ 	.num_nodes = 1,
+ 	.nodes = { &qns_pcie_gem_noc },
+ };
 diff --git a/drivers/iommu/Kconfig b/drivers/iommu/Kconfig
 index 6e07bd69467a..de85fba9c0a7 100644
 --- a/drivers/iommu/Kconfig
@@ -3366,6 +3408,46 @@ index 4d292ee2be59..1a6f41ee3667 100644
  	bridge->parse_sensor_fwnode = parse_sensor_fwnode;
  
  	ret = software_node_register(&bridge->ipu_hid_node);
+diff --git a/drivers/media/pci/intel/ivsc/mei_csi.c b/drivers/media/pci/intel/ivsc/mei_csi.c
+index c2917e156345..e95922fea4e9 100644
+--- a/drivers/media/pci/intel/ivsc/mei_csi.c
++++ b/drivers/media/pci/intel/ivsc/mei_csi.c
+@@ -30,6 +30,7 @@
+ #include <media/ipu6-pci-table.h>
+ #include <media/v4l2-async.h>
+ #include <media/v4l2-ctrls.h>
++#include <media/v4l2-device.h>
+ #include <media/v4l2-fwnode.h>
+ #include <media/v4l2-subdev.h>
+ 
+@@ -513,7 +514,7 @@ static int mei_csi_notify_bound(struct v4l2_async_notifier *notifier,
+ 				struct v4l2_async_connection *asd)
+ {
+ 	struct mei_csi *csi = notifier_to_csi(notifier);
+-	int pad;
++	int pad, ret;
+ 
+ 	pad = media_entity_get_fwnode_pad(&subdev->entity, asd->match.fwnode,
+ 					  MEDIA_PAD_FL_SOURCE);
+@@ -522,10 +523,14 @@ static int mei_csi_notify_bound(struct v4l2_async_notifier *notifier,
+ 
+ 	csi->remote = &subdev->entity.pads[pad];
+ 
+-	return media_create_pad_link(&subdev->entity, pad,
+-				     &csi->subdev.entity, CSI_PAD_SINK,
+-				     MEDIA_LNK_FL_ENABLED |
+-				     MEDIA_LNK_FL_IMMUTABLE);
++	ret = media_create_pad_link(&subdev->entity, pad,
++				    &csi->subdev.entity, CSI_PAD_SINK,
++				    MEDIA_LNK_FL_ENABLED |
++				    MEDIA_LNK_FL_IMMUTABLE);
++	if (ret)
++		return ret;
++
++	return v4l2_device_register_subdev_nodes(subdev->v4l2_dev);
+ }
+ 
+ static void mei_csi_notify_unbind(struct v4l2_async_notifier *notifier,
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
 index 50fcb6675357..bd550bff795f 100644
 --- a/drivers/pci/quirks.c
@@ -4216,7 +4298,7 @@ index b7c97f1c47c9..0a484f45b24a 100644
   * Miscellaneous stuff.
   */
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index aa15ff88539b..08ae6d9c9af1 100644
+index 7cfe85e6b0b4..7a470b03077b 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
 @@ -45,6 +45,8 @@ struct screen_info;
