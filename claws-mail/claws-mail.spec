@@ -24,7 +24,7 @@
 %global vc_url  https://git.claws-mail.org/?p=claws.git
 
 Name:           claws-mail
-Version:        4.4.0
+Version:        4.4.1
 Release:        100%{?dist}
 Epoch:          1
 Summary:        Email client and news reader based on GTK+
@@ -635,6 +635,9 @@ touch -r NEWS %{buildroot}%{_includedir}/%{name}/config.h
 
 
 %changelog
+* Fri Dec 18 2026 Phantom X <megaphantomx at hotmail dot com> - 1:4.4.1-100
+- 4.4.1
+
 * Fri Mar 20 2026 Phantom X <megaphantomx at hotmail dot com> - 1:4.4.0-100
 - 4.4.0
 
