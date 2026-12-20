@@ -203,7 +203,7 @@ Summary: The Linux kernel
 %global released_kernel 1
 
 # define buildid .local
-%define specrpmversion 7.3.9
+%define specrpmversion 7.3.10
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
 %define baserelease 500
@@ -1279,6 +1279,7 @@ Patch1501: %{kernel_url}/?id=590c8856baadbc45c2e797b05f81152419f40cad#/kernel-st
 Patch1502: %{kernel_url}/?id=700b16f5150ca86cc3f0e533738d1c38f19d5d2e#/kernel-stable-revert-700b16f.patch
 Patch1503: %{kernel_url}/?id=05eaf7e921956c1ca320373a9ffae1967e7d2809#/kernel-stable-revert-05eaf7e.patch
 Patch1504: %{kernel_url}/?id=b1faa94fde895e805fd837f171ac149a91ec8027#/kernel-stable-revert-b1faa94.patch
+Patch1505: %{kernel_url}/?id=4b387ab9548003f498c2e6f9d909a83f687c903d#/kernel-stable-revert-4b387ab.patch
 
 %global patchwork_url https://patchwork.kernel.org
 %global patchwork_xdg_url https://patchwork.freedesktop.org/patch
@@ -1293,6 +1294,8 @@ Patch2006: %{zen_url}/commit/1098ae70355cf173cb9d8e2bf0fffbae324b7d29.patch#/zen
 Patch2007: %{zen_url}/commit/47313297c3343b938b153cff8b7bf58cb20e69b6.patch#/zen-v%{patchversion}-fixes-4731329.patch
 Patch2008: %{zen_url}/commit/09299358b32e1892775c1faf7695cb6d67beda3d.patch#/zen-v%{patchversion}-fixes-0929935.patch
 Patch2009: %{zen_url}/commit/619e915180fe2906a33b59031dafa2d8856728be.patch#/zen-v%{patchversion}-fixes-619e915.patch
+Patch2100: %{zen_url}/commit/378ee07e5b3fba6ec3b084741185b26edcd8644d.patch#/zen-v%{patchversion}-fixes-378ee07.patch
+Patch2101: 0001-sched-deadline-Don-t-charge-core-sched-forced-idle-t.patch
 # zram-zcomp
 Patch2010: %{zen_url}/commit/200f8f1d7d74cfd4059de48cc4433693b61ffe20.patch#/zen-v%{patchversion}-zram-200f8f1.patch
 Patch2011: %{zen_url}/commit/70af1e08c9407a76b29a6ac1302e0a9665fb9e0b.patch#/zen-v%{patchversion}-zram-70af1e0.patch
@@ -2364,13 +2367,16 @@ ApplyPatch %{PATCH1013}
 ApplyPatch %{PATCH2000}
 ApplyPatch %{PATCH2001}
 ApplyPatch %{PATCH2002}
+ApplyPatch %{PATCH1505} -R
 ApplyPatch %{PATCH2003}
+ApplyPatch %{PATCH2101}
 ApplyPatch %{PATCH2004}
 ApplyPatch %{PATCH2005}
 ApplyPatch %{PATCH2006}
 ApplyPatch %{PATCH2007}
 ApplyPatch %{PATCH2008}
 ApplyPatch %{PATCH2009}
+ApplyPatch %{PATCH2100}
 
 ApplyPatch %{PATCH2010}
 ApplyPatch %{PATCH2011}
@@ -5207,6 +5213,9 @@ fi\
 #
 #
 %changelog
+* Sat Dec 19 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.10-500.chinfo
+- 7.3.10
+
 * Mon Dec 14 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.9-500.chinfo
 - 7.3.9
 

@@ -1,8 +1,8 @@
 %undefine _cmake_shared_libs
 
-%global commit 1bcc369e89f08243e0a462882fb1f3e42e51de3a
+%global commit e466fef5b122825090097eb78370638d554fd492
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20260924
+%global date 20261213
 %bcond snapshot 1
 
 %global commit10 2c32b6bf86f3c4a5539aa1f0bacbd59fe61759cf
@@ -30,8 +30,8 @@
 %global kg_url  https://github.com/KhronosGroup
 
 Name:           snes9x
-Version:        1.63.228
-Release:        2%{?dist}
+Version:        1.63.241
+Release:        1%{?dist}
 Summary:        SNES emulator
 
 License:        Other AND BSD-1-Clause AND Apache-2.0 AND BSD-3-Clause AND GPL-3.0-or-later AND CC0-1.0 AND MIT

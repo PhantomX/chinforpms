@@ -4,14 +4,14 @@
 # Use vendor tarball
 %bcond vendor 1
 
-%global vendor_hash 93efa8227b67824e718853d515ed03f0
+%global vendor_hash ea3eefb86ad84b54095b11cebddbc5ac
 %global vendor_pkg %{name}-%{version}-vendor.tar.xz
 
 %global pkgname RustConn
 %global appname io.github.totoshko88.%{pkgname}
 
 Name:           rustconn
-Version:        0.28.0
+Version:        0.28.1
 Release:        1%{?dist}
 Summary:        Modern connection manager for SSH, RDP, VNC, SPICE and more
 
@@ -111,8 +111,9 @@ Provides:       bundled(crate(blake2)) = 0.11.0
 Provides:       bundled(crate(block)) = 0.1.6
 Provides:       bundled(crate(block2)) = 0.6.2
 Provides:       bundled(crate(block-buffer)) = 0.10.4
-Provides:       bundled(crate(block-buffer)) = 0.12.2
+Provides:       bundled(crate(block-buffer)) = 0.12.3
 Provides:       bundled(crate(block-padding)) = 0.4.2
+Provides:       bundled(crate(blowfish)) = 0.10.0
 Provides:       bundled(crate(borsh)) = 1.9.0
 Provides:       bundled(crate(borsh-derive)) = 1.9.0
 Provides:       bundled(crate(bumpalo)) = 3.20.4
@@ -126,7 +127,7 @@ Provides:       bundled(crate(cairo-rs)) = 0.22.11
 Provides:       bundled(crate(cairo-sys-rs)) = 0.22.9
 Provides:       bundled(crate(cast)) = 0.3.0
 Provides:       bundled(crate(cbc)) = 0.2.1
-Provides:       bundled(crate(cc)) = 1.14.0
+Provides:       bundled(crate(cc)) = 1.15.0
 Provides:       bundled(crate(cfg_aliases)) = 0.2.2
 Provides:       bundled(crate(cfg-expr)) = 0.20.11
 Provides:       bundled(crate(cfg-if)) = 1.0.5
@@ -220,7 +221,7 @@ Provides:       bundled(crate(fdeflate)) = 0.3.7
 Provides:       bundled(crate(fearless_simd)) = 1.3.0
 Provides:       bundled(crate(ff)) = 0.14.0
 Provides:       bundled(crate(fiat-crypto)) = 0.3.0
-Provides:       bundled(crate(field-offset)) = 0.3.6
+Provides:       bundled(crate(field-offset)) = 0.3.7
 Provides:       bundled(crate(filetime)) = 0.2.30
 Provides:       bundled(crate(filtra)) = 0.1.1
 Provides:       bundled(crate(filtra_core)) = 0.1.1
@@ -361,7 +362,7 @@ Provides:       bundled(crate(keyboard-types)) = 0.8.3
 Provides:       bundled(crate(kqueue)) = 1.2.1
 Provides:       bundled(crate(kqueue-sys)) = 1.1.2
 Provides:       bundled(crate(ksni)) = 0.3.9
-Provides:       bundled(crate(kurbo)) = 0.13.1
+Provides:       bundled(crate(kurbo)) = 0.13.2
 Provides:       bundled(crate(lazy_static)) = 1.5.1
 Provides:       bundled(crate(libadwaita)) = 0.9.2
 Provides:       bundled(crate(libadwaita-sys)) = 0.9.2
@@ -377,7 +378,7 @@ Provides:       bundled(crate(locale_config)) = 0.3.0
 Provides:       bundled(crate(lock_api)) = 0.4.14
 Provides:       bundled(crate(log)) = 0.4.35
 Provides:       bundled(crate(lru-slab)) = 0.1.3
-Provides:       bundled(crate(lzma-rust2)) = 0.25.0
+Provides:       bundled(crate(lzma-rust2)) = 0.26.1
 Provides:       bundled(crate(mach2)) = 0.6.0
 Provides:       bundled(crate(malloc_buf)) = 0.0.6
 Provides:       bundled(crate(matchers)) = 0.2.0
@@ -391,7 +392,7 @@ Provides:       bundled(crate(minimal-lexical)) = 0.2.1
 Provides:       bundled(crate(miniz_oxide)) = 0.8.9
 Provides:       bundled(crate(miniz_oxide)) = 0.9.1
 Provides:       bundled(crate(mio)) = 1.2.6
-Provides:       bundled(crate(muda)) = 0.22.2
+Provides:       bundled(crate(muda)) = 0.22.3
 Provides:       bundled(crate(native-tls)) = 0.2.18
 Provides:       bundled(crate(ndk)) = 0.9.0
 Provides:       bundled(crate(ndk-context)) = 0.1.1
@@ -634,7 +635,7 @@ Provides:       bundled(crate(tokio-tungstenite)) = 0.29.0
 Provides:       bundled(crate(tokio-util)) = 0.7.20
 Provides:       bundled(crate(toml-1.2.3+spec)) = 1.1.0
 Provides:       bundled(crate(toml_datetime-1.1.3+spec)) = 1.1.0
-Provides:       bundled(crate(toml_edit-0.25.21+spec)) = 1.1.0
+Provides:       bundled(crate(toml_edit-0.25.22+spec)) = 1.1.0
 Provides:       bundled(crate(toml_parser-1.1.7+spec)) = 1.1.0
 Provides:       bundled(crate(toml_writer-1.2.0+spec)) = 1.1.0
 Provides:       bundled(crate(tower)) = 0.5.3
@@ -746,9 +747,9 @@ Provides:       bundled(crate(yoke)) = 0.8.4
 Provides:       bundled(crate(yoke-derive)) = 0.8.4
 Provides:       bundled(crate(yuv)) = 0.8.23
 Provides:       bundled(crate(zbus)) = 5.19.0
-Provides:       bundled(crate(zbus)) = 6.6.0
+Provides:       bundled(crate(zbus)) = 6.7.0
 Provides:       bundled(crate(zbus_macros)) = 5.19.0
-Provides:       bundled(crate(zbus_macros)) = 6.6.0
+Provides:       bundled(crate(zbus_macros)) = 6.7.0
 Provides:       bundled(crate(zbus_names)) = 4.3.5
 Provides:       bundled(crate(zbus_utils)) = 6.2.0
 Provides:       bundled(crate(zcheapstr)) = 1.4.0
@@ -763,9 +764,10 @@ Provides:       bundled(crate(zerovec)) = 0.11.9
 Provides:       bundled(crate(zerovec-derive)) = 0.11.7
 Provides:       bundled(crate(zgvariant)) = 2.0.0
 Provides:       bundled(crate(zgvariant_derive)) = 2.0.0
-Provides:       bundled(crate(zip)) = 9.9.0
+Provides:       bundled(crate(zip)) = 9.10.0
 Provides:       bundled(crate(zlib-rs)) = 0.6.10
 Provides:       bundled(crate(zmij)) = 1.0.23
+Provides:       bundled(crate(zocket)) = 0.2.1
 Provides:       bundled(crate(zopfli)) = 0.8.4
 Provides:       bundled(crate(zruntime)) = 0.2.5
 Provides:       bundled(crate(zstd)) = 0.14.5
@@ -900,6 +902,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{appname}.met
 
 
 %changelog
+* Sat Dec 19 2026 Phantom X <megaphantomx at hotmail dot com> - 0.28.1-1
+- 0.28.1
+
 * Thu Dec 17 2026 Phantom X <megaphantomx at hotmail dot com> - 0.28.0-1
 - 0.28.0
 

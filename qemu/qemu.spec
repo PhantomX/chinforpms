@@ -6,12 +6,24 @@
 
 %bcond systemtap 1
 
+ # EL9 lacks the documentation dependencies for Python 3.12.            
+%if 0%{?rhel} == 9 
+%bcond docs 1
+%else
+%bcond docs 0
+%endif
+
 %global libfdt_version 1.6.0
 %global libseccomp_version 2.4.0
 %global libusbx_version 1.0.23
-%global meson_version 0.61.3
+%global meson_version 1.6.0
 %global usbredir_version 0.7.1
 %global ipxe_version 20200823-5.git4bd064de
+
+%global build_python python3
+%if 0%{?rhel} == 9
+%global build_python python3.12
+%endif
 
 %global have_vmsr_helper 0
 %global have_memlock_limits 0
@@ -38,8 +50,8 @@
 %ifarch riscv64
 %global kvm_package   system-riscv
 %endif
-%ifarch loongarch64            
-%global kvm_package   system-loongarch64            
+%ifarch loongarch64
+%global kvm_package   system-loongarch64
 %endif
 
 %global modprobe_kvm_conf %{_sourcedir}/kvm.conf
@@ -173,6 +185,11 @@
 %global have_nitro 0
 %ifarch x86_64 aarch64
 %global have_nitro 1
+%endif
+
+%global have_openpgpverify 1
+%if 0%{?rhel} && 0%{?rhel} < 11
+%global have_openpgpverify 0
 %endif
 
 %if %{defined flatpak}
@@ -399,7 +416,7 @@ Obsoletes: sgabios-bin <= 1:0.20180715git-10.fc38
 Summary:        QEMU is a FAST! processor emulator
 Name:           qemu
 # If rc, use "~" instead "-", as ~rc1
-Version:        11.1.4
+Version:        11.2.0
 Release:        100%{?dist}
 Epoch:          2
 
@@ -428,7 +445,7 @@ ExcludeArch: %{ix86} %{arm}
 
 Source0:        %{dlurl}/%{name}-%{ver}.tar.xz
 Source1:        %{dlurl}/%{name}-%{ver}.tar.xz.sig
-Source2:        gpgkey-CEACC9E15534EBABB82D3FA03353C9CEF108B584.gpg
+Source2:        https://keys.openpgp.org/vks/v1/by-fingerprint/CEACC9E15534EBABB82D3FA03353C9CEF108B584#/gpgkey-CEACC9E15534EBABB82D3FA03353C9CEF108B584.asc
 
 Source10: qemu-guest-agent.service
 Source11: 99-qemu-guest-agent.rules
@@ -449,7 +466,14 @@ Patch: 0001-disable-busted-tests.patch
 Patch: 0002-TEMPORARY-increase-test-timeout.patch
 
 BuildRequires: gnupg2
+%if %{have_openpgpverify}
+BuildRequires: openpgpverify
+%endif
+# EL9 uses the Meson wheel bundled with QEMU.
+%if 0%{?rhel} != 9
 BuildRequires: meson >= %{meson_version}
+%endif
+BuildRequires: ninja-build
 BuildRequires: bison
 BuildRequires: flex
 BuildRequires: zlib-devel
@@ -458,13 +482,13 @@ BuildRequires: gnutls-devel
 BuildRequires: libselinux-devel
 BuildRequires: cyrus-sasl-devel
 BuildRequires: libaio-devel
-BuildRequires: python3-devel
-BuildRequires: python3-setuptools
-BuildRequires: python3-pip
+BuildRequires: %{build_python}-devel >= 3.12
+BuildRequires: %{build_python}-setuptools
+BuildRequires: %{build_python}-pip
 %if %{defined fedora}
 BuildRequires: python3-qemu-qmp
 %endif
-BuildRequires: python3-wheel
+BuildRequires: %{build_python}-wheel
 %if %{have_block_iscsi}
 BuildRequires: libiscsi-devel
 %endif
@@ -473,8 +497,10 @@ BuildRequires: libusbx-devel >= %{libusbx_version}
 %if %{have_usbredir}
 BuildRequires: usbredir-devel >= %{usbredir_version}
 %endif
+%if %{with docs}
 BuildRequires: python3-sphinx
 BuildRequires: python3-sphinx_rtd_theme
+%endif
 BuildRequires: libseccomp-devel >= %{libseccomp_version}
 # For network block driver
 BuildRequires: libcurl-devel
@@ -624,10 +650,6 @@ BuildRequires: libxdp-devel
 %if %{have_rutabaga_gfx}
 BuildRequires: rutabaga-gfx-ffi-devel
 %endif
-%if 0%{?rhel} <= 9
-# Builds on centos-stream 9 require python-tomli
-BuildRequires: python-tomli
-%endif
 %if %{have_qatzip}
 # --enable-qatzip
 BuildRequires: qatzip-devel
@@ -640,11 +662,13 @@ BuildRequires: libcbor-devel
 BuildRequires: igvm-devel
 %endif
 
+
 %if %{user_static}
 BuildRequires: glibc-static
 BuildRequires: glib2-static
 BuildRequires: zlib-static
 %endif
+
 
 # Requires for the Fedora 'qemu' metapackage
 %if %{user_dynamic}
@@ -695,11 +719,13 @@ the KVM hypervisor.
 This package provides documentation and auxiliary programs used with %{name}.
 
 
+%if %{with docs}
 %package docs
 Summary: %{name} documentation
 BuildArch: noarch
 %description docs
 %{name}-docs provides documentation files regarding %{name}.
+%endif
 
 
 %package -n qemu-img
@@ -745,7 +771,7 @@ Requires: %{name} = %{evr}
 The %{name}-tests rpm contains tests that can be used to verify
 the functionality of the installed %{name} package
 
-Install this package if you want access to the qemu-iotests.
+Install this package if you want access to qemu-iotests.
 
 
 %if %{have_libblkio}
@@ -1562,9 +1588,12 @@ This package provides the QEMU system emulator for Xtensa boards.
 
 
 
-
 %prep
-%autosetup -S git_am
+%if %{have_openpgpverify}
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%endif
+
+%autosetup -n qemu-%{version}%{?rcstr} -S git_am
 
 %global qemu_kvm_build qemu_kvm_build
 mkdir -p %{qemu_kvm_build}
@@ -1574,10 +1603,14 @@ mkdir -p %{static_builddir}
 
 
 %build
- # Linux supports CLI upto 128kb, but meson stops using            
-# inline ARGV at 16kb, hiding useful info from the logs.            
-# Tell it to use inline ARGV more, leaving 4kb slack            
-# in case of inaccurate length calculations in meson            
+%if 0%{?rhel} == 9
+export PYTHON=%{_bindir}/%{build_python}
+%endif
+
+# Linux supports CLI upto 128kb, but meson stops using
+# inline ARGV at 16kb, hiding useful info from the logs.
+# Tell it to use inline ARGV more, leaving 4kb slack
+# in case of inaccurate length calculations in meson
 export MESON_RSP_THRESHOLD=126976
 
 %define disable_everything         \\\
@@ -1601,6 +1634,7 @@ export MESON_RSP_THRESHOLD=126976
   --disable-cloop                  \\\
   --disable-cocoa                  \\\
   --disable-colo-proxy             \\\
+  --disable-containers             \\\
   --disable-coreaudio              \\\
   --disable-coroutine-pool         \\\
   --disable-crypto-afalg           \\\
@@ -1626,6 +1660,7 @@ export MESON_RSP_THRESHOLD=126976
   --disable-gtk                    \\\
   --disable-guest-agent            \\\
   --disable-guest-agent-msi        \\\
+  --disable-hmp                    \\\
   --disable-hv-balloon             \\\
   --disable-hvf                    \\\
   --disable-iconv                  \\\
@@ -1700,6 +1735,7 @@ export MESON_RSP_THRESHOLD=126976
   --disable-strip                  \\\
   --disable-system                 \\\
   --disable-tcg                    \\\
+  --disable-tests                  \\\
   --disable-tools                  \\\
   --disable-tpm                    \\\
   --disable-tsan                   \\\
@@ -1796,7 +1832,9 @@ run_configure \
   --enable-dbus-display \
 %endif
   --enable-debug-info \
+%if %{with docs}
   --enable-docs \
+%endif
   --enable-passt \
 %if %{have_fdt}
   --enable-fdt=system \
@@ -1857,6 +1895,7 @@ run_configure \
   --enable-snappy \
   --enable-system \
   --enable-tcg \
+  --enable-tests \
   --enable-tools \
   --enable-tpm \
 %if %{have_usbredir}
@@ -1891,6 +1930,7 @@ run_configure \
   --enable-fuse \
   --enable-gio \
   --enable-gtk \
+  --enable-hmp \
   --enable-hv-balloon \
 %if %{have_daxctl}
   --enable-libdaxctl \
@@ -1961,14 +2001,16 @@ run_configure \
 %make_build qemu-io
 %make_build qemu-nbd
 %make_build storage-daemon/qemu-storage-daemon
+%make_build qga/qemu-ga
 
+%if %{with docs}
 %make_build docs/qemu-img.1
 %make_build docs/qemu-nbd.8
 %make_build docs/qemu-storage-daemon.1
 %make_build docs/qemu-storage-daemon-qmp-ref.7
 
-%make_build qga/qemu-ga
 %make_build docs/qemu-ga.8
+%endif
 # endif tools_only
 %endif
 
@@ -2021,6 +2063,7 @@ install -D -p -m 0755 qemu-io %{buildroot}%{_bindir}/qemu-io
 install -D -p -m 0755 qemu-nbd %{buildroot}%{_bindir}/qemu-nbd
 install -D -p -m 0755 storage-daemon/qemu-storage-daemon %{buildroot}%{_bindir}/qemu-storage-daemon
 
+%if %{with docs}
 mkdir -p %{buildroot}%{_mandir}/man1/
 mkdir -p %{buildroot}%{_mandir}/man7/
 mkdir -p %{buildroot}%{_mandir}/man8/
@@ -2030,6 +2073,7 @@ install -D -p -m 644 docs/qemu-nbd.8* %{buildroot}%{_mandir}/man8
 install -D -p -m 644 docs/qemu-storage-daemon.1* %{buildroot}%{_mandir}/man1
 install -D -p -m 644 docs/qemu-storage-daemon-qmp-ref.7* %{buildroot}%{_mandir}/man7
 install -D -p -m 644 docs/qemu-ga.8* %{buildroot}%{_mandir}/man8
+%endif
 popd
 # endif tools_only
 %endif
@@ -2059,7 +2103,9 @@ install -D -p -m 0644 %{modprobe_kvm_conf} %{buildroot}%{_sysconfdir}/modprobe.d
 %endif
 
 # Copy some static data into place
+%if %{with docs}
 install -D -p -m 0644 -t %{buildroot}%{qemudocdir} README.rst COPYING COPYING.LIB LICENSE docs/interop/qmp-spec.rst
+%endif
 install -D -p -m 0644 qemu.sasl %{buildroot}%{_sysconfdir}/sasl2/%{name}.conf
 
 install -m 0644 scripts/dump-guest-memory.py %{buildroot}%{_datadir}/%{name}
@@ -2106,8 +2152,10 @@ popd
 chmod +x %{buildroot}%{_libdir}/%{name}/*.so
 
 # Remove docs we don't care about
+%if %{with docs}
 find %{buildroot}%{qemudocdir} -name .buildinfo -delete
 rm -rf %{buildroot}%{qemudocdir}/specs
+%endif
 
 
 # Provided by package openbios
@@ -2132,14 +2180,18 @@ rm -rf %{buildroot}%{_datadir}/%{name}/firmware
 %find_lang %{name}
 
 # Generate qemu-system-* man pages
+%if %{with docs}
 chmod -x %{buildroot}%{_mandir}/man1/*
 for emu in %{buildroot}%{_bindir}/qemu-system-*; do
     ln -sf qemu.1.gz %{buildroot}%{_mandir}/man1/$(basename $emu).1.gz
- done
+done
+%endif
 
 # Install kvm specific source bits, and qemu-kvm manpage
 %if %{need_qemu_kvm}
+%if %{with docs}
 ln -sf qemu.1.gz %{buildroot}%{_mandir}/man1/qemu-kvm.1.gz
+%endif
 ln -sf qemu-system-x86_64 %{buildroot}%{_bindir}/qemu-kvm
    %endif
 
@@ -2395,10 +2447,10 @@ popd
 %{_bindir}/qemu-io
 %{_bindir}/qemu-nbd
 %{_bindir}/qemu-storage-daemon
-%{_mandir}/man1/qemu-img.1*
-%{_mandir}/man8/qemu-nbd.8*
-%{_mandir}/man1/qemu-storage-daemon.1*
-%{_mandir}/man7/qemu-storage-daemon-qmp-ref.7*
+%{?with_docs:%{_mandir}/man1/qemu-img.1*}
+%{?with_docs:%{_mandir}/man8/qemu-nbd.8*}
+%{?with_docs:%{_mandir}/man1/qemu-storage-daemon.1*}
+%{?with_docs:%{_mandir}/man7/qemu-storage-daemon-qmp-ref.7*}
 
 %{_datadir}/systemtap/tapset/qemu-img.stp
 %{_datadir}/systemtap/tapset/qemu-img-log.stp
@@ -2417,7 +2469,7 @@ popd
 %files -n qemu-guest-agent
 %doc COPYING README.rst
 %{_bindir}/qemu-ga
-%{_mandir}/man8/qemu-ga.8*
+%{?with_docs:%{_mandir}/man8/qemu-ga.8*}
 %{_unitdir}/qemu-guest-agent.service
 %{_udevrulesdir}/99-qemu-guest-agent.rules
 %config(noreplace) %{_sysconfdir}/sysconfig/qemu-ga
@@ -2435,7 +2487,7 @@ popd
 %{_bindir}/qemu-pr-helper
 %{_unitdir}/qemu-pr-helper.service
 %{_unitdir}/qemu-pr-helper.socket
-%{_mandir}/man8/qemu-pr-helper.8*
+%{?with_docs:%{_mandir}/man8/qemu-pr-helper.8*}
 
 
 %files tools
@@ -2454,14 +2506,16 @@ popd
 %{_datadir}/%{name}/dump-guest-memory.py*
 %{_datadir}/%{name}/trace-events-all
 %if %{with systemtap}
-%{_mandir}/man1/qemu-trace-stap.1*
+%{?with_docs:%{_mandir}/man1/qemu-trace-stap.1*}
 %endif
 # Fedora specific
 %{_bindir}/elf2dmp
 
 
+%if %{with docs}
 %files docs
 %doc %{qemudocdir}
+%endif
 
 
 %files common -f %{name}.lang
@@ -2473,12 +2527,12 @@ popd
 %{_datadir}/%{name}/keymaps/
 %attr(4755, -, -) %{_libexecdir}/qemu-bridge-helper
 %dir %{_libdir}/%{name}/
-%{_mandir}/man1/%{name}.1*
-%{_mandir}/man1/qemu-vnc.1*
-%{_mandir}/man7/qemu-block-drivers.7*
-%{_mandir}/man7/qemu-cpu-models.7*
-%{_mandir}/man7/qemu-ga-ref.7*
-%{_mandir}/man7/qemu-qmp-ref.7*
+%{?with_docs:%{_mandir}/man1/%{name}.1*}
+%{?with_docs:%{_mandir}/man1/qemu-vnc.1*}
+%{?with_docs:%{_mandir}/man7/qemu-block-drivers.7*}
+%{?with_docs:%{_mandir}/man7/qemu-cpu-models.7*}
+%{?with_docs:%{_mandir}/man7/qemu-ga-ref.7*}
+%{?with_docs:%{_mandir}/man7/qemu-qmp-ref.7*}
 %dir %{_sysconfdir}/%{name}
 %config(noreplace) %{_sysconfdir}/%{name}/bridge.conf
 %if %{have_kvm}
@@ -3030,7 +3084,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-aarch64.stp
 %{_datadir}/systemtap/tapset/qemu-system-aarch64-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-aarch64-simpletrace.stp
-%{_mandir}/man1/qemu-system-aarch64.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-aarch64.1*}
 
 
 %files system-alpha
@@ -3039,7 +3093,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-alpha.stp
 %{_datadir}/systemtap/tapset/qemu-system-alpha-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-alpha-simpletrace.stp
-%{_mandir}/man1/qemu-system-alpha.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-alpha.1*}
 %{_datadir}/%{name}/palcode-clipper
 
 
@@ -3052,7 +3106,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-arm.stp
 %{_datadir}/systemtap/tapset/qemu-system-arm-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-arm-simpletrace.stp
-%{_mandir}/man1/qemu-system-arm.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-arm.1*}
 
 
 %files system-avr
@@ -3061,7 +3115,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-avr.stp
 %{_datadir}/systemtap/tapset/qemu-system-avr-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-avr-simpletrace.stp
-%{_mandir}/man1/qemu-system-avr.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-avr.1*}
 
 
 %files system-hppa
@@ -3070,7 +3124,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-hppa.stp
 %{_datadir}/systemtap/tapset/qemu-system-hppa-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-hppa-simpletrace.stp
-%{_mandir}/man1/qemu-system-hppa.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-hppa.1*}
 %{_datadir}/%{name}/hppa-firmware.img
 %{_datadir}/%{name}/hppa-firmware64.img
 
@@ -3078,10 +3132,13 @@ popd
 %files system-hexagon
 %files system-hexagon-core
 %{_bindir}/qemu-system-hexagon
+%license %{_datadir}/%{name}/hexagon-hypervisor-license.txt
+%{_datadir}/%{name}/hexagon_booter_*
+%{_datadir}/%{name}/hexagon_loadlinux_*
 %{_datadir}/systemtap/tapset/qemu-system-hexagon.stp
 %{_datadir}/systemtap/tapset/qemu-system-hexagon-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-hexagon-simpletrace.stp
-%{_mandir}/man1/qemu-system-hexagon.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-hexagon.1*}
 
 
 %files system-loongarch64
@@ -3090,7 +3147,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-loongarch64.stp
 %{_datadir}/systemtap/tapset/qemu-system-loongarch64-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-loongarch64-simpletrace.stp
-%{_mandir}/man1/qemu-system-loongarch64.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-loongarch64.1*}
 
 
 %files system-m68k
@@ -3099,7 +3156,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-m68k.stp
 %{_datadir}/systemtap/tapset/qemu-system-m68k-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-m68k-simpletrace.stp
-%{_mandir}/man1/qemu-system-m68k.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-m68k.1*}
 
 
 %files system-microblaze
@@ -3108,7 +3165,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-microblaze.stp
 %{_datadir}/systemtap/tapset/qemu-system-microblaze-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-microblaze-simpletrace.stp
-%{_mandir}/man1/qemu-system-microblaze.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-microblaze.1*}
 %{_datadir}/%{name}/dtb/petalogix*.dtb
 
 
@@ -3122,8 +3179,8 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-mipsel.stp
 %{_datadir}/systemtap/tapset/qemu-system-mipsel-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-mipsel-simpletrace.stp
-%{_mandir}/man1/qemu-system-mips.1*
-%{_mandir}/man1/qemu-system-mipsel.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-mips.1*}
+%{?with_docs:%{_mandir}/man1/qemu-system-mipsel.1*}
 
 %{_bindir}/qemu-system-mips64
 %{_bindir}/qemu-system-mips64el
@@ -3133,8 +3190,8 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-mips64el.stp
 %{_datadir}/systemtap/tapset/qemu-system-mips64el-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-mips64el-simpletrace.stp
-%{_mandir}/man1/qemu-system-mips64el.1*
-%{_mandir}/man1/qemu-system-mips64.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-mips64el.1*}
+%{?with_docs:%{_mandir}/man1/qemu-system-mips64.1*}
 
 
 %files system-or1k
@@ -3143,7 +3200,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-or1k.stp
 %{_datadir}/systemtap/tapset/qemu-system-or1k-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-or1k-simpletrace.stp
-%{_mandir}/man1/qemu-system-or1k.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-or1k.1*}
 
 
 %files system-ppc
@@ -3152,13 +3209,13 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-ppc.stp
 %{_datadir}/systemtap/tapset/qemu-system-ppc-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-ppc-simpletrace.stp
-%{_mandir}/man1/qemu-system-ppc.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-ppc.1*}
 
 %{_bindir}/qemu-system-ppc64
 %{_datadir}/systemtap/tapset/qemu-system-ppc64.stp
 %{_datadir}/systemtap/tapset/qemu-system-ppc64-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-ppc64-simpletrace.stp
-%{_mandir}/man1/qemu-system-ppc64.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-ppc64.1*}
 %{_datadir}/%{name}/dtb/bamboo.dtb
 %{_datadir}/%{name}/dtb/canyonlands.dtb
 %{_datadir}/%{name}/dtb/pegasos1.dtb
@@ -3181,7 +3238,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-riscv32.stp
 %{_datadir}/systemtap/tapset/qemu-system-riscv32-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-riscv32-simpletrace.stp
-%{_mandir}/man1/qemu-system-riscv*.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-riscv*.1*}
 %{_datadir}/systemtap/tapset/qemu-system-riscv64.stp
 %{_datadir}/systemtap/tapset/qemu-system-riscv64-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-riscv64-simpletrace.stp
@@ -3194,7 +3251,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-rx.stp
 %{_datadir}/systemtap/tapset/qemu-system-rx-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-rx-simpletrace.stp
-%{_mandir}/man1/qemu-system-rx.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-rx.1*}
 
 
 %files system-s390x
@@ -3203,7 +3260,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-s390x.stp
 %{_datadir}/systemtap/tapset/qemu-system-s390x-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-s390x-simpletrace.stp
-%{_mandir}/man1/qemu-system-s390x.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-s390x.1*}
 %{_datadir}/%{name}/s390-ccw.img
 
 
@@ -3217,8 +3274,8 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-sh4eb.stp
 %{_datadir}/systemtap/tapset/qemu-system-sh4eb-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-sh4eb-simpletrace.stp
-%{_mandir}/man1/qemu-system-sh4.1*
-%{_mandir}/man1/qemu-system-sh4eb.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-sh4.1*}
+%{?with_docs:%{_mandir}/man1/qemu-system-sh4eb.1*}
 
 
 %files system-sparc
@@ -3227,7 +3284,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-sparc.stp
 %{_datadir}/systemtap/tapset/qemu-system-sparc-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-sparc-simpletrace.stp
-%{_mandir}/man1/qemu-system-sparc.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-sparc.1*}
 %{_datadir}/%{name}/QEMU,tcx.bin
 %{_datadir}/%{name}/QEMU,cgthree.bin
 
@@ -3235,7 +3292,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-sparc64.stp
 %{_datadir}/systemtap/tapset/qemu-system-sparc64-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-sparc64-simpletrace.stp
-%{_mandir}/man1/qemu-system-sparc64.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-sparc64.1*}
 
 
 %files system-tricore
@@ -3244,7 +3301,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-tricore.stp
 %{_datadir}/systemtap/tapset/qemu-system-tricore-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-tricore-simpletrace.stp
-%{_mandir}/man1/qemu-system-tricore.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-tricore.1*}
 
 
 %files system-x86
@@ -3253,7 +3310,7 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-i386.stp
 %{_datadir}/systemtap/tapset/qemu-system-i386-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-i386-simpletrace.stp
-%{_mandir}/man1/qemu-system-i386.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-i386.1*}
 %{_datadir}/%{name}/kvmvapic.bin
 %{_datadir}/%{name}/linuxboot_dma.bin
 %{_datadir}/%{name}/multiboot_dma.bin
@@ -3263,10 +3320,10 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-x86_64.stp
 %{_datadir}/systemtap/tapset/qemu-system-x86_64-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-x86_64-simpletrace.stp
-%{_mandir}/man1/qemu-system-x86_64.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-x86_64.1*}
 %if %{need_qemu_kvm}
 %{_bindir}/qemu-kvm
-%{_mandir}/man1/qemu-kvm.1*
+%{?with_docs:%{_mandir}/man1/qemu-kvm.1*}
 %endif
 %if %{have_vmsr_helper}
 %{_bindir}/qemu-vmsr-helper
@@ -3285,13 +3342,16 @@ popd
 %{_datadir}/systemtap/tapset/qemu-system-xtensaeb.stp
 %{_datadir}/systemtap/tapset/qemu-system-xtensaeb-log.stp
 %{_datadir}/systemtap/tapset/qemu-system-xtensaeb-simpletrace.stp
-%{_mandir}/man1/qemu-system-xtensa.1*
-%{_mandir}/man1/qemu-system-xtensaeb.1*
+%{?with_docs:%{_mandir}/man1/qemu-system-xtensa.1*}
+%{?with_docs:%{_mandir}/man1/qemu-system-xtensaeb.1*}
 # endif !tools_only
 %endif
 
 
 %changelog
+* Sat Dec 19 2026 Phantom X <megaphantomx at hotmail dot com> - 2:11.2.0-100
+- 11.2.0
+
 * Tue Dec 01 2026 Phantom X <megaphantomx at hotmail dot com> - 2:11.1.4-100
 - 11.1.4
 

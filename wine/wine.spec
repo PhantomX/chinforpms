@@ -78,7 +78,7 @@
 # build with staging-patches, see:  https://wine-staging.com/
 # 1 to enable; 0 to disable.
 %global wine_staging 1
-%global wine_stagingver 12.0-rc2
+%global wine_stagingver 12.0-rc3
 %global wine_stg_url https://gitlab.winehq.org/wine/wine-staging
 %if 0%(echo %{wine_stagingver} | grep -q \\. ; echo $?) == 0
 %global strel v
@@ -126,7 +126,7 @@
 
 Name:           wine
 # If rc, use "~" instead "-", as ~rc1
-Version:        12.0~rc2
+Version:        12.0~rc3
 Release:        100%{?dist}
 Summary:        A compatibility layer for windows applications
 
@@ -200,6 +200,7 @@ Patch700:        %{whq_murl}/-/commit/bd89ab3040e30c11b34a95072d88f635ade03bdc.p
 Patch701:        %{whq_murl}/-/commit/240556e2b8cb94fc9cc85949b7e043f392b1802a.patch#/%{name}-whq-revert-240556e.patch
 Patch703:        %{whq_murl}/-/commit/2941e58d7d6e630e88b6e9539414f1d86736c7aa.patch#/%{name}-whq-revert-2941e58.patch
 Patch704:        %{whq_murl}/-/merge_requests/9619.patch#/%{name}-whq-mr9619.patch
+Patch705:        %{whq_murl}/-/merge_requests/13033.patch#/%{name}-whq-mr13033.patch
 Patch707:        %{name}-mr9787.patch
 
 # wine staging patches for wine-staging
@@ -791,6 +792,7 @@ This package adds the opencl driver for wine.
 
 %patch -P 703 -p1 -R
 %patch -P 704 -p1
+%patch -P 705 -p1
 
 # setup and apply wine-staging patches
 %if 0%{?wine_staging}
@@ -2480,6 +2482,9 @@ fi
 
 
 %changelog
+* Sat Dec 19 2026 Phantom X <megaphantomx at hotmail dot com> - 3:12.0~rc3-100
+- 12.0-rc3
+
 * Sat Dec 12 2026 Phantom X <megaphantomx at hotmail dot com> - 3:12.0~rc2-100
 - 12.0-rc2
 
