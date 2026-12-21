@@ -1,7 +1,7 @@
 %global srcname wxWidgets
 %global pkgname wxGTK
 %global gtk3dir bld_gtk3
-%global sover 4
+%global sover 0
 %bcond tests 0
 
 %global branch %%(echo %{version} | cut -d. -f-2)
@@ -9,8 +9,8 @@
 %global srcname_clean %{srcname}%%{branch_clean}
 %global wxbasename wxBase%%{branch_clean}
 
-Name:           wxGTK33
-Version:        3.3.4
+Name:           wxGTK34
+Version:        3.4.0
 Release:        1%{?dist}
 Summary:        GTK port of the wxWidgets GUI library
 License:        LGPL-2.0-or-later WITH WxWindows-exception-3.1
@@ -177,6 +177,8 @@ This package provides documentation for the %{srcname_clean} library.
 %prep
 %autosetup -n %{srcname}-%{version} -p1
 
+sed -e 's|_RPM_VERSION_|%{branch}|' %{SOURCE10} > wx-config.wrapper
+
 # patch some installed files to avoid conflicts with 2.8.*
 sed -i -e 's|aclocal)|aclocal/wxwin%{branch_clean}.m4)|' Makefile.in
 
@@ -219,9 +221,9 @@ popd
 
 # install our multilib-aware wrapper
 ##Remove installed
-rm %{buildroot}%{_bindir}/wx-config
+rm -f %{buildroot}%{_bindir}/wx-config
 ##Install new and symlink
-install -p -D -m 755 %{SOURCE10} %{buildroot}%{_libexecdir}/%{name}/wx-config
+install -p -D -m 755 wx-config.wrapper %{buildroot}%{_libexecdir}/%{name}/wx-config
 sed -i -e 's|=/usr|=%{_prefix}|' %{buildroot}%{_libexecdir}/%{name}/wx-config
 ln -s ../..%{_libexecdir}/%{name}/wx-config %{buildroot}%{_bindir}/wx-config-%{branch}
 touch %{buildroot}%{_bindir}/wx-config
@@ -332,7 +334,7 @@ fi
 %files webview
 %{_libdir}/libwx_gtk3u_webview-*.so.%{sover}*
 %dir %{_libdir}/wx
-%{_libdir}/wx/%{version}
+%{_libdir}/wx/%{branch}
 
 %files -n %{wxbasename}
 %doc docs/changes.txt docs/readme.txt
@@ -346,5 +348,8 @@ fi
 %doc html
 
 %changelog
+* Sun Dec 20 2026 Phantom X <megaphantomx at hotmail dot com> - 3.4.0-1
+- 3.4.0 rename
+
 * Mon Nov 02 2026 Phantom X <megaphantomx at hotmail dot com> - 3.3.4-1
 - Initial spec

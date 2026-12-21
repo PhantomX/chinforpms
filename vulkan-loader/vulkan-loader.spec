@@ -1,7 +1,7 @@
 %global with_sdk 0
 
 Name:           vulkan-loader
-Version:        1.4.371
+Version:        1.4.372
 Release:        100%{?dist}
 Summary:        Vulkan ICD desktop loader
 
@@ -102,6 +102,9 @@ mkdir -p %{buildroot}%{_sysconfdir}/vulkan/{explicit,implicit}_layer.d/ \
 
 
 %changelog
+* Sun Dec 20 2026 Phantom X <megaphantomx at hotmail dot com> - 1.4.372-100
+- 1.4.372
+
 * Sat Dec 12 2026 Phantom X <megaphantomx at hotmail dot com> - 1.4.371-100
 - 1.4.371
 

@@ -1,4 +1,4 @@
-From 3ca279af3c3098b780206581184942e7b6b08c56 Mon Sep 17 00:00:00 2001
+From 278acac834923f80aaf43528e85685c941e79bbd Mon Sep 17 00:00:00 2001
 From: Phantom X <PhantomX@users.noreply.github.com>
 Date: Sat, 24 May 2025 22:15:16 -0300
 Subject: [PATCH] Use system libraries
@@ -15,7 +15,7 @@ Subject: [PATCH] Use system libraries
  8 files changed, 46 insertions(+), 16 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 5cf130b..2dfaeb8 100644
+index 4a59ca0..e4b9e1f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -151,6 +151,8 @@ else ()
@@ -28,7 +28,7 @@ index 5cf130b..2dfaeb8 100644
  add_subdirectory(vendor)
  
 diff --git a/apps/ymir-sdl3/CMakeLists.txt b/apps/ymir-sdl3/CMakeLists.txt
-index def8dbc..34e6a38 100644
+index 66cee7b..6b5dcc3 100644
 --- a/apps/ymir-sdl3/CMakeLists.txt
 +++ b/apps/ymir-sdl3/CMakeLists.txt
 @@ -536,7 +536,14 @@ find_package(cxxopts CONFIG REQUIRED)
@@ -57,10 +57,10 @@ index def8dbc..34e6a38 100644
      dr_libs::dr_libs
  )
 diff --git a/apps/ymir-sdl3/src/app/app.cpp b/apps/ymir-sdl3/src/app/app.cpp
-index 45c2255..bac1182 100644
+index 9fc47ae..2a8b9f9 100644
 --- a/apps/ymir-sdl3/src/app/app.cpp
 +++ b/apps/ymir-sdl3/src/app/app.cpp
-@@ -126,7 +126,7 @@
+@@ -127,7 +127,7 @@
  
  #include <stb_image.h>
  
@@ -134,7 +134,7 @@ index 044a8fc..8feadba 100644
  
  
 diff --git a/vendor/CMakeLists.txt b/vendor/CMakeLists.txt
-index 1f64d96..c4d3f53 100644
+index e65e0ec..bce6243 100644
 --- a/vendor/CMakeLists.txt
 +++ b/vendor/CMakeLists.txt
 @@ -28,6 +28,8 @@ message(STATUS "Adding vendored libraries")
@@ -186,7 +186,7 @@ index 1f64d96..c4d3f53 100644
  
  # stb - https://github.com/nothings/stb
  message(STATUS "==> stb")
-@@ -77,8 +98,6 @@ if (NOT Ymir_LIBRARY_ONLY)
+@@ -83,8 +104,6 @@ if (NOT Ymir_LIBRARY_ONLY)
      # SDL3 - https://github.com/libsdl-org/SDL
      # - Unable to configure libdecor support for Wayland
      # - Must be added BEFORE dear ImGui
@@ -195,7 +195,7 @@ index 1f64d96..c4d3f53 100644
  
      # dear ImGui - https://github.com/ocornut/imgui
      # - Using the docking branch
-@@ -88,7 +107,15 @@ if (NOT Ymir_LIBRARY_ONLY)
+@@ -94,7 +113,15 @@ if (NOT Ymir_LIBRARY_ONLY)
      # lz4 - https://github.com/lz4/lz4
      # - Unable to configure AVX2 support from vcpkg
      message(STATUS "==> lz4")
@@ -212,7 +212,7 @@ index 1f64d96..c4d3f53 100644
      # discord-rpc - https://github.com/discord/discord-rpc
      # - Via myMCpp / PCSX2
 diff --git a/vendor/imgui/CMakeLists.txt b/vendor/imgui/CMakeLists.txt
-index ba8b35d..e460186 100644
+index ab474fa..d911f01 100644
 --- a/vendor/imgui/CMakeLists.txt
 +++ b/vendor/imgui/CMakeLists.txt
 @@ -78,6 +78,8 @@ target_include_directories(imgui
@@ -223,7 +223,7 @@ index ba8b35d..e460186 100644
 +
  target_link_libraries(imgui PRIVATE SDL3::SDL3)
  if (Vulkan_FOUND)
- 	target_link_libraries(imgui PRIVATE Vulkan::Vulkan)
+ 	target_compile_definitions(imgui
 -- 
 2.56.1
 

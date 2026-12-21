@@ -13,9 +13,9 @@
 %bcond avx2 0
 %bcond rtmidi 0
 
-%global commit 5729fa0eca35ebda42a36d1f48dbd29dd0fef9cb
+%global commit 96a86c1e5fe7ded51873c5739b74e0670bab5dba
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261213
+%global date 20261219
 %bcond snapshot 1
 
 %global commit10 683b9e31ea15eb69f1b81cc1defc7850d5f20b71
@@ -38,6 +38,10 @@
 %global shortcommit14 %(c=%{commit14}; echo ${c:0:7})
 %global srcname14 rtmidi
 
+%global commit15 d1d31f1adb443dcfcc11123e54e093d9b612fc29
+%global shortcommit15 %(c=%{commit15}; echo ${c:0:7})
+%global srcname15 volk
+
 %if %{with snapshot}
 %global dist .%{date}git%{shortcommit}%{?dist}
 %endif
@@ -49,7 +53,7 @@
 %global pkgname Ymir
 
 Name:           ymir
-Version:        0.4.3
+Version:        0.4.4
 Release:        0.1%{?dist}
 Summary:        A Sega Saturn emulator
 
@@ -68,6 +72,7 @@ Source13:       https://github.com/nothings/%{srcname13}/archive/%{commit13}/%{s
 %if %{without rtmidi}
 Source14:       https://github.com/thestk/%{srcname14}/archive/%{commit14}/%{srcname14}-%{shortcommit14}.tar.gz
 %endif
+Source15:       https://github.com/zeux/%{srcname15}/archive/%{commit15}/%{srcname15}-%{shortcommit15}.tar.gz
 
 Patch0:         0001-Use-system-libraries.patch
 Patch1:         0001-Set-SDL-application-name.patch
@@ -119,6 +124,7 @@ Provides:       bundled(concurrentqueue) = 0~git%{shortcommit10}
 Provides:       bundled(imgui) = 0~git%{shortcommit11}
 Provides:       bundled(mio) = 0~git%{shortcommit12}
 Provides:       bundled(stb) = 0~git%{shortcommit13}
+Provides:       bundled(volk) = 0~git%{shortcommit15}
 
 
 %description
@@ -137,11 +143,13 @@ tar -xf %{S:10} -C concurrentqueue/ --strip-components 1
 tar -xf %{S:11} -C imgui/imgui --strip-components 1
 tar -xf %{S:12} -C mio/ --strip-components 1
 tar -xf %{S:13} -C stb/stb --strip-components 1
-cp -p stb/stb/LICENSE ../LICENSE.stb
+tar -xf %{S:15} -C volk/volk --strip-components 1
 
 cp -p concurrentqueue/LICENSE.md LICENSE.concurrentqueue.md
 cp -p imgui/imgui/LICENSE.txt LICENSE.imgui
 cp -p mio/LICENSE LICENSE.mio
+cp -p stb/stb/LICENSE ../LICENSE.stb
+cp -p volk/volk/LICENSE.md ../LICENSE.volk.md
 popd
 
 pushd apps/ymir-sdl3

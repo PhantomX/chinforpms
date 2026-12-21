@@ -1,6 +1,6 @@
-%global commit 9cc77a769ca0deb82c664dce733c1fd1173b6235
+%global commit fe5dc4ef7613495b0c87f8f234d7c58c857ab531
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20260914
+%global date 20261219
 %bcond snapshot 1
 
 %if %{with snapshot}
@@ -12,7 +12,7 @@
 %global vc_url https://github.com/deathkiller/jazz2-native
 
 Name:           jazz2-ressurection
-Version:        3.8.0
+Version:        3.9.0
 Release:        1%{?dist}
 Summary:        Native C++ reimplementation of Jazz Jackrabbit 2 
 
@@ -104,6 +104,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{binname}.desktop
 
 
 %changelog
+* Sun Dec 20 2026 Phantom X <megaphantomx at hotmail dot com> - 3.9.0-1.20261219gitfe5dc4e
+- 3.9.0
+
 * Tue Sep 15 2026 Phantom X <megaphantomx at hotmail dot com> - 3.8.0-1.20260914git9cc77a7
 - 3.8.0
 

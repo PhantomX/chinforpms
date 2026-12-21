@@ -12,9 +12,9 @@
 %{?with_extra_flags:%global _pkg_extra_cxxflags %{?with_extra_flags}}
 %{!?_hardened_build:%global _pkg_extra_ldflags -Wl,-z,now}
 
-%global commit 3f8dd913cfd4c8247ad65ab41ba6ef0a55926769
+%global commit 2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261101
+%global date 20261217
 %bcond snapshot 1
 
 # Enable system fmt
@@ -42,7 +42,7 @@
 %global verpatch   %%(echo %{version} | cut -s -d. -f3)
 
 Name:           cemu
-Version:        2.6.406
+Version:        2.6.438
 Release:        1%{?dist}
 Summary:        A Wii U Emulator
 
@@ -109,7 +109,7 @@ BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  cmake(VulkanHeaders) >= %{vkh_ver}
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols)
-BuildRequires:  wxGTK33-devel >= 3.3
+BuildRequires:  wxGTK34-devel >= 3.4.0
 BuildRequires:  pkgconfig(zarchive)
 BuildRequires:  pkgconfig(zlib)
 
@@ -154,7 +154,10 @@ popd
 sed -e '/FMT_HEADER_ONLY/d' -i src/Common/precompiled.h
 %endif
 
-sed -e '/CMAKE_INTERPROCEDURAL_OPTIMIZATION/s| ON| OFF|g' -i CMakeLists.txt
+sed \
+  -e '/CMAKE_INTERPROCEDURAL_OPTIMIZATION/s| ON| OFF|g' \
+  -e '/wxWidgets/s|3\.3|3.4|' \
+  -i CMakeLists.txt
 sed -e '/set/s|"glslang::glslang"|"glslang::SPIRV"|' -i src/Cafe/CMakeLists.txt
 
 %build
