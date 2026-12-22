@@ -9,7 +9,7 @@
 %global vc_url https://github.com/%{rname}/%{rname}
 
 Name:           %{rname}-ce
-Version:        26.3.0
+Version:        26.3.1
 Release:        1%{?dist}
 Summary:        Free database tool
 
@@ -39,9 +39,10 @@ Teradata, Firebird, Derby, etc.
 %prep
 %autosetup -n %{rname}
 
-sed -e 's/\r//' licenses/*.txt
+sed -e 's/\r//' -i licenses/*.txt
 
 sed \
+  -e 's|org.jkiss.dbeaver.launcher_.*.jar$|org.jkiss.dbeaver.launcher.jar|' \
   -e 's|org.eclipse.equinox.launcher_.*.jar$|org.eclipse.equinox.launcher.jar|' \
   -e 's|org.eclipse.equinox.launcher.gtk.linux.%{_arch}_.*$|org.eclipse.equinox.launcher.gtk.linux.%{_arch}|' \
   -e '/Dfile.encoding/i-Ddbeaver.distribution.type=rpm' \
@@ -75,6 +76,7 @@ rm -rf plugins/com.sun.jna_*/com/sun/jna/*/
 mv _jnacleanup/* plugins/com.sun.jna_*/com/sun/jna/
 
 pushd plugins
+ln -s org.jkiss.dbeaver.launcher_*.jar org.jkiss.dbeaver.launcher.jar
 ln -s org.eclipse.equinox.launcher_*.jar org.eclipse.equinox.launcher.jar
 ln -s org.eclipse.equinox.launcher.gtk.linux.%{_arch}_*/ org.eclipse.equinox.launcher.gtk.linux.%{_arch}
 popd
@@ -138,6 +140,9 @@ done
 
 
 %changelog
+* Mon Dec 21 2026 Phantom X <megaphantomx at hotmail dot com> - 26.3.1-1
+- 26.3.1
+
 * Wed Dec 09 2026 Phantom X <megaphantomx at hotmail dot com> - 26.3.0-1
 - 26.3.0
 
