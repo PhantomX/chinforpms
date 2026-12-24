@@ -11,7 +11,7 @@
 %global vc_url https://git.lsfg-vk.dev/%{name}
 
 Name:           lsfg-vk
-Version:        2.0.0
+Version:        2.1.0
 Release:        1%{?dist}
 Summary:        Lossless Scaling Frame Generation on Linux via DXVK/Vulkan.
 
@@ -109,6 +109,9 @@ appstream-util validate-relax --nonet \
 
 
 %changelog
+* Tue Dec 22 2026 Phantom X <megaphantomx at hotmail dot com> - 2.1.0-1
+- 2.1.0
+
 * Mon Sep 07 2026 Phantom X <megaphantomx at hotmail dot com> - 2.0.0-1
 - Initial spec
 

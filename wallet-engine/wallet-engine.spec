@@ -3,8 +3,8 @@
 # Use vendor tarball
 %bcond vendor 1
 
-%global vendor_hash ff85e6cc0c6a2b7fa14e30a9bf5a54b4
-%global vendor_hash2 fb54762e61192dcd924af724e5b32cf2
+%global vendor_hash 7143c21b7f4e77f52cfec7ae9647691b
+%global vendor_hash2 0937720675dd40534c58b95c2ec907d3
 
 %global uniffi_bindgen_ver 0.9.0
 
@@ -12,7 +12,7 @@
 
 Name:           wallet-engine
 Version:        0.0.7
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Rust library for drawing Lottie animations
 
 URL:            https://github.com/i582/%{name}
@@ -26,7 +26,7 @@ Source2:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/ch
 %endif
 
 Patch0:         %{url}/commit/e59e0d89d7ee90c388bf36e3334c5b276f396697.patch#/%{name}-gh-e59e0d8.patch
-Patch1:         https://github.com/desktop-app/patches/raw/f7397eae1c8582ae8d177df3e68ec2d1a830cd4c/wallet-engine.patch#/%{name}-gh-desktop-app-wallet-engine.patch
+Patch1:         https://github.com/desktop-app/patches/raw/cd9c2782daac50d674a02c696dae4d257a1ea4b2/wallet-engine.patch#/%{name}-gh-desktop-app-wallet-engine.patch
 
 ExclusiveArch:  %{rust_arches}
 
@@ -98,7 +98,7 @@ Provides:       bundled(crate(fastrand)) = 2.5.0
 Provides:       bundled(crate(fiat-crypto)) = 0.2.9
 Provides:       bundled(crate(find-msvc-tools)) = 0.1.10
 Provides:       bundled(crate(fnv)) = 1.0.7
-Provides:       bundled(crate(form_urlencoded)) = 1.2.2
+Provides:       bundled(crate(form_urlencoded)) = 1.2.3
 Provides:       bundled(crate(fs-err)) = 3.3.1
 Provides:       bundled(crate(funty)) = 2.0.0
 Provides:       bundled(crate(futures)) = 0.3.31
@@ -281,7 +281,7 @@ Provides:       bundled(crate(uniffi_pipeline)) = 0.32.0
 Provides:       bundled(crate(uniffi_udl)) = 0.32.0
 Provides:       bundled(crate(universal-hash)) = 0.5.1
 Provides:       bundled(crate(untrusted)) = 0.9.0
-Provides:       bundled(crate(url)) = 2.5.7
+Provides:       bundled(crate(url)) = 2.5.9
 Provides:       bundled(crate(utf8_iter)) = 1.0.4
 Provides:       bundled(crate(version_check)) = 0.9.5
 Provides:       bundled(crate(wait-timeout)) = 0.2.1
@@ -369,6 +369,21 @@ tar xf %{S:1}
 %cargo_generate_buildrequires
 %endif
 
+cat > wallet_engine.pc <<'EOF'
+prefix=%{_prefix}
+exec_prefix=${prefix}
+libdir=${prefix}/%{_lib}
+includedir=${prefix}/include
+
+Name: wallet_engine
+Description: Library for drawing Lottie animations
+Version: %{version}
+Libs: -L${libdir} -lwallet_engine
+Cflags: -I${includedir}/wallet_engine
+Libs.private:
+EOF
+
+
 %build
 pushd bindgen/cpp
 %cargo_build
@@ -393,6 +408,9 @@ ln -s libwallet_engine.so.%{soname_ver} %{buildroot}%{_libdir}/libwallet_engine.
 mkdir -p %{buildroot}%{_includedir}/wallet_engine
 install -pm0644 bindings/cpp-experimental/wallet_engine*.{c,h}pp %{buildroot}%{_includedir}/wallet_engine
 
+mkdir -p %{buildroot}%{_libdir}/pkgconfig
+install -pm0644 wallet_engine.pc %{buildroot}%{_libdir}/pkgconfig/wallet_engine.pc
+
 
 %if %{with check}
 %check
@@ -408,9 +426,13 @@ install -pm0644 bindings/cpp-experimental/wallet_engine*.{c,h}pp %{buildroot}%{_
 %files devel
 %{_includedir}/wallet_engine/wallet_engine*.{c,h}pp
 %{_libdir}/libwallet_engine.so
+%{_libdir}/pkgconfig/wallet_engine.pc
 
 
 %changelog
+* Thu Dec 24 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.7-4
+- Update desktop-app patch
+
 * Wed Dec 09 2026 Phantom X <megaphantomx at hotmail dot com> - 0.0.7-3
 - Update desktop-app patch
 

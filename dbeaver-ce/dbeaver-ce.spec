@@ -10,7 +10,7 @@
 
 Name:           %{rname}-ce
 Version:        26.3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Free database tool
 
 License:        Apache-2.0
@@ -45,7 +45,7 @@ sed \
   -e 's|org.jkiss.dbeaver.launcher_.*.jar$|org.jkiss.dbeaver.launcher.jar|' \
   -e 's|org.eclipse.equinox.launcher_.*.jar$|org.eclipse.equinox.launcher.jar|' \
   -e 's|org.eclipse.equinox.launcher.gtk.linux.%{_arch}_.*$|org.eclipse.equinox.launcher.gtk.linux.%{_arch}|' \
-  -e '/Dfile.encoding/i-Ddbeaver.distribution.type=rpm' \
+  -e '/dbeaver.distribution.type/s|=.*$|=rpm|' \
   -i %{rname}.ini
 
 cat > %{name}.sh <<'EOF'
@@ -72,6 +72,7 @@ mkdir _jnacleanup
 %ifarch aarch64
   mv plugins/com.sun.jna_*/com/sun/jna/linux-aarch64 _jnacleanup/
 %endif
+mv plugins/com.sun.jna_*/com/sun/jna/{internal,ptr} _jnacleanup/
 rm -rf plugins/com.sun.jna_*/com/sun/jna/*/
 mv _jnacleanup/* plugins/com.sun.jna_*/com/sun/jna/
 
@@ -140,6 +141,9 @@ done
 
 
 %changelog
+* Tue Dec 22 2026 Phantom X - 26.3.1-2
+- Fix missing files
+
 * Mon Dec 21 2026 Phantom X <megaphantomx at hotmail dot com> - 26.3.1-1
 - 26.3.1
 

@@ -1,0 +1,4 @@
+[source."git+https://github.com/UnigramDev/regress?rev=7c02c03a8a8c2fbddb74c167f15c3875247ebb69"]
+git = "https://github.com/UnigramDev/regress"
+rev = "7c02c03a8a8c2fbddb74c167f15c3875247ebb69"
+replace-with = "vendored-sources"

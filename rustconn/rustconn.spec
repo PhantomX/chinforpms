@@ -4,14 +4,14 @@
 # Use vendor tarball
 %bcond vendor 1
 
-%global vendor_hash ea3eefb86ad84b54095b11cebddbc5ac
+%global vendor_hash 743065417fcc49a125b143a22f0d5a2f
 %global vendor_pkg %{name}-%{version}-vendor.tar.xz
 
 %global pkgname RustConn
 %global appname io.github.totoshko88.%{pkgname}
 
 Name:           rustconn
-Version:        0.28.1
+Version:        0.29.2
 Release:        1%{?dist}
 Summary:        Modern connection manager for SSH, RDP, VNC, SPICE and more
 
@@ -137,7 +137,7 @@ Provides:       bundled(crate(ciborium)) = 0.2.2
 Provides:       bundled(crate(ciborium-io)) = 0.2.2
 Provides:       bundled(crate(ciborium-ll)) = 0.2.2
 Provides:       bundled(crate(cipher)) = 0.4.4
-Provides:       bundled(crate(cipher)) = 0.5.2
+Provides:       bundled(crate(cipher)) = 0.5.3
 Provides:       bundled(crate(clap)) = 4.6.10
 Provides:       bundled(crate(clap_builder)) = 4.6.10
 Provides:       bundled(crate(clap_complete)) = 4.6.12
@@ -218,7 +218,7 @@ Provides:       bundled(crate(event-listener)) = 5.4.2
 Provides:       bundled(crate(event-listener-strategy)) = 0.5.4
 Provides:       bundled(crate(fastrand)) = 2.5.0
 Provides:       bundled(crate(fdeflate)) = 0.3.7
-Provides:       bundled(crate(fearless_simd)) = 1.3.0
+Provides:       bundled(crate(fearless_simd)) = 1.4.0
 Provides:       bundled(crate(ff)) = 0.14.0
 Provides:       bundled(crate(fiat-crypto)) = 0.3.0
 Provides:       bundled(crate(field-offset)) = 0.3.7
@@ -333,7 +333,7 @@ Provides:       bundled(crate(ironrdp-egfx)) = 0.5.1
 Provides:       bundled(crate(ironrdp-error)) = 0.2.1
 Provides:       bundled(crate(ironrdp-graphics)) = 0.11.2
 Provides:       bundled(crate(ironrdp-input)) = 0.9.0
-Provides:       bundled(crate(ironrdp-mstsgu)) = 0.1.1
+Provides:       bundled(crate(ironrdp-mstsgu)) = 0.1.2
 Provides:       bundled(crate(ironrdp-pdu)) = 0.11.1
 Provides:       bundled(crate(ironrdp-rdpdr)) = 0.9.1
 Provides:       bundled(crate(ironrdp-rdpeai)) = 0.3.0
@@ -341,7 +341,7 @@ Provides:       bundled(crate(ironrdp-rdpei)) = 0.3.1
 Provides:       bundled(crate(ironrdp-rdpsnd)) = 0.11.1
 Provides:       bundled(crate(ironrdp-session)) = 0.14.1
 Provides:       bundled(crate(ironrdp-svc)) = 0.10.1
-Provides:       bundled(crate(ironrdp-tls)) = 0.3.1
+Provides:       bundled(crate(ironrdp-tls)) = 0.3.2
 Provides:       bundled(crate(ironrdp-tokio)) = 0.13.0
 Provides:       bundled(crate(iso7816)) = 0.1.4
 Provides:       bundled(crate(iso7816-tlv)) = 0.4.4
@@ -367,7 +367,7 @@ Provides:       bundled(crate(lazy_static)) = 1.5.1
 Provides:       bundled(crate(libadwaita)) = 0.9.2
 Provides:       bundled(crate(libadwaita-sys)) = 0.9.2
 Provides:       bundled(crate(libbz2-rs-sys)) = 0.2.8
-Provides:       bundled(crate(libc)) = 0.2.191
+Provides:       bundled(crate(libc)) = 0.2.192
 Provides:       bundled(crate(libloading)) = 0.8.9
 Provides:       bundled(crate(libm)) = 0.2.16
 Provides:       bundled(crate(libredox)) = 0.1.25
@@ -399,7 +399,7 @@ Provides:       bundled(crate(ndk-context)) = 0.1.1
 Provides:       bundled(crate(ndk-sys)) = 0.6.0+11769913
 Provides:       bundled(crate(nix)) = 0.32.0
 Provides:       bundled(crate(nom)) = 7.1.3
-Provides:       bundled(crate(notify)) = 9.0.0
+Provides:       bundled(crate(notify)) = 9.0.1
 Provides:       bundled(crate(notify-types)) = 2.3.1
 Provides:       bundled(crate(nu-ansi-term)) = 0.50.3
 Provides:       bundled(crate(num)) = 0.4.3
@@ -439,12 +439,12 @@ Provides:       bundled(crate(oo7)) = 0.7.3
 Provides:       bundled(crate(oorandom)) = 11.1.5
 Provides:       bundled(crate(openh264)) = 0.9.10
 Provides:       bundled(crate(openh264-sys2)) = 0.9.10
-Provides:       bundled(crate(openssl)) = 0.10.82
+Provides:       bundled(crate(openssl)) = 0.10.83
 Provides:       bundled(crate(openssl-macros)) = 0.1.2
 Provides:       bundled(crate(openssl-probe)) = 0.2.2
-Provides:       bundled(crate(openssl-sys)) = 0.9.118
+Provides:       bundled(crate(openssl-sys)) = 0.9.119
 Provides:       bundled(crate(option-ext)) = 0.2.0
-Provides:       bundled(crate(ordered-stream)) = 0.2.0
+Provides:       bundled(crate(ordered-stream)) = 0.2.1
 Provides:       bundled(crate(p256)) = 0.14.0
 Provides:       bundled(crate(p384)) = 0.14.0
 Provides:       bundled(crate(p521)) = 0.14.1
@@ -452,8 +452,6 @@ Provides:       bundled(crate(page_size)) = 0.6.0
 Provides:       bundled(crate(pango)) = 0.22.9
 Provides:       bundled(crate(pango-sys)) = 0.22.11
 Provides:       bundled(crate(parking)) = 2.2.1
-Provides:       bundled(crate(parking_lot)) = 0.12.5
-Provides:       bundled(crate(parking_lot_core)) = 0.9.12
 Provides:       bundled(crate(password-hash)) = 0.6.1
 Provides:       bundled(crate(pastey)) = 0.2.3
 Provides:       bundled(crate(pbkdf2)) = 0.13.0
@@ -492,7 +490,7 @@ Provides:       bundled(crate(proc-macro-crate)) = 3.5.0
 Provides:       bundled(crate(proptest)) = 1.12.0
 Provides:       bundled(crate(quick-error)) = 1.2.3
 Provides:       bundled(crate(quick-error)) = 2.0.1
-Provides:       bundled(crate(quick-xml)) = 0.42.0
+Provides:       bundled(crate(quick-xml)) = 0.43.0
 Provides:       bundled(crate(quinn)) = 0.11.12
 Provides:       bundled(crate(quinn-proto)) = 0.11.19
 Provides:       bundled(crate(quinn-udp)) = 0.5.16
@@ -513,7 +511,6 @@ Provides:       bundled(crate(rayon-core)) = 1.13.0
 Provides:       bundled(crate(rc2)) = 0.9.0
 Provides:       bundled(crate(rcgen)) = 0.14.12
 Provides:       bundled(crate(read-fonts)) = 0.47.0
-Provides:       bundled(crate(redox_syscall)) = 0.5.18
 Provides:       bundled(crate(redox_users)) = 0.5.3
 Provides:       bundled(crate(r-efi)) = 5.3.0
 Provides:       bundled(crate(r-efi)) = 7.2.0
@@ -529,11 +526,11 @@ Provides:       bundled(crate(roff)) = 1.1.1
 Provides:       bundled(crate(roxmltree)) = 0.21.3
 Provides:       bundled(crate(rpassword)) = 7.5.5
 Provides:       bundled(crate(rsa)) = 0.10.0
-Provides:       bundled(crate(rtoolbox)) = 0.0.6
+Provides:       bundled(crate(rtoolbox)) = 0.0.7
 Provides:       bundled(crate(rustc-hash)) = 2.1.5
 Provides:       bundled(crate(rustc_version)) = 0.4.1
 Provides:       bundled(crate(rusticata-macros)) = 4.1.0
-Provides:       bundled(crate(rustix)) = 1.1.6
+Provides:       bundled(crate(rustix)) = 1.1.7
 Provides:       bundled(crate(rustls)) = 0.23.49
 Provides:       bundled(crate(rustls-native-certs)) = 0.8.5
 Provides:       bundled(crate(rustls-pki-types)) = 1.16.0
@@ -582,7 +579,7 @@ Provides:       bundled(crate(skrifa)) = 0.50.0
 Provides:       bundled(crate(slab)) = 0.4.12
 Provides:       bundled(crate(slotmap)) = 1.1.1
 Provides:       bundled(crate(slug)) = 0.1.6
-Provides:       bundled(crate(smallvec)) = 1.16.6
+Provides:       bundled(crate(smallvec)) = 1.16.7
 Provides:       bundled(crate(socket2)) = 0.6.7
 Provides:       bundled(crate(soup3)) = 0.9.0
 Provides:       bundled(crate(soup3-sys)) = 0.9.0
@@ -625,7 +622,7 @@ Provides:       bundled(crate(tinytemplate)) = 1.2.1
 Provides:       bundled(crate(tinyvec)) = 1.13.3
 Provides:       bundled(crate(tls_codec)) = 0.4.2
 Provides:       bundled(crate(tls_codec_derive)) = 0.4.2
-Provides:       bundled(crate(tokio)) = 1.54.2
+Provides:       bundled(crate(tokio)) = 1.55.0
 Provides:       bundled(crate(tokio-macros)) = 2.7.2
 Provides:       bundled(crate(tokio-native-tls)) = 0.3.1
 Provides:       bundled(crate(tokio-rustls)) = 0.26.6
@@ -747,9 +744,9 @@ Provides:       bundled(crate(yoke)) = 0.8.4
 Provides:       bundled(crate(yoke-derive)) = 0.8.4
 Provides:       bundled(crate(yuv)) = 0.8.23
 Provides:       bundled(crate(zbus)) = 5.19.0
-Provides:       bundled(crate(zbus)) = 6.7.0
+Provides:       bundled(crate(zbus)) = 6.8.0
 Provides:       bundled(crate(zbus_macros)) = 5.19.0
-Provides:       bundled(crate(zbus_macros)) = 6.7.0
+Provides:       bundled(crate(zbus_macros)) = 6.8.0
 Provides:       bundled(crate(zbus_names)) = 4.3.5
 Provides:       bundled(crate(zbus_utils)) = 6.2.0
 Provides:       bundled(crate(zcheapstr)) = 1.4.0
@@ -764,15 +761,16 @@ Provides:       bundled(crate(zerovec)) = 0.11.9
 Provides:       bundled(crate(zerovec-derive)) = 0.11.7
 Provides:       bundled(crate(zgvariant)) = 2.0.0
 Provides:       bundled(crate(zgvariant_derive)) = 2.0.0
-Provides:       bundled(crate(zip)) = 9.10.0
+Provides:       bundled(crate(zip)) = 9.10.1
 Provides:       bundled(crate(zlib-rs)) = 0.6.10
 Provides:       bundled(crate(zmij)) = 1.0.23
 Provides:       bundled(crate(zocket)) = 0.2.1
 Provides:       bundled(crate(zopfli)) = 0.8.4
+Provides:       bundled(crate(zoter)) = 0.3.0
 Provides:       bundled(crate(zruntime)) = 0.2.5
-Provides:       bundled(crate(zstd)) = 0.14.5
-Provides:       bundled(crate(zstd-safe)) = 8.4.0
-Provides:       bundled(crate(zstd-sys)) = 2.2.0+zstd.1.6.0
+Provides:       bundled(crate(zstd)) = 0.14.6
+Provides:       bundled(crate(zstd-safe)) = 8.5.0
+Provides:       bundled(crate(zstd-sys)) = 2.2.1+zstd.1.6.0
 Provides:       bundled(crate(zune-core)) = 0.5.5
 Provides:       bundled(crate(zune-jpeg)) = 0.5.17
 Provides:       bundled(crate(zvariant)) = 5.15.1
@@ -902,6 +900,12 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{appname}.met
 
 
 %changelog
+* Thu Dec 24 2026 Phantom X <megaphantomx at hotmail dot com> - 0.29.2-1
+- 0.29.2
+
+* Mon Dec 21 2026 Phantom X <megaphantomx at hotmail dot com> - 0.29.0-1
+- 0.29.0
+
 * Sat Dec 19 2026 Phantom X <megaphantomx at hotmail dot com> - 0.28.1-1
 - 0.28.1
 

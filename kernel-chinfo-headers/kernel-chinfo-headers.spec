@@ -9,7 +9,7 @@
 %global variantid  %{lua:variantid = string.gsub(rpm.expand("%{?variant}"), "-", "."); print(variantid)}
 
 %global package_name kernel%{?variant}
-%define specrpmversion 7.3.10
+%define specrpmversion 7.4.0
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
 %define baserelease 500
@@ -127,6 +127,9 @@ done
 %{_prefix}/*-linux-gnu/*
 
 %changelog
+* Wed Dec 23 2026 Phantom X <megaphantomx at hotmail dot com> - 7.4.0-500.chinfo
+- 7.4.0
+
 * Sat Dec 19 2026 Phantom X <megaphantomx at hotmail dot com> - 7.3.10-500.chinfo
 - 7.3.10
 
@@ -327,33 +330,3 @@ done
 
 * Mon Dec 01 2025 Phantom X <megaphantomx at hotmail dot com> - 6.18.0-500.chinfo
 - 6.18.0
-
-* Mon Nov 24 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.9-500.chinfo
-- 6.17.9
-
-* Fri Nov 14 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.8-500.chinfo
-- 6.17.8
-
-* Sun Nov 02 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.7-500.chinfo
-- 6.17.7
-
-* Wed Oct 29 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.6-500.chinfo
-- 6.17.6
-
-* Thu Oct 23 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.5-500.chinfo
-- 6.17.5
-
-* Sun Oct 19 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.4-500.chinfo
-- 6.17.4
-
-* Wed Oct 15 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.3-500.chinfo
-- 6.17.3
-
-* Sun Oct 12 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.2-500.chinfo
-- 6.17.2
-
-* Mon Oct 06 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.1-500.chinfo
-- 6.17.1
-
-* Mon Sep 29 2025 Phantom X <megaphantomx at hotmail dot com> - 6.17.0-500.chinfo
-- 6.17.0

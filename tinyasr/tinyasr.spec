@@ -1,8 +1,8 @@
 %bcond check 0
 
-%global commit e034289132667fa8e87dd8d474a4dc59d447b2dc
+%global commit bd8e59900de75a18ce1dc0041d6afb703a53c117
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261125
+%global date 20261211
 %bcond snapshot 1
 
 %if %{with snapshot}
@@ -13,7 +13,7 @@
 
 Name:           tinyasr
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Rust library for running small Zipformer models
 
 URL:            https://github.com/dkaraush/%{name}

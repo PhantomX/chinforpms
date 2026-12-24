@@ -19,9 +19,9 @@
 %global ltdp_url https://github.com/Layerex/telegram-desktop-patches/raw/%{ltdp_id}
 
 %global vendor_name nova-safe-1.0.0
-%global vendor_hash c961496f4e68805b5ee1c2168c4a6f72
+%global vendor_hash c0e027d67099d3c4aac4bb373cfb7b4b
 %global vendor_name2 twidget-0.1.0
-%global vendor_hash2 be11880f8706adcaf75d36ad012e73d3
+%global vendor_hash2 382cc53314398ee8920f5145da258adf
 
 %bcond bin 0
 
@@ -49,7 +49,7 @@
 %global cppgir_ver 47cf94f
 
 Name:           telegram-desktop
-Version:        7.5.2
+Version:        7.5.4
 Release:        100%{?dist}
 Summary:        Telegram Desktop official messaging app
 
@@ -84,6 +84,7 @@ Source1:        %{url}/releases/download/v%{version}/tsetup.%{version}.tar.xz
 # cargo vendor --versioned-dirs && tar --numeric-owner -cvJf ../%%{name}-%%{version}-vendor.tar.xz vendor/
 Source2:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_name}-vendor.tar.xz/%{vendor_hash}/%{vendor_name}-vendor.tar.xz
 Source3:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_name2}-vendor.tar.xz/%{vendor_hash2}/%{vendor_name2}-vendor.tar.xz
+Source4:        %{vendor_name2}-vendor-config.toml
 %endif
 Source20:       thunar-sendto-%{binname}.desktop
 
@@ -288,6 +289,7 @@ popd
 pushd Telegram/ThirdParty/twidget/rust
 tar xf %{S:3}
 %cargo_prep -v vendor
+cat %{S:4} >> .cargo/config.toml
 popd
 %else
 pushd Telegram/ThirdParty/nova-safe
@@ -431,6 +433,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.desktop
 
 
 %changelog
+* Tue Dec 22 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.5.4-100
+- 7.5.4
+
 * Tue Dec 08 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.5.2-100
 - 7.5.2
 
