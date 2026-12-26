@@ -11,13 +11,27 @@
 %global shortcommit2 %(c=%{commit2}; echo ${c:0:7})
 %global srcname2 sanitizers-cmake
 
+%global commit3 e5e0b0ba8b02f1d017ee2f3e2ec47c33da865131
+%global shortcommit3 %(c=%{commit3}; echo ${c:0:7})
+%global srcname3 cubeb-pulse-rs
+
 %if %{with snapshot}
 %global dist .%{date}git%{shortcommit}%{?dist}
 %endif
 
+# prevent library files from being installed
+%global cargo_install_lib 0
+
+# Use vendor tarball
+%bcond vendor 1
+
+%global cubeb_pulse_rs_ver 0.5.0
+%global vendor_hash c023a33d7d809c63fc0ee424d4dbb04c
+%global vendor_pkg %{srcname3}-%{cubeb_pulse_rs_ver}-vendor.tar.xz
+
 Name:           cubeb
 Version:        0.2
-Release:        60%{?dist}
+Release:        61%{?dist}
 Summary:        Cross platform audio library
 
 License:        ISC
@@ -30,10 +44,19 @@ Source0:        %{url}/archive/%{name}-%{version}.tar.gz
 %endif
 Source1:        https://github.com/google/%{srcname1}/archive/%{commit1}/%{srcname1}-%{shortcommit1}.tar.gz
 Source2:        https://github.com/arsenm/%{srcname2}/archive/%{commit2}/%{srcname2}-%{shortcommit2}.tar.gz
+Source3:        https://github.com/mozilla/%{srcname3}/archive/%{commit3}/%{srcname3}-%{shortcommit3}.tar.gz
+%if %{with vendor}
+# cargo vendor --versioned-dirs && tar --numeric-owner -cvJf ../%%{vendor_pkg} vendor/
+Source30:       https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_pkg}/%{vendor_hash}/%{vendor_pkg}
+%endif
 
+Patch10:        0001-rust-disable-ExternalProject.patch
+
+BuildRequires:  cargo-rpm-macros >= 26
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
+BuildRequires:  rust-packaging
 BuildRequires:  doxygen
 BuildRequires:  graphviz
 BuildRequires:  pkgconfig(alsa)
@@ -42,6 +65,25 @@ BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(speexdsp)
 
 Requires:       pulseaudio-libs%{?_isa}
+
+Provides:       bundled(cubeb-pulse-rs) = %{cubeb_pulse_rs_ver}
+
+%if %{with vendor}
+# for i in * ;do echo "Provides:       bundled(crate(${i%%-*})) = ${i##*-}";done
+Provides:       bundled(crate(bitflags)) = 1.3.2
+Provides:       bundled(crate(bitflags)) = 2.9.1
+Provides:       bundled(crate(cache-padded)) = 1.3.0
+Provides:       bundled(crate(cc)) = 1.2.30
+Provides:       bundled(crate(cmake)) = 0.1.54
+Provides:       bundled(crate(cubeb-backend)) = 0.34.1
+Provides:       bundled(crate(cubeb-core)) = 0.34.1
+Provides:       bundled(crate(cubeb-sys)) = 0.34.1
+Provides:       bundled(crate(libc)) = 0.2.174
+Provides:       bundled(crate(pkg-config)) = 0.3.32
+Provides:       bundled(crate(ringbuf)) = 0.2.8
+Provides:       bundled(crate(semver)) = 1.0.26
+Provides:       bundled(crate(shlex)) = 1.3.0
+%endif
 
 
 %description
@@ -62,6 +104,7 @@ development against %{name} libraries.
 
 tar -xf %{S:1} -C %{srcname1} --strip-components 1
 tar -xf %{S:2} -C cmake/%{srcname2} --strip-components 1
+tar -xf %{S:3} -C src/%{srcname3} --strip-components 1
 
 rm -rf src/android
 rm -rf subprojects/speex
@@ -70,12 +113,31 @@ sed -i -e "/^\[!/d" -e "/INSTALL.md/d" README.md
 
 sed -e '/TYPE DOC/d' -i CMakeLists.txt
 
+%if %{with vendor}
+pushd src/cubeb-pulse-rs
+tar -xf %{S:30}
+%cargo_prep -v vendor
+popd
+%else
+%cargo_prep
+pushd src/cubeb-pulse-rs
+%generate_buildrequires
+%cargo_generate_buildrequires -f gecko-in-tree,pulse-dlopen
+popd
+%endif
+
 
 %build
+pushd src/cubeb-pulse-rs
+%cargo_build -f gecko-in-tree,pulse-dlopen
+popd
+
 %cmake \
   -DCMAKE_BUILD_TYPE:STRING="Release" \
   -DBUILD_TESTS:BOOL=OFF \
   -DUSE_PULSE:BOOL=ON \
+  -DBUILD_RUST_LIBS:BOOL=ON \
+  -DUSE_PULSE_RUST:BOOL=ON \
   -DUSE_ALSA:BOOL=ON \
   -DUSE_JACK:BOOL=ON \
   -DUSE_SNDIO:BOOL=OFF \
@@ -106,6 +168,9 @@ sed -e '/TYPE DOC/d' -i CMakeLists.txt
 
 
 %changelog
+* Fri Dec 25 2026 Phantom X <megaphantomx at hotmail dot com> - 0.2-61.20261209gita68c257
+- Enable rust bindings
+
 * Sun Aug 07 2022 Phantom X <megaphantomx at hotmail dot com> - 0.2-35.20220721gitdc511c6
 - Add cubeb_get_backend_names patch
 

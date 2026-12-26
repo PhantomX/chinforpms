@@ -5,7 +5,7 @@
 %global shortcommit2 %(c=%{commit}; echo ${c:0:9})
 %global date 20261106
 %global sbuild 9178
-%bcond snapshot 1
+%bcond snapshot 0
 
 # Enable ffmpeg support
 %bcond ffmpeg 1
@@ -22,7 +22,7 @@
 
 Name:           mgba
 Version:        0.11.0
-Release:        0.43%{?dist}
+Release:        1%{?dist}
 Summary:        A Gameboy Advance Emulator
 
 License:        MPL-2.0 AND LGPL-2.1
@@ -119,7 +119,7 @@ mGBA with Qt frontend.
 
 
 %prep
-%autosetup -n %{name}-%{?with_snapshot:%{commit}}%{!?with_snapshot:r%{version}} -p1
+%autosetup -n %{name}-%{?with_snapshot:%{commit}}%{!?with_snapshot:%{version}} -p1
 
 rm -rf src/third-party/{discord-rpc,inih,libpng,lzma,sqlite3,zlib}
 
@@ -192,6 +192,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{appname}.met
 
 
 %changelog
+* Thu Dec 24 2026 Phantom X <megaphantomx at hotmail dot com> - 0.11.0-1
+- 0.11.0
+
 * Sun May 19 2024 Phantom X <megaphantomx at hotmail dot com> - 0.11.0-0.22.20240512git8b1efec
 - lzma-sdk rebuild
 

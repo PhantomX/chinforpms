@@ -13,7 +13,7 @@
 Name:           wallet-engine
 Version:        0.0.7
 Release:        4%{?dist}
-Summary:        Rust library for drawing Lottie animations
+Summary:        Cross-platform wallet engine for TON written in Rust
 
 URL:            https://github.com/i582/%{name}
 License:        MIT OR Apache-2.0
@@ -334,7 +334,8 @@ Provides:       bundled(crate(zmij)) = 1.0.23
 %endif
 
 %description
-%{name} is Rust library for drawing Lottie animations.
+Wallet Engine is a Rust library for TON wallet applications. It gives Swift,
+Kotlin, and TypeScript applications the same wallet behavior.
 
 %package        devel
 Summary:        Development files for %{name}
@@ -376,7 +377,7 @@ libdir=${prefix}/%{_lib}
 includedir=${prefix}/include
 
 Name: wallet_engine
-Description: Library for drawing Lottie animations
+Description: Cross-platform wallet engine for TON
 Version: %{version}
 Libs: -L${libdir} -lwallet_engine
 Cflags: -I${includedir}/wallet_engine

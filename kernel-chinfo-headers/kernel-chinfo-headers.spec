@@ -12,7 +12,7 @@
 %define specrpmversion 7.4.0
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
-%define baserelease 500
+%define baserelease 501
 %define kversion %(echo %{specversion} | cut -d'.' -f1)
 %define srcversion %{baserelease}%{?buildid}%{?variantid}
 
@@ -127,6 +127,9 @@ done
 %{_prefix}/*-linux-gnu/*
 
 %changelog
+* Fri Dec 25 2026 Phantom X <megaphantomx at hotmail dot com> - 7.4.0-501.chinfo
+- 7.4.0
+
 * Wed Dec 23 2026 Phantom X <megaphantomx at hotmail dot com> - 7.4.0-500.chinfo
 - 7.4.0
 

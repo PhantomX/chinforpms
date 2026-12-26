@@ -549,7 +549,7 @@ sed \
   -e 's|, "staticlib"||' \
   -i %{name}-capi/Cargo.toml
 sed \
-  -e '/main()/a\     println!("cargo:rustc-cdylib-link-arg=-Wl,-soname,%{name}.so.%{soname_ver}");' \
+  -e '/main()/a\     println!("cargo::rustc-link-arg-cdylib=-Wl,-soname,%{name}.so.%{soname_ver}");' \
   -i %{name}-capi/build.rs
 
 cat > %{name}.pc <<'EOF'

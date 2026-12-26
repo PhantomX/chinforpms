@@ -1,0 +1,56 @@
+From 7f0482a8e37205e6ba5169ea031ca74bef7496f7 Mon Sep 17 00:00:00 2001
+From: Phantom X <PhantomX@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 16:28:36 -0300
+Subject: [PATCH] rust: disable ExternalProject
+
+---
+ CMakeLists.txt | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7577359..09eba0d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -377,6 +377,7 @@ if(USE_KAI)
+ endif()
+ 
+ if(USE_PULSE AND USE_PULSE_RUST)
++  if (ENABLED_EXTERNAL)
+   include(ExternalProject)
+   set_directory_properties(PROPERTIES EP_PREFIX ${CMAKE_BINARY_DIR}/rust)
+   ExternalProject_Add(
+@@ -390,16 +391,20 @@ if(USE_PULSE AND USE_PULSE_RUST)
+     LOG_BUILD ON
+     LOG_OUTPUT_ON_FAILURE ON)
+   add_dependencies(cubeb cubeb_pulse_rs)
++  else()
++  add_dependencies(cubeb)
++  endif()
+   target_compile_definitions(cubeb PRIVATE USE_PULSE_RUST)
+   target_link_libraries(cubeb PRIVATE
+     debug "${PROJECT_SOURCE_DIR}/src/cubeb-pulse-rs/target/debug/libcubeb_pulse.a"
+-    optimized "${PROJECT_SOURCE_DIR}/src/cubeb-pulse-rs/target/release/libcubeb_pulse.a" pulse)
++    optimized "${PROJECT_SOURCE_DIR}/src/cubeb-pulse-rs/target/release/libcubeb_pulse.a")
+ endif()
+ 
+ if(USE_AUDIOUNIT AND USE_AUDIOUNIT_RUST)
+   if(DISABLE_PRIVATE_APIS_IN_COREAUDIO)
+     set(FEATURE_NO_PRIVATE_APIS_TOGGLE "--features=no-private-apis")
+   endif()
++  if (ENABLED_EXTERNAL)
+   include(ExternalProject)
+   set_directory_properties(PROPERTIES EP_PREFIX ${CMAKE_BINARY_DIR}/rust)
+   ExternalProject_Add(
+@@ -413,6 +418,9 @@ if(USE_AUDIOUNIT AND USE_AUDIOUNIT_RUST)
+     LOG_BUILD ON
+     LOG_OUTPUT_ON_FAILURE ON)
+   add_dependencies(cubeb cubeb_coreaudio_rs)
++  else()
++  add_dependencies(cubeb)
++  endif()
+   target_compile_definitions(cubeb PRIVATE USE_AUDIOUNIT_RUST)
+   target_link_libraries(cubeb PRIVATE
+     debug "${PROJECT_SOURCE_DIR}/src/cubeb-coreaudio-rs/target/debug/libcubeb_coreaudio.a"
+-- 
+2.98.0
+

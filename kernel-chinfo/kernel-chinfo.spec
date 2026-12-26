@@ -15,6 +15,9 @@
 # Speep up packaging, no rpaths to search here
 %global __brp_check_rpaths %{nil}
 
+# Disable some extractors from kernel-rpm-macros, speed up packaging, but no ksyms provides
+%bcond rpm_macros 0
+
 # Option to enable compiling with clang instead of gcc.
 %bcond toolchain_clang 0
 
@@ -197,7 +200,7 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion %{specrpmversion}
 %define patchversion %(echo %{specversion} | cut -d'.' -f-2)
-%define baserelease 500
+%define baserelease 501
 %define pkgrelease %{baserelease}
 %define kversion %(echo %{specversion} | cut -d'.' -f1)
 %define tarfile_release %(echo %{specversion} | cut -d'.' -f-2)
@@ -228,7 +231,8 @@ Summary: The Linux kernel
 %global vhba_ver 20260313
 
 %global ark_url https://gitlab.com/cki-project/kernel-ark/-/commit
-%global kernel_url https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/patch
+%global kernel_url https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch
+%global kernel_st_url https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/patch
 %global pf_url https://codeberg.org/pf-kernel/linux/commit
 %global pf_antibot ?trans-rights=human-rights
 %global tkg_url https://github.com/Frogging-Family/linux-tkg/raw/%{tkg_id}/linux-tkg-patches
@@ -1235,18 +1239,18 @@ Patch1012: %{opensuse_url}/KVM-x86-tdx-Do-not-print-error-message-on-non-presen.
 Patch1013: %{opensuse_url}/drm-qxl-fix-use-after-free-and-NULL-pointer-deref.patch#/openSUSE-drm-qxl-fix-use-after-free-and-NULL-pointer-deref.patch
 
 %dnl Patch1500: %{kernel_url}/?id=commit#/kernel-stable-revert-shorcommit.patch
+Patch1500: %{kernel_url}/?id=909bdfd52e61aecc9cbceee0b95087524003e368#/kernel-git-909bdfd.patch
 
 %global patchwork_url https://patchwork.kernel.org
 %global patchwork_xdg_url https://patchwork.freedesktop.org/patch
 # https://patchwork.kernel.org/patch/10045863
 Patch2000: radeon_dp_aux_transfer_native-74-callbacks-suppressed.patch
-Patch2001: %{zen_url}/commit/6fa021a54740daf5469632d39bdf57f135af88a6.patch#/zen-v%{patchversion}-sauce-6fa021a.patch
-Patch2002: %{zen_url}/commit/53cd61cb0e1bf907a8bb296d8dcbf4ecefad28be.patch#/zen-v%{patchversion}-sauce-53cd61c.patch
-Patch2003: %{zen_url}/commit/74ea29b37e6d6d19515412906b1289c55e6cd71b.patch#/zen-v%{patchversion}-sauce-74ea29b.patch
-Patch2004: %{zen_url}/commit/20727b0f3df8d832053c5813ee342b04d6b9d087.patch#/zen-v%{patchversion}-sauce-20727b0.patch
-Patch2005: %{zen_url}/commit/d9f25aa599055aca5573b86eaadd153551927fc5.patch#/zen-v%{patchversion}-sauce-d9f25aa.patch
-Patch2100: 0001-zen-74ea29b-fixup-1.patch
-Patch2101: 0001-zen-74ea29b-fixup-2.patch
+Patch2001: %{zen_url}/commit/fd20e84a5e561a798761a53459578bc0c8f70c60.patch#/zen-v%{patchversion}-sauce-fd20e84.patch
+Patch2002: %{zen_url}/commit/f9a78b986e44e8cfd7872359fda89bec9e539bdc.patch#/zen-v%{patchversion}-sauce-f9a78b9.patch
+Patch2003: %{zen_url}/commit/4555d386386f7826c1ec419a700632bb2377b5a3.patch#/zen-v%{patchversion}-sauce-4555d38.patch
+Patch2004: %{zen_url}/commit/f0751061decb3effdb2ac30f35c871d15a05c86b.patch#/zen-v%{patchversion}-sauce-f075106.patch
+Patch2005: %{zen_url}/commit/a8ceeabf212ed4289857734b3eecca7e50740edc.patch#/zen-v%{patchversion}-sauce-a8ceeab.patch
+Patch2006: %{zen_url}/commit/c295e8c4061bca5414d3982bbd9e67a80289cd06.patch#/zen-v%{patchversion}-sauce-c295e8c.patch
 
 # Add native cpu gcc optimization support
 Patch6000: 0001-kbuild-support-x86_64-ISA-levels.patch
@@ -1282,6 +1286,11 @@ Patch7071:  %{pf_url}/3b4437e3fa5be7786af83a4c51674e9d1098579e.patch%{pf_antibot
 # cpuidle (7240)
 # crypto (7300)
 # fixes (7400)
+Patch7400:  %{pf_url}/f8ffe87db5b9da0e39bb2c26b8e9b616090b76d7.patch%{pf_antibot}#/pf-cb-f8ffe87.patch
+Patch7401:  %{pf_url}/cc020dc83810b14af32dd5abb9d36860b25209bd.patch%{pf_antibot}#/pf-cb-cc020dc.patch
+Patch7402:  %{pf_url}/73b7a68f2d08f2444955b62e406f9e18c9d8d8e0.patch%{pf_antibot}#/pf-cb-73b7a68.patch
+Patch7403:  %{pf_url}/4a9d828242122abad13a794445a376f3fbe80a65.patch%{pf_antibot}#/pf-cb-4a9d828.patch
+Patch7404:  %{pf_url}/0944a61accf5248e9e2ed8955a924880789e1016.patch%{pf_antibot}#/pf-cb-0944a61.patch
 %endif
 
 # END OF PATCH DEFINITIONS
@@ -2177,6 +2186,7 @@ ApplyPatch %{PATCH5000}
 %endif
 
 ApplyOptionalPatch %{PATCH1}
+ApplyOptionalPatch %{PATCH1500}
 
 ApplyOptionalPatch %{PATCH999999}
 
@@ -2205,6 +2215,11 @@ ApplyPatch %{PATCH7071}
 # cpuidle
 # crypto
 # fixes
+ApplyPatch %{PATCH7400}
+ApplyPatch %{PATCH7401}
+ApplyPatch %{PATCH7402}
+ApplyPatch %{PATCH7403}
+ApplyPatch %{PATCH7404}
 %endif
 
 # openSUSE
@@ -2216,11 +2231,10 @@ ApplyPatch %{PATCH1013}
 ApplyPatch %{PATCH2000}
 ApplyPatch %{PATCH2001}
 ApplyPatch %{PATCH2002}
-ApplyPatch %{PATCH2100}
 ApplyPatch %{PATCH2003}
-ApplyPatch %{PATCH2101}
 ApplyPatch %{PATCH2004}
 ApplyPatch %{PATCH2005}
+ApplyPatch %{PATCH2006}
 
 ApplyPatch %{PATCH6000}
 ApplyPatch %{PATCH6001}
@@ -3826,9 +3840,14 @@ find Documentation -type d | xargs chmod u+w
 # validated with: a kernel-rpm-macros update that moves the scripts, adds
 # arguments, sets a protocol or drops the generators must be reviewed here,
 # rather than silently caching for a generator rpm no longer calls.
+%if %{with rpm_macros}
 %global kmod_depcache_ksyms_prov /usr/lib/rpm/redhat/find-provides.ksyms
-%global kmod_depcache_modalias_prov /usr/lib/rpm/redhat/find-provides.d/modalias.prov
 %global kmod_depcache_stock_ksyms %{?__provided_ksyms_provides}
+%else
+%global kmod_depcache_ksyms_prov %{nil}
+%global kmod_depcache_stock_ksyms %{nil}
+%endif
+%global kmod_depcache_modalias_prov /usr/lib/rpm/redhat/find-provides.d/modalias.prov
 %global kmod_depcache_stock_modalias %{?__modalias_provides}
 
 # %1 = module path as rpm passes it (buildroot included), %2 = cache suffix,
@@ -3849,7 +3868,11 @@ find Documentation -type d | xargs chmod u+w
   f:close()
 }
 
+%if %{with rpm_macros}
 %define __provided_ksyms_provides() %{__kmod_depcache_lookup %1 ksyms %{kmod_depcache_ksyms_prov}}
+%else
+%define __provided_ksyms_provides() %{nil}
+%endif
 %define __modalias_provides() %{__kmod_depcache_lookup %1 modalias %{kmod_depcache_modalias_prov}}
 
 # Fill the cache read by __kmod_depcache_lookup. This runs as the last step
@@ -3863,11 +3886,16 @@ find Documentation -type d | xargs chmod u+w
 # A failed mkdir or generator aborts the build. The %% in ${1%%/*} is rpm's
 # escape for a single %, so the shell sees ${1%/*}, the module's directory.
 %define __kmod_depcache_install_post \
-  if [ "%{?kmod_depcache_stock_ksyms}" != "%{kmod_depcache_ksyms_prov}" ] || \
-     [ "%{?kmod_depcache_stock_modalias}" != "%{kmod_depcache_modalias_prov}" ] || \
-     [ -n "%{?__provided_ksyms_protocol}%{?__modalias_protocol}" ]; then \
-    echo "error: kernel-rpm-macros provides generators differ from what the kmod depcache expects:" >&2 \
+  if [ -n "%{?with_rpm_macros}" ] && { \
+     [ "%{?kmod_depcache_stock_ksyms}" != "%{kmod_depcache_ksyms_prov}" ] || \
+     [ -n "%{?__provided_ksyms_protocol}" ]; }; then \
+    echo "error: kernel-rpm-macros ksyms provides generator differs from what kmod depcache expects:" >&2 \
     echo "  __provided_ksyms_provides='%{?kmod_depcache_stock_ksyms}' protocol='%{?__provided_ksyms_protocol}'" >&2 \
+    exit 1 \
+  fi \
+if [ "%{?kmod_depcache_stock_modalias}" != "%{kmod_depcache_modalias_prov}" ] || \
+     [ -n "%{?__modalias_protocol}" ]; then \
+    echo "error: kernel-rpm-macros modalias provides generator differs from what kmod depcache expects:" >&2 \
     echo "  __modalias_provides='%{?kmod_depcache_stock_modalias}' protocol='%{?__modalias_protocol}'" >&2 \
     exit 1 \
   fi \
@@ -3876,7 +3904,9 @@ find Documentation -type d | xargs chmod u+w
   find $RPM_BUILD_ROOT ! -type d -regextype posix-extended -regex '.*[.]ko([.](gz|bz2|xz|zst))?' -print0 | \
   xargs -0 -r -n 1 -P${RPM_BUILD_NCPUS} sh -c ' \
     mkdir -p "%{kmod_depcache}${1%%/*}" || exit 1 \
-    echo "$1" | %{kmod_depcache_ksyms_prov} > "%{kmod_depcache}$1.ksyms" || exit 1 \
+    if [ -n "%{?with_rpm_macros}" ]; then \
+      echo "$1" | %{kmod_depcache_ksyms_prov} > "%{kmod_depcache}$1.ksyms" || exit 1 \
+    fi \
     echo "$1" | %{kmod_depcache_modalias_prov} > "%{kmod_depcache}$1.modalias" \
   ' _ || exit 1 \
 %{nil}
@@ -4849,6 +4879,9 @@ fi\
 #
 #
 %changelog
+* Wed Dec 23 2026 Phantom X <megaphantomx at hotmail dot com> - 7.4.0-501.chinfo
+- Patchset update
+
 * Wed Dec 23 2026 Phantom X <megaphantomx at hotmail dot com> - 7.4.0-500.chinfo
 - 7.4.0
 

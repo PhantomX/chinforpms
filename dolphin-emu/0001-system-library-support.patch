@@ -1,18 +1,44 @@
-From 4c0adc9e0ebbdc6dd227b72b640177cd13e5fff7 Mon Sep 17 00:00:00 2001
+From 85b53908bd286b39dc18814334ed35e71571bb14 Mon Sep 17 00:00:00 2001
 From: Phantom X <PhantomX@users.noreply.github.com>
 Date: Wed, 3 Aug 2022 22:19:34 -0300
 Subject: [PATCH] system library support
 
 ---
- CMakeLists.txt                                  | 4 ++++
- Source/Core/VideoBackends/Vulkan/CMakeLists.txt | 4 ++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ CMake/FindLIBMGBA.cmake                         | 15 +++++++++++++++
+ CMakeLists.txt                                  |  6 +++++-
+ Externals/glslang/CMakeLists.txt                |  2 +-
+ Externals/mGBA/CMakeLists.txt                   |  2 +-
+ Source/Core/VideoBackends/Vulkan/CMakeLists.txt |  4 ++--
+ 5 files changed, 24 insertions(+), 5 deletions(-)
+ create mode 100644 CMake/FindLIBMGBA.cmake
 
+diff --git a/CMake/FindLIBMGBA.cmake b/CMake/FindLIBMGBA.cmake
+new file mode 100644
+index 0000000..1b36841
+--- /dev/null
++++ b/CMake/FindLIBMGBA.cmake
+@@ -0,0 +1,15 @@
++find_path(LIBMGBA_INCLUDE_DIR mgba/flags.h)
++find_library(LIBMGBA_LIBRARY mgba)
++mark_as_advanced(LIBMGBA_INCLUDE_DIR LIBMGBA_LIBRARY)
++
++include(FindPackageHandleStandardArgs)
++find_package_handle_standard_args(LIBMGBA DEFAULT_MSG
++  LIBMGBA_INCLUDE_DIR LIBMGBA_LIBRARY)
++
++if(LIBMGBA_FOUND AND NOT mGBA::mgba)
++  add_library(mGBA::mgba UNKNOWN IMPORTED)
++  set_target_properties(mGBA::mgba PROPERTIES
++    IMPORTED_LOCATION "${LIBMGBA_LIBRARY}"
++    INTERFACE_INCLUDE_DIRECTORIES "${LIBMGBA_INCLUDE_DIR}"
++  )
++endif()
+\ No newline at end of file
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 170b7e0..fdddbfe 100644
+index 931fdc4..b6a4e1c 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -651,6 +651,10 @@ if(ENABLE_VULKAN)
+@@ -645,6 +645,10 @@ if(ENABLE_VULKAN)
    if (ANDROID AND _M_ARM_64)
      dolphin_add_bundled_library(libadrenotools Externals/libadrenotools)
    endif()
@@ -23,8 +49,43 @@ index 170b7e0..fdddbfe 100644
  endif()
  
  if(NOT (WIN32 AND _M_ARM_64))
+@@ -731,7 +735,7 @@ endif()
+ 
+ if(USE_MGBA)
+   # mGBA releases are outdated and API incompatible. We require a recent HEAD version.
+-  dolphin_add_bundled_library(LIBMGBA Externals/mGBA)
++  dolphin_find_optional_system_library(LIBMGBA Externals/mGBA)
+ endif()
+ 
+ find_package(SYSTEMD)
+diff --git a/Externals/glslang/CMakeLists.txt b/Externals/glslang/CMakeLists.txt
+index e45b96d..456050f 100644
+--- a/Externals/glslang/CMakeLists.txt
++++ b/Externals/glslang/CMakeLists.txt
+@@ -14,7 +14,7 @@ set(ENABLE_OPT OFF)
+ set(ENABLE_CTEST OFF)
+ set(ENABLE_EXCEPTIONS OFF)
+ 
+-FetchContent_MakeAvailable(glslang)
++add_subdirectory(glslang)
+ 
+ if(TARGET glslang)
+   if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+diff --git a/Externals/mGBA/CMakeLists.txt b/Externals/mGBA/CMakeLists.txt
+index 46806f5..d8679d0 100644
+--- a/Externals/mGBA/CMakeLists.txt
++++ b/Externals/mGBA/CMakeLists.txt
+@@ -8,7 +8,7 @@ dolphin_fetchcontent_declare(
+ set(LIBMGBA_ONLY ON)
+ set(USE_LZMA ON)
+ 
+-FetchContent_MakeAvailable(mgba)
++add_subdirectory(mgba EXCLUDE_FROM_ALL)
+ 
+ # Use `crc32` function from zlib rather than a handrolled one.
+ target_compile_definitions(mgba PRIVATE HAVE_CRC32)
 diff --git a/Source/Core/VideoBackends/Vulkan/CMakeLists.txt b/Source/Core/VideoBackends/Vulkan/CMakeLists.txt
-index 5f5583f..dc8174b 100644
+index e3e2992..8fab89c 100644
 --- a/Source/Core/VideoBackends/Vulkan/CMakeLists.txt
 +++ b/Source/Core/VideoBackends/Vulkan/CMakeLists.txt
 @@ -44,6 +44,8 @@ PUBLIC
@@ -40,11 +101,11 @@ index 5f5583f..dc8174b 100644
  # Only include the Vulkan headers when building the Vulkan backend
  target_include_directories(videovulkan
  PRIVATE
--  ${CMAKE_SOURCE_DIR}/Externals/Vulkan-Headers/include
--  ${CMAKE_SOURCE_DIR}/Externals/VulkanMemoryAllocator/include
-   ${CMAKE_SOURCE_DIR}/Externals/libadrenotools/include
+-  ${PROJECT_SOURCE_DIR}/Externals/Vulkan-Headers/include
+-  ${PROJECT_SOURCE_DIR}/Externals/VulkanMemoryAllocator/include
+   ${PROJECT_SOURCE_DIR}/Externals/libadrenotools/include
  )
  
 -- 
-2.53.0
+2.98.0
 

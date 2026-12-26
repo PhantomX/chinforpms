@@ -25,9 +25,9 @@
 %global enablejit 1
 %endif
 
-%global commit 60e09c28d79310e69570a5771ccef99154ee4216
+%global commit c1ec793b6955dfa39c63e5dca1d2412bdacaff49
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261108
+%global date 20261225
 %bcond snapshot 1
 
 %global commit3 3bab6924988e5f19bf36586a496156cf72f70d9f
@@ -58,7 +58,7 @@
 %global shortcommit9 %(c=%{commit9}; echo ${c:0:7})
 %global srcname9 imgui
 
-%global commit10 a57276bf558f5cf94d3a9854ebdf5a2236849a5a
+%global commit10 d1af4663be4afac702c852479b233a93272165b9
 %global shortcommit10 %(c=%{commit10}; echo ${c:0:7})
 %global srcname10 glslang
 
@@ -99,7 +99,7 @@
 %global sbuild %%(echo %{version} | cut -d. -f3)
 
 Name:           dolphin-emu
-Version:        2609.195
+Version:        2612.45
 Release:        1%{?dist}
 Summary:        GameCube / Wii / Triforce Emulator
 
@@ -163,6 +163,7 @@ Patch11:        0001-system-library-support.patch
 Patch100:       0001-New-Aspect-ratio-mode-for-RESHDP-Force-fitting-4-3.patch
 Patch500:       %{vc_url}/pull/13443.patch#/%{name}-gh-pr13443.patch
 Patch501:       0001-pr13443-fixup.patch
+Patch502:       0005-mbedtls-CVE-2026-34871-fix.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -348,9 +349,12 @@ rm -rf \
 %if %{with mbedtls}
   rm -rf mbedtls
 %else
+sed -e 's|${PROJECT_SOURCE_DIR}/|${CMAKE_CURRENT_SOURCE_DIR}/../|g' -i mbedtls/3rdparty/CMakeLists.txt
 %patch -P 501 -p2
 %patch -P 500 -p2
+%patch -P 502 -p2
 sed -e '/dolphin_disable_warnings/d' -i mbedtls/library/CMakeLists.txt
+sed -e 's|${CMAKE_CURRENT_SOURCE_DIR}/../|${PROJECT_SOURCE_DIR}/|g' -i mbedtls/3rdparty/CMakeLists.txt
 %endif
 
 %if %{with vulkan}
