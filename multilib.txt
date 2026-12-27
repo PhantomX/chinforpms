@@ -3,6 +3,7 @@
 -aom
 chinforpms-fake-packages
 chinforpms-rpm-config
+cmake
 -compat-bison-36
 -compat-gcc-32
 -dxil-spirv

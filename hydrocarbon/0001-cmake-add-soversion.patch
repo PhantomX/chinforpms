@@ -1,0 +1,26 @@
+From a938b43dae63e4c12c5f2c180038b0b0d30cd905 Mon Sep 17 00:00:00 2001
+From: Phantom X <PhantomX@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 11:59:09 -0300
+Subject: [PATCH] cmake: add soversion
+
+---
+ CMakeLists.txt | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4b7727a..ce4b030 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -35,7 +35,8 @@ target_sources(hydrocarbon PUBLIC
+         modules/enums.ixx
+         modules/socket.ixx)
+ 
+-set_target_properties(hydrocarbon PROPERTIES EXPORT_NAME "carbon")
++set_target_properties(hydrocarbon PROPERTIES EXPORT_NAME "carbon" 
++    VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}" SOVERSION ${PROJECT_VERSION_MAJOR})
+ target_link_libraries(hydrocarbon PUBLIC OpenSSL::SSL)
+ 
+ if (WIN32)
+-- 
+2.98.0
+

@@ -13,9 +13,9 @@
 %{?with_extra_flags:%global _pkg_extra_cxxflags %{?with_extra_flags}}
 %{!?_hardened_build:%global _pkg_extra_ldflags -Wl,-z,now}
 
-%global commit 3cc996dfb70cedd4f02bbd877616d39131876c7d
+%global commit db6678994b3e10eba37c7d7b39601c7224f966c1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261113
+%global date 20261225
 %bcond snapshot 1
 
 # Enable system ffmpeg
@@ -24,6 +24,7 @@
 %bcond ffmpeg_st 1
 # Disable Qt build
 %bcond qt 1
+%bcond simpleini 1
 # Build tests
 %bcond tests 0
 %bcond vma 1
@@ -51,23 +52,15 @@
 %global shortcommit15 %(c=%{commit15}; echo ${c:0:7})
 %global srcname15 zbic
 
-%global commit16 39129069ab1cbd00652dc6647784360c35e65dc1
-%global shortcommit16 %(c=%{commit16}; echo ${c:0:7})
-%global srcname16 hydrocarbon
-
-%global commit17 7f24eb4c32145cf7520f5ebb45772e9b28217cff
-%global shortcommit17 %(c=%{commit17}; echo ${c:0:7})
-%global srcname17 cpp-jwt
-
-%global commit19 09c21bda1dc1b578fa55f4a005d79b0afd481296
+%global commit19 18fd1db7fcfee664c174719f062b2598772c8be6
 %global shortcommit19 %(c=%{commit19}; echo ${c:0:7})
 %global srcname19 simpleini
 
-%global commit20 d548b3bca566a5224468e77f275437b990bd147d
+%global commit20 c97ec7f4e6164b21d752939f33f337acb74db0fa
 %global shortcommit20 %(c=%{commit20}; echo ${c:0:7})
 %global srcname20 tzdb_to_nx
 
-%global commit200 afcea8761543ac97aeee6399b62763ffa0abfac4
+%global commit200 115529ec750b60d9e1f29212f1cb9b842c83ef82
 %global shortcommit200 %(c=%{commit200}; echo ${c:0:7})
 %global srcname200 tz
 
@@ -81,7 +74,7 @@
 
 %global ffmpeg_ver 7.1.1
 %global glad_ver 0.1.29
-%global nxtzdb_ver 250725
+%global nxtzdb_ver 261205
 %global stbdxt_ver 1.12
 %global vkh_ver 1.4.345
 %{?with_qt6:%global qt_ver 6}%{!?with_qt6:%global qt_ver 5}
@@ -101,7 +94,7 @@
 %global ver     %%{lua:ver = string.gsub(rpm.expand("%{version}"), "~", "-"); print(ver)}
 
 Name:           eden
-Version:        0.2.0.457
+Version:        0.2.0.562
 Epoch:          1
 Release:        1%{?dist}
 Summary:        A NX Emulator
@@ -131,11 +124,9 @@ Source13:       https://github.com/herumi/%{srcname13}/archive/%{commit13}/%{src
 %endif
 Source14:       https://github.com/crueter/%{srcname14}/archive/%{commit14}/%{srcname14}-%{shortcommit14}.tar.gz
 Source15:       https://github.com/kinnay/%{srcname15}/archive/%{commit15}/%{srcname15}-%{shortcommit15}.tar.gz
-%if %{with webservice}
-Source16:       https://github.com/crueter/%{srcname16}/archive/%{commit16}/%{srcname16}-%{shortcommit16}.tar.gz
-Source17:       https://github.com/arun11299/%{srcname17}/archive/%{commit17}/%{srcname17}-%{shortcommit17}.tar.gz
-%endif
+%if %{without simpleini}
 Source19:       https://github.com/brofield/%{srcname19}/archive/%{commit19}/%{srcname19}-%{shortcommit19}.tar.gz
+%endif
 Source20:       %{vc_url}/%{srcname20}/archive/%{commit20}.tar.gz#/%{srcname20}-%{shortcommit20}.tar.gz
 Source200:      https://github.com/eggert/%{srcname200}/archive/%{commit200}/%{srcname200}-%{shortcommit200}.tar.gz
 %if %{without ffmpeg}
@@ -148,12 +139,11 @@ Source21:       https://ffmpeg.org/releases/ffmpeg-%{ffmpeg_ver}.tar.xz
 Source23:       https://github.com/boostorg/headers/archive/%{commit23}.tar.gz#/%{srcname23}-%{shortcommit23}.tar.gz
 %dnl Source24:       https://github.com/serge-sans-paille/%{srcname24}/archive/%{commit24}/%{srcname24}-%{shortcommit24}.tar.gz
 
-Patch10:        0001-Use-system-libraries.patch
 Patch11:        0001-Add-smaller-game-icon-sizes.patch
 
 ExclusiveArch:  x86_64
 
-BuildRequires:  cmake
+BuildRequires:  cmake >= 4.5
 BuildRequires:  ninja-build
 %if %{with clang}
 BuildRequires:  compiler-rt
@@ -171,8 +161,8 @@ BuildRequires:  boost-devel >= 1.87.0
 BuildRequires:  pkgconfig(catch2) >= 2.13.7
 %endif
 BuildRequires:  cmake(cubeb)
-BuildRequires:  cmake(frozen)
 BuildRequires:  pkgconfig(gamemode) >= 1.7
+BuildRequires:  cmake(hydrocarbon) >= 0.1.1
 BuildRequires:  pkgconfig(libbrotlidec)
 BuildRequires:  pkgconfig(libbrotlienc)
 BuildRequires:  pkgconfig(libcrypto)
@@ -222,6 +212,11 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  cmake(Qt6OpenGL)
 BuildRequires:  cmake(Qt6OpenGLWidgets)
 %endif
+%if %{with simpleini}
+BuildRequires:  cmake(SimpleIni) >= 4.25
+%else
+Provides:       bundled(simpleini) = 0~git%{?shortcommit19}
+%endif
 BuildRequires:  cmake(sirit)
 BuildRequires:  cmake(glslang)
 BuildRequires:  cmake(SPIRV-Headers)
@@ -246,16 +241,11 @@ Requires:       libGL%{?_isa}
 Requires:       vulkan-loader%{?_isa}
 
 Provides:       bundled(dynarmic) = 0~git%{?shortcommit}
-%if %{with webservice}
-Provides:       bundled(cpp-jwt) = 0~git%{?shortcommit17}
-Provides:       bundled(hydrocarbon) = 0~git%{?shortcommit16}
-%endif
 Provides:       bundled(glad) = %{glad_ver}
 Provides:       bundled(jacinth) = 0~git%{?shortcommit14}
 %ifarch aarch64
 Provides:       bundled(oaknut) = 0~git9d09110
 %endif
-Provides:       bundled(simpleini) = 0~git%{?shortcommit19}
 Provides:       bundled(stb_dxt) = %{stbdxt_ver}
 Provides:       bundled(tzdb_to_nx) = 0~git%{?shortcommit20}
 
@@ -290,9 +280,6 @@ rm -rf sse2neon
 mkdir -p reshade
 tar -xf %{S:11} -C reshade --strip-components 1
 %{__scm_apply_patch -p1 -q} -d reshade -i ../../.patch/reshade/0001-from-chars-fallback.patch
-sed \
-  -e 's|AddJsonPackage(NAME reshade DOWNLOAD_ONLY)|set(reshade_SOURCE_DIR reshade)|' \
-  -i CMakeLists.txt
 %if %{without vma}
 mkdir -p VulkanMemoryAllocator
 tar -xf %{S:12} -C VulkanMemoryAllocator --strip-components 1
@@ -300,23 +287,16 @@ tar -xf %{S:12} -C VulkanMemoryAllocator --strip-components 1
 %if %{without xbyak}
 mkdir -p xbyak
 tar -xf %{S:13} -C xbyak --strip-components 1
-sed -e '/find_package/s|xbyak|\0_DISABLED|g' -i ../CMakeLists.txt
 %endif
 mkdir -p jacinth
 tar -xf %{S:14} -C jacinth --strip-components 1
 rm -rf jacinth/externals/pfr
 mkdir zbic
 tar -xf %{S:15} -C zbic --strip-components 1
-%if %{with webservice}
-mkdir -p hydrocarbon
-tar -xf %{S:16} -C hydrocarbon --strip-components 1
-mkdir -p cpp-jwt
-tar -xf %{S:17} -C cpp-jwt --strip-components 1
-%{__scm_apply_patch -p1 -q} -d cpp-jwt -i ../../.patch/cpp-jwt/0001-fix-missing-decl.patch
-sed -e '/find_package/s|cpp-jwt|\0_DISABLED|g' -i ../CMakeLists.txt
-%endif
+%if %{without simpleini}
 mkdir -p simpleini
 tar -xf %{S:19} -C simpleini --strip-components 1
+%endif
 mkdir -p nx_tzdb/tzdb_to_nx
 tar -xf %{S:20} -C nx_tzdb/tzdb_to_nx --strip-components 1
 tar -xf %{S:200} -C nx_tzdb/tzdb_to_nx/externals/tz/tz --strip-components 1
@@ -336,15 +316,13 @@ find . -type f -exec chmod -x {} ';'
 find . -type f -name '*.sh' -exec chmod +x {} ';'
 
 pushd externals
-%if %{with webservice}
-cp -p hydrocarbon/COPYING.md LICENSE.hydrocarbon.md
-cp -p cpp-jwt/LICENSE LICENSE.cpp-jwt
-%endif
 cp -p FidelityFX-FSR/license.txt LICENSE.FidelityFX-FSR
 cp -p jacinth/LICENSE LICENSE.jacinth
 cp -p nx_tzdb/tzdb_to_nx/LICENSE LICENSE.tzdb_to_nx
 cp -p reshade/LICENSE.md LICENSE.reshade.md
+%if %{without simpleini}
 cp -p simpleini/LICENCE.txt LICENSE.simpleini
+%endif
 %if %{without vma}
 cp -p VulkanMemoryAllocator/LICENSE.txt LICENSE.vma
 %endif
@@ -373,9 +351,14 @@ sed \
   -e 's,@TITLE_BAR_FORMAT_RUNNING@,Eden %{?with_snapshot:v%{sver}-%{shortcommit}}%{!?with_snapshot:%{sver}} | {3},g' \
   -i src/common/scm_rev.cpp.in
 
+sed -e '/COMPILE_LANGUAGE/s|Wno-error-all|Wno-error|g' -i src/CMakeLists.txt
+
+sed -e '/add_subdirectory(libusb)/d' -i externals/CMakeLists.txt
+
 sed \
   -e '/find_program/s|GIT git|GIT cp|g' \
-  -e 's|FATAL_ERROR|STATUS|g' \
+%dnl  -e 's|FATAL_ERROR|STATUS|g' \
+  -e '/NX_TZDB_TZ_DIR/s|${NX_TZDB_BASE_DIR}|${tzdb2nx_BINARY_DIR}/externals/tz/tz/usr/share|' \
   -i externals/nx_tzdb/CMakeLists.txt
 
 sed \
@@ -411,12 +394,35 @@ echo 'set_target_properties(yuzu PROPERTIES INTERPROCEDURAL_OPTIMIZATION true)' 
 %endif
   -DYUZU_CHECK_SUBMODULES:BOOL=OFF \
   -DCPM_DOWNLOAD_ALL:BOOL=OFF \
-  -DYUZU_DOWNLOAD_TIME_ZONE_DATA:BOOL=OFF \
+  -DCPM_USE_LOCAL_PACKAGES:BOOL=ON \
+  -DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON \
+  -DFETCHCONTENT_UPDATES_DISCONNECTED:BOOL=ON \
+  -Dreshade_CUSTOM_DIR:PATH:PATH="$(pwd)/externals/reshade" \
+  -Dreshade_FORCE_BUNDLED:BOOL=ON \
+%if %{without vma}
+  -Dvulkan-memory-allocator_CUSTOM_DIR:PATH="$(pwd)/externals/VulkanMemoryAllocator" \
+  -Dvulkan-memory-allocator_FORCE_BUNDLED:BOOL=ON \
+%endif
+%if %{without xbyak}
+  -Dxbyak_CUSTOM_DIR:PATH="$(pwd)/externals/xbyak" \
+  -Dxbyak_FORCE_BUNDLED:BOOL=ON \
+%endif
+  -Djacinth_CUSTOM_DIR:PATH="$(pwd)/externals/jacinth" \
+  -Djacinth_FORCE_BUNDLED:BOOL=ON \
+  -Dzbic_CUSTOM_DIR:PATH="$(pwd)/externals/zbic" \
+  -Dzbic_FORCE_BUNDLED:BOOL=ON \
+%if %{without simpleini}
+  -Dsimpleini_CUSTOM_DIR:PATH="$(pwd)/externals/simpleini" \
+  -Dsimpleini_FORCE_BUNDLED:BOOL=ON \
+%endif
+  -Dboost_headers_CUSTOM_DIR:PATH="$(pwd)/externals/boost-headers" \
+  -Dboost_headers_FORCE_BUNDLED:BOOL=ON \
+  -Dnx_tzdb_CUSTOM_DIR:PATH="$(pwd)/externals/nx_tzdb/tzdb_to_nx" \
+  -Dnx_tzdb_FORCE_BUNDLED:BOOL=ON \
   -DYUZU_ENABLE_PORTABLE:BOOL=OFF \
   -DYUZU_ROOM:BOOL=ON \
   -DYUZU_USE_FASTER_LD:BOOL=OFF \
   -DYUZU_USE_BUNDLED_SDL3:BOOL=OFF \
-  %{!?with_httplib:-DYUZU_USE_SYSTEM_HTTPLIB:BOOL=OFF} \
   -DYUZU_USE_EXTERNAL_VULKAN_UTILITY_LIBRARIES:BOOL=OFF \
   %{?with_ffmpeg:-DYUZU_USE_BUNDLED_FFMPEG:BOOL=OFF} \
   -DYUZU_USE_BUNDLED_LIBUSB:BOOL=OFF \
