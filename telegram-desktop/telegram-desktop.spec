@@ -18,10 +18,18 @@
 %global da_url https://github.com/desktop-app
 %global ltdp_url https://github.com/Layerex/telegram-desktop-patches/raw/%{ltdp_id}
 
-%global vendor_name nova-safe-1.0.0
-%global vendor_hash c0e027d67099d3c4aac4bb373cfb7b4b
-%global vendor_name2 twidget-0.1.0
-%global vendor_hash2 382cc53314398ee8920f5145da258adf
+%global vendor_name2 libprisma-0.1.0
+%global vendor_hash2 c09396f6c044e4b3fcddc63031403f7c
+%global vendor_pkg2 %{vendor_name2}-vendor.tar.xz
+%global vendor_name3 nova-safe-1.0.0
+%global vendor_hash3 63d2d47b1afe6d8f38ae07be50cd7a4a
+%global vendor_pkg3 %{vendor_name3}-vendor.tar.xz
+%global vendor_name4 twidget-0.1.0
+%global vendor_hash4 85b060f50e32640f139937c74e306ebb
+%global vendor_pkg4 %{vendor_name4}-vendor.tar.xz
+%global vendor_name5 widget-sandbox-0.1.0
+%global vendor_hash5 017b04a208be99be49b335f3dc4cb910 
+%global vendor_pkg5 %{vendor_name5}-vendor.tar.xz
 
 %bcond bin 0
 
@@ -49,7 +57,7 @@
 %global cppgir_ver 47cf94f
 
 Name:           telegram-desktop
-Version:        7.5.4
+Version:        7.6.0
 Release:        100%{?dist}
 Summary:        Telegram Desktop official messaging app
 
@@ -82,9 +90,10 @@ Source1:        %{url}/releases/download/v%{version}/tsetup.%{version}.tar.xz
 %endif
 %if %{with vendor}
 # cargo vendor --versioned-dirs && tar --numeric-owner -cvJf ../%%{name}-%%{version}-vendor.tar.xz vendor/
-Source2:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_name}-vendor.tar.xz/%{vendor_hash}/%{vendor_name}-vendor.tar.xz
-Source3:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_name2}-vendor.tar.xz/%{vendor_hash2}/%{vendor_name2}-vendor.tar.xz
-Source4:        %{vendor_name2}-vendor-config.toml
+Source2:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_pkg2}/%{vendor_hash2}/%{vendor_pkg2}
+Source3:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_pkg4}/%{vendor_hash3}/%{vendor_pkg3}
+Source4:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_pkg4}/%{vendor_hash4}/%{vendor_pkg4}
+Source5:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_pkg5}/%{vendor_hash5}/%{vendor_pkg5}
 %endif
 Source20:       thunar-sendto-%{binname}.desktop
 
@@ -282,20 +291,34 @@ cp %{P:1014} .
 rm -rf Telegram/ThirdParty/{QR,dispatch,expected,fcitx5-qt,fcitx-qt5,hime,hunspell,kcoreaddons,kimageformats,lz4,nimf,plasma-wayland-protocols,range-v3,wayland-protocols,xxHash}
 
 %if %{with vendor}
-pushd Telegram/ThirdParty/nova-safe
+pushd Telegram/ThirdParty/libprisma/rust
 tar xf %{S:2}
+%cargo_prep -v vendor
+cat vendor/%{vendor_name2}-vendor-config.toml >> .cargo/config.toml
+popd
+pushd Telegram/ThirdParty/nova-safe
+tar xf %{S:3}
 %cargo_prep -v vendor
 popd
 pushd Telegram/ThirdParty/twidget/rust
-tar xf %{S:3}
+tar xf %{S:4}
 %cargo_prep -v vendor
-cat %{S:4} >> .cargo/config.toml
+cat vendor/%{vendor_name4}-vendor-config.toml >> .cargo/config.toml
+popd
+pushd Telegram/ThirdParty/widget-sandbox/packages/rust
+%cargo_prep -v vendor
 popd
 %else
+pushd Telegram/ThirdParty/libprisma/rust
+%cargo_prep
+popd
 pushd Telegram/ThirdParty/nova-safe
 %cargo_prep
 popd
 pushd Telegram/ThirdParty/twidget/rust
+%cargo_prep
+popd
+pushd Telegram/ThirdParty/widget-sandbox/packages/rust
 %cargo_prep
 popd
 %endif
@@ -433,6 +456,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appname}.desktop
 
 
 %changelog
+* Wed Dec 30 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.6.0-100
+- 7.6.0
+
 * Tue Dec 22 2026 Phantom X <megaphantomx at hotmail dot com> - 1:7.5.4-100
 - 7.5.4
 

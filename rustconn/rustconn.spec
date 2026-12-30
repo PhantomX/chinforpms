@@ -4,14 +4,14 @@
 # Use vendor tarball
 %bcond vendor 1
 
-%global vendor_hash a2be7f8c076cc41bcd89548c1bdb7610
+%global vendor_hash 237cbf388fd47bc3173e3b0d2a6ef96d
 %global vendor_pkg %{name}-%{version}-vendor.tar.xz
 
 %global pkgname RustConn
 %global appname io.github.totoshko88.%{pkgname}
 
 Name:           rustconn
-Version:        0.29.3
+Version:        0.31.0
 Release:        1%{?dist}
 Summary:        Modern connection manager for SSH, RDP, VNC, SPICE and more
 
@@ -24,7 +24,6 @@ Source0:        %{url}/archive/v%{version}/%{pkgname}-%{version}.tar.gz
 # cargo vendor-filterer --versioned-dirs --platform=x86_64-unknown-linux-gnu && tar --numeric-owner -cvJf ../%%{name}-%%{version}-vendor.tar.xz vendor/
 Source1:        https://copr-dist-git.fedorainfracloud.org/repo/pkgs/phantomx/chinforpms/%{name}/%{vendor_pkg}/%{vendor_hash}/%{vendor_pkg}
 %endif
-%dnl Source10:       %{name}-%{version}-vendor-config.toml
 
 ExclusiveArch:  x86_64
 
@@ -60,6 +59,7 @@ Recommends:     openh264-libs%{?_isa}
 %if %{with vendor}
 # for i in * ;do echo "Provides:       bundled(crate(${i%%-*})) = ${i##*-}";done
 Provides:       bundled(crate(adler2)) = 2.0.1
+Provides:       bundled(crate(adler32furious)) = 0.1.2
 Provides:       bundled(crate(aead)) = 0.6.1
 Provides:       bundled(crate(aes)) = 0.8.4
 Provides:       bundled(crate(aes)) = 0.9.4
@@ -77,7 +77,6 @@ Provides:       bundled(crate(anstyle-parse)) = 1.0.1
 Provides:       bundled(crate(anstyle-query)) = 1.1.6
 Provides:       bundled(crate(anstyle-wincon)) = 3.0.12
 Provides:       bundled(crate(ar)) = 0.9.0
-Provides:       bundled(crate(arc-swap)) = 1.9.5
 Provides:       bundled(crate(argon2)) = 0.6.0
 Provides:       bundled(crate(arrayref)) = 0.3.9
 Provides:       bundled(crate(arrayvec)) = 0.7.9
@@ -85,12 +84,11 @@ Provides:       bundled(crate(ashpd)) = 0.14.3
 Provides:       bundled(crate(asn1-rs)) = 0.7.2
 Provides:       bundled(crate(asn1-rs-derive)) = 0.6.0
 Provides:       bundled(crate(asn1-rs-impl)) = 0.2.0
-Provides:       bundled(crate(async-broadcast)) = 0.7.2
 Provides:       bundled(crate(async-channel)) = 2.5.0
 Provides:       bundled(crate(async-dnssd)) = 0.5.1
 Provides:       bundled(crate(async_io_stream)) = 0.3.3
 Provides:       bundled(crate(async-recursion)) = 1.2.0
-Provides:       bundled(crate(async-trait)) = 0.1.92
+Provides:       bundled(crate(async-trait)) = 0.1.95
 Provides:       bundled(crate(atomic-polyfill)) = 1.0.3
 Provides:       bundled(crate(atomic-waker)) = 1.1.2
 Provides:       bundled(crate(autocfg)) = 1.5.2
@@ -102,7 +100,7 @@ Provides:       bundled(crate(base64)) = 0.23.1
 Provides:       bundled(crate(base64ct)) = 1.8.3
 Provides:       bundled(crate(bit_field)) = 0.10.4
 Provides:       bundled(crate(bitflags)) = 1.3.2
-Provides:       bundled(crate(bitflags)) = 2.13.2
+Provides:       bundled(crate(bitflags)) = 2.13.3
 Provides:       bundled(crate(bit-set)) = 0.11.1
 Provides:       bundled(crate(bit-vec)) = 0.10.2
 Provides:       bundled(crate(bit-vec)) = 0.9.1
@@ -127,7 +125,7 @@ Provides:       bundled(crate(cairo-rs)) = 0.22.11
 Provides:       bundled(crate(cairo-sys-rs)) = 0.22.9
 Provides:       bundled(crate(cast)) = 0.3.0
 Provides:       bundled(crate(cbc)) = 0.2.1
-Provides:       bundled(crate(cc)) = 1.15.0
+Provides:       bundled(crate(cc)) = 1.16.0
 Provides:       bundled(crate(cfg_aliases)) = 0.2.2
 Provides:       bundled(crate(cfg-expr)) = 0.20.11
 Provides:       bundled(crate(cfg-if)) = 1.0.5
@@ -180,10 +178,10 @@ Provides:       bundled(crate(csv)) = 1.4.0
 Provides:       bundled(crate(csv-core)) = 0.1.13
 Provides:       bundled(crate(ctr)) = 0.10.1
 Provides:       bundled(crate(ctutils)) = 0.4.9
-Provides:       bundled(crate(curve25519-dalek)) = 5.1.0
+Provides:       bundled(crate(curve25519-dalek)) = 5.1.1
 Provides:       bundled(crate(curve25519-dalek-derive)) = 0.1.1
 Provides:       bundled(crate(dasp_sample)) = 0.11.0
-Provides:       bundled(crate(data-encoding)) = 2.11.1
+Provides:       bundled(crate(data-encoding)) = 2.12.0
 Provides:       bundled(crate(data-url)) = 0.3.2
 Provides:       bundled(crate(deflate64)) = 0.1.12
 Provides:       bundled(crate(der)) = 0.8.3
@@ -207,8 +205,6 @@ Provides:       bundled(crate(ed25519-dalek)) = 3.0.0
 Provides:       bundled(crate(either)) = 1.19.0
 Provides:       bundled(crate(elliptic-curve)) = 0.14.3
 Provides:       bundled(crate(endi)) = 1.1.1
-Provides:       bundled(crate(enumflags2)) = 0.7.12
-Provides:       bundled(crate(enumflags2_derive)) = 0.7.12
 Provides:       bundled(crate(equivalent)) = 1.0.3
 Provides:       bundled(crate(errno)) = 0.3.15
 Provides:       bundled(crate(euclid)) = 0.22.14
@@ -219,7 +215,7 @@ Provides:       bundled(crate(fdeflate)) = 0.3.7
 Provides:       bundled(crate(fearless_simd)) = 1.4.0
 Provides:       bundled(crate(ff)) = 0.14.0
 Provides:       bundled(crate(fiat-crypto)) = 0.3.0
-Provides:       bundled(crate(field-offset)) = 0.3.7
+Provides:       bundled(crate(field-offset)) = 0.3.8
 Provides:       bundled(crate(filetime)) = 0.2.30
 Provides:       bundled(crate(filtra)) = 0.1.1
 Provides:       bundled(crate(filtra_core)) = 0.1.1
@@ -227,7 +223,7 @@ Provides:       bundled(crate(filtra_kernels)) = 0.1.1
 Provides:       bundled(crate(filtra_types)) = 0.1.1
 Provides:       bundled(crate(find-msvc-tools)) = 0.1.18
 Provides:       bundled(crate(flagset)) = 0.4.7
-Provides:       bundled(crate(flate2)) = 1.1.11
+Provides:       bundled(crate(flate2)) = 1.2.0
 Provides:       bundled(crate(float-cmp)) = 0.9.0
 Provides:       bundled(crate(fnv)) = 1.0.7
 Provides:       bundled(crate(foldhash)) = 0.2.0
@@ -243,7 +239,6 @@ Provides:       bundled(crate(futures-channel)) = 0.3.34
 Provides:       bundled(crate(futures-core)) = 0.3.34
 Provides:       bundled(crate(futures-executor)) = 0.3.34
 Provides:       bundled(crate(futures-io)) = 0.3.34
-Provides:       bundled(crate(futures-lite)) = 2.7.0
 Provides:       bundled(crate(futures-macro)) = 0.3.34
 Provides:       bundled(crate(futures-sink)) = 0.3.34
 Provides:       bundled(crate(futures-task)) = 0.3.34
@@ -356,12 +351,12 @@ Provides:       bundled(crate(jni-sys)) = 0.3.1
 Provides:       bundled(crate(jni-sys)) = 0.4.1
 Provides:       bundled(crate(jni-sys-macros)) = 0.4.1
 Provides:       bundled(crate(jobserver)) = 0.1.36
-Provides:       bundled(crate(js-sys)) = 0.3.107
+Provides:       bundled(crate(js-sys)) = 0.3.108
 Provides:       bundled(crate(keccak)) = 0.2.4
 Provides:       bundled(crate(keyboard-types)) = 0.8.3
 Provides:       bundled(crate(kqueue)) = 1.2.1
 Provides:       bundled(crate(kqueue-sys)) = 1.1.2
-Provides:       bundled(crate(ksni)) = 0.3.9
+Provides:       bundled(crate(ksni)) = 0.4.0
 Provides:       bundled(crate(kurbo)) = 0.13.2
 Provides:       bundled(crate(lazy_static)) = 1.5.1
 Provides:       bundled(crate(libadwaita)) = 0.9.2
@@ -409,8 +404,8 @@ Provides:       bundled(crate(num-complex)) = 0.4.6
 Provides:       bundled(crate(num-conv)) = 0.2.2
 Provides:       bundled(crate(num-derive)) = 0.4.2
 Provides:       bundled(crate(num-derive)) = 0.5.1
-Provides:       bundled(crate(num_enum)) = 0.7.6
-Provides:       bundled(crate(num_enum_derive)) = 0.7.6
+Provides:       bundled(crate(num_enum)) = 0.7.7
+Provides:       bundled(crate(num_enum_derive)) = 0.7.7
 Provides:       bundled(crate(num-integer)) = 0.1.47
 Provides:       bundled(crate(num-iter)) = 0.1.46
 Provides:       bundled(crate(num-rational)) = 0.4.2
@@ -453,7 +448,7 @@ Provides:       bundled(crate(pango)) = 0.22.9
 Provides:       bundled(crate(pango-sys)) = 0.22.11
 Provides:       bundled(crate(parking)) = 2.2.1
 Provides:       bundled(crate(password-hash)) = 0.6.1
-Provides:       bundled(crate(pastey)) = 0.2.3
+Provides:       bundled(crate(pastey)) = 0.2.4
 Provides:       bundled(crate(pbkdf2)) = 0.13.0
 Provides:       bundled(crate(pem)) = 3.0.6
 Provides:       bundled(crate(pem-rfc7468)) = 1.0.0
@@ -483,7 +478,7 @@ Provides:       bundled(crate(ppmd-rust)) = 1.6.0
 Provides:       bundled(crate(ppv-lite86)) = 0.2.21
 Provides:       bundled(crate(primefield)) = 0.14.0
 Provides:       bundled(crate(primeorder)) = 0.14.0
-Provides:       bundled(crate(proc-macro2)) = 1.0.107
+Provides:       bundled(crate(proc-macro2)) = 1.0.113
 Provides:       bundled(crate(proc-macro-crate)) = 3.5.0
 Provides:       bundled(crate(proptest)) = 1.12.0
 Provides:       bundled(crate(quick-error)) = 1.2.3
@@ -523,9 +518,9 @@ Provides:       bundled(crate(rgb)) = 0.8.53
 Provides:       bundled(crate(ring)) = 0.17.14
 Provides:       bundled(crate(roff)) = 1.1.1
 Provides:       bundled(crate(roxmltree)) = 0.21.3
-Provides:       bundled(crate(rpassword)) = 7.5.5
+Provides:       bundled(crate(rpassword)) = 8.0.0
 Provides:       bundled(crate(rsa)) = 0.10.0
-Provides:       bundled(crate(rtoolbox)) = 0.0.7
+Provides:       bundled(crate(rtoolbox)) = 0.0.8
 Provides:       bundled(crate(rustc-hash)) = 2.1.5
 Provides:       bundled(crate(rustc_version)) = 0.4.1
 Provides:       bundled(crate(rusticata-macros)) = 4.1.0
@@ -574,6 +569,7 @@ Provides:       bundled(crate(simd_cesu8)) = 1.2.1
 Provides:       bundled(crate(simdutf8)) = 0.1.5
 Provides:       bundled(crate(simplecss)) = 0.2.2
 Provides:       bundled(crate(siphasher)) = 1.0.6
+Provides:       bundled(crate(sirocco)) = 0.4.3
 Provides:       bundled(crate(skrifa)) = 0.50.0
 Provides:       bundled(crate(slab)) = 0.4.12
 Provides:       bundled(crate(slotmap)) = 1.1.1
@@ -592,7 +588,7 @@ Provides:       bundled(crate(strsim)) = 0.11.1
 Provides:       bundled(crate(subtle)) = 2.6.1
 Provides:       bundled(crate(svgtypes)) = 0.16.2
 Provides:       bundled(crate(syn)) = 2.0.119
-Provides:       bundled(crate(syn)) = 3.0.10
+Provides:       bundled(crate(syn)) = 3.0.12
 Provides:       bundled(crate(sync_wrapper)) = 1.0.3
 Provides:       bundled(crate(synstructure)) = 0.13.2
 Provides:       bundled(crate(synstructure)) = 0.14.0
@@ -606,9 +602,9 @@ Provides:       bundled(crate(target-lexicon)) = 0.13.5
 Provides:       bundled(crate(temp-dir)) = 0.1.16
 Provides:       bundled(crate(tempfile)) = 3.27.0
 Provides:       bundled(crate(thiserror)) = 1.0.69
-Provides:       bundled(crate(thiserror)) = 2.0.24
+Provides:       bundled(crate(thiserror)) = 2.0.27
 Provides:       bundled(crate(thiserror-impl)) = 1.0.69
-Provides:       bundled(crate(thiserror-impl)) = 2.0.24
+Provides:       bundled(crate(thiserror-impl)) = 2.0.27
 Provides:       bundled(crate(thread_local)) = 1.1.10
 Provides:       bundled(crate(time)) = 0.3.55
 Provides:       bundled(crate(time-core)) = 0.1.9
@@ -620,7 +616,7 @@ Provides:       bundled(crate(tinytemplate)) = 1.2.1
 Provides:       bundled(crate(tinyvec)) = 1.13.3
 Provides:       bundled(crate(tls_codec)) = 0.4.2
 Provides:       bundled(crate(tls_codec_derive)) = 0.4.2
-Provides:       bundled(crate(tokio)) = 1.55.0
+Provides:       bundled(crate(tokio)) = 1.55.1
 Provides:       bundled(crate(tokio-macros)) = 2.7.2
 Provides:       bundled(crate(tokio-native-tls)) = 0.3.1
 Provides:       bundled(crate(tokio-rustls)) = 0.26.6
@@ -676,16 +672,16 @@ Provides:       bundled(crate(walkdir)) = 2.5.1
 Provides:       bundled(crate(want)) = 0.3.2
 Provides:       bundled(crate(wasi-0.11.1+wasi-snapshot)) = preview1
 Provides:       bundled(crate(wasip2-1.0.4+wasi)) = 0.2.12
-Provides:       bundled(crate(wasm-bindgen)) = 0.2.130
-Provides:       bundled(crate(wasm-bindgen-futures)) = 0.4.80
-Provides:       bundled(crate(wasm-bindgen-macro)) = 0.2.130
-Provides:       bundled(crate(wasm-bindgen-macro-support)) = 0.2.130
-Provides:       bundled(crate(wasm-bindgen-shared)) = 0.2.130
+Provides:       bundled(crate(wasm-bindgen)) = 0.2.131
+Provides:       bundled(crate(wasm-bindgen-futures)) = 0.4.81
+Provides:       bundled(crate(wasm-bindgen-macro)) = 0.2.131
+Provides:       bundled(crate(wasm-bindgen-macro-support)) = 0.2.131
+Provides:       bundled(crate(wasm-bindgen-shared)) = 0.2.131
 Provides:       bundled(crate(wasm-streams)) = 0.5.0
 Provides:       bundled(crate(webkit6)) = 0.6.1
 Provides:       bundled(crate(webkit6-sys)) = 0.6.0
 Provides:       bundled(crate(webpki-root-certs)) = 1.0.12
-Provides:       bundled(crate(web-sys)) = 0.3.107
+Provides:       bundled(crate(web-sys)) = 0.3.108
 Provides:       bundled(crate(web-time)) = 1.1.0
 Provides:       bundled(crate(weezl)) = 0.1.12
 Provides:       bundled(crate(wide)) = 0.7.33
@@ -742,11 +738,8 @@ Provides:       bundled(crate(yasna)) = 0.6.0
 Provides:       bundled(crate(yoke)) = 0.8.4
 Provides:       bundled(crate(yoke-derive)) = 0.8.4
 Provides:       bundled(crate(yuv)) = 0.8.23
-Provides:       bundled(crate(zbus)) = 5.19.0
-Provides:       bundled(crate(zbus)) = 6.8.0
-Provides:       bundled(crate(zbus_macros)) = 5.19.0
-Provides:       bundled(crate(zbus_macros)) = 6.8.0
-Provides:       bundled(crate(zbus_names)) = 4.3.5
+Provides:       bundled(crate(zbus)) = 6.9.0
+Provides:       bundled(crate(zbus_macros)) = 6.9.0
 Provides:       bundled(crate(zbus_utils)) = 6.2.0
 Provides:       bundled(crate(zcheapstr)) = 1.4.0
 Provides:       bundled(crate(zerocopy)) = 0.8.66
@@ -763,7 +756,7 @@ Provides:       bundled(crate(zgvariant_derive)) = 2.0.0
 Provides:       bundled(crate(zip)) = 9.10.1
 Provides:       bundled(crate(zlib-rs)) = 0.6.10
 Provides:       bundled(crate(zmij)) = 1.0.23
-Provides:       bundled(crate(zocket)) = 0.2.1
+Provides:       bundled(crate(zocket)) = 0.2.3
 Provides:       bundled(crate(zopfli)) = 0.8.4
 Provides:       bundled(crate(zoter)) = 0.3.0
 Provides:       bundled(crate(zruntime)) = 0.2.5
@@ -772,9 +765,6 @@ Provides:       bundled(crate(zstd-safe)) = 8.5.0
 Provides:       bundled(crate(zstd-sys)) = 2.2.1+zstd.1.6.0
 Provides:       bundled(crate(zune-core)) = 0.5.6
 Provides:       bundled(crate(zune-jpeg)) = 0.5.19
-Provides:       bundled(crate(zvariant)) = 5.15.1
-Provides:       bundled(crate(zvariant_derive)) = 5.15.1
-Provides:       bundled(crate(zvariant_utils)) = 4.2.0
 %endif
 
 
@@ -899,6 +889,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{appname}.met
 
 
 %changelog
+* Tue Dec 29 2026 Phantom X <megaphantomx at hotmail dot com> - 0.31.0-1
+- 0.31.0
+
 * Fri Dec 25 2026 Phantom X <megaphantomx at hotmail dot com> - 0.29.3-1
 - 0.29.3
 
