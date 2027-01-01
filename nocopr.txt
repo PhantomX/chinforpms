@@ -87,7 +87,7 @@ rpcs3
 rustdesk
 rustdesk-server
 rusty-psn
-ryujinx
+-ryujinx
 snes9x
 softmaker-office
 -soulseekqt

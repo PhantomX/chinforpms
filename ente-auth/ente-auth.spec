@@ -9,7 +9,7 @@
 %global appname enteauth
 
 Name:           ente-auth
-Version:        4.4.26
+Version:        4.4.27
 Release:        1%{?dist}
 Summary:        2FA app with free end-to-end encrypted backup and sync
 
@@ -69,10 +69,15 @@ XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 APP_USER_FLAGS_FILE="${XDG_CONFIG_HOME}/%{appname}-userflags.conf"
 APP_USER_FLAGS=()
 if [[ -r "${APP_USER_FLAGS_FILE}" ]]; then
-  while read -r param
-  do
-    APP_USER_FLAGS+=("$(eval "echo ${param}")")
-  done < <(LANG=C grep '^-' "${APP_USER_FLAGS_FILE}" | tr -d \'\")
+  args=()
+  while IFS= read -r param || [[ -n "${param}" ]]; do
+    [[ "${param}" =~ ^[[:space:]]*(#|$) ]] && continue
+    line="${param//;/}"
+    eval "args=(${param})"
+    APP_USER_FLAGS+=("${args[@]}")
+  done < "${APP_USER_FLAGS_FILE}"
+  unset args
+  unset param
 else
   if [ -w "${XDG_CONFIG_HOME}" ] ; then
     cat > "${APP_USER_FLAGS_FILE}" <<'EOF'
@@ -84,7 +89,7 @@ fi
 
 LD_LIBRARY_PATH="${APP_PATH}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export LD_LIBRARY_PATH
-exec "${APP_PATH}/${APP_NAME}" "$@"
+exec "${APP_PATH}/${APP_NAME}" "${APP_USER_FLAGS[@]}" "$@"
 SEOF
 
 chrpath -k -d usr/share/%{appname}/%{appname}
@@ -137,6 +142,9 @@ done
 
 
 %changelog
+* Wed Dec 30 2026 Phantom X <megaphantomx at hotmail dot com> - 4.4.27-1
+- 4.4.27
+
 * Thu Nov 05 2026 Phantom X <megaphantomx at hotmail dot com> - 4.4.26-1
 - 4.4.26
 

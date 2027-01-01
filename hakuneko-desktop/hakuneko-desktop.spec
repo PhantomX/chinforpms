@@ -8,7 +8,7 @@
 
 %global real_name hakuneko
 %global vc_date 260903T1833
-%global vc_url https://github.com/manga-download/%{real_name}
+%global vc_url https://github.com/manga-download/haruneko
 %global vc_id 75349a2e07e369335c959bf9cbd91670882ca9c1
 
 Name:           %{real_name}-desktop
@@ -78,10 +78,15 @@ XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 APP_USER_FLAGS_FILE="${XDG_CONFIG_HOME}/${APP_NAME}-userflags.conf"
 APP_USER_FLAGS=()
 if [[ -r "${APP_USER_FLAGS_FILE}" ]]; then
-  while read -r param
-  do
-    APP_USER_FLAGS+=("${param}")
-  done < <(LANG=C grep '^-' "${APP_USER_FLAGS_FILE}" | tr -d \'\")
+  args=()
+  while IFS= read -r param || [[ -n "${param}" ]]; do
+    [[ "${param}" =~ ^[[:space:]]*(#|$) ]] && continue
+    line="${param//;/}"
+    eval "args=(${param})"
+    APP_USER_FLAGS+=("${args[@]}")
+  done < "${APP_USER_FLAGS_FILE}"
+  unset args
+  unset param
 else
   if [ -w "${XDG_CONFIG_HOME}" ] ; then
     cat > "${APP_USER_FLAGS_FILE}" <<'EOF'
@@ -93,7 +98,7 @@ fi
 
 LD_LIBRARY_PATH="${APP_PATH}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export LD_LIBRARY_PATH
-exec "${APP_PATH}/${APP_NAME}" ${APP_USER_FLAGS:+"${APP_USER_FLAGS[@]}"} "$@"
+exec "${APP_PATH}/${APP_NAME}" "${APP_USER_FLAGS[@]}" "$@"
 EORF
 
 cat > %{name}.desktop <<'EOF'

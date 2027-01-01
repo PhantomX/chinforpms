@@ -1,8 +1,8 @@
 %global vc_url  https://git.dec05eba.com/%{name}
 
 Name:           gpu-screen-recorder-notification
-Version:        1.3.11
-Release:        1%{dist}
+Version:        1.3.12
+Release:        1%{?dist}
 Summary:        A notification in the style of ShadowPlay
 
 License:        GPL-3.0-or-later
@@ -61,6 +61,9 @@ sed -e '/licenses_path/d' -i meson.build
 
 
 %changelog
+* Thu Dec 31 2026 Phantom X <megaphantomx at hotmail dot com> - 1.3.12-1
+- 1.3.12
+
 * Wed Dec 02 2026 Phantom X <megaphantomx at hotmail dot com> - 1.3.11-1
 - 1.3.11
 

@@ -1,8 +1,8 @@
 %global vc_url  https://git.dec05eba.com/%{name}
 
 Name:           gpu-screen-recorder-ui
-Version:        2.0.1
-Release:        1%{dist}
+Version:        2.0.6
+Release:        1%{?dist}
 Summary:        A fullscreen overlay UI for GPU Screen Recorder
 
 License:        GPL-3.0-or-later
@@ -91,8 +91,6 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/gpu-screen-recorder.d
 %{_bindir}/gsr-ui
 %{_bindir}/gsr-ui-cli
 %{_bindir}/gsr-wayland-bridge
-%{_libexecdir}/gsr-ui/gsr-gnome-helper
-%{_libexecdir}/gsr-ui/gsr-kwin-helper
 %{_libexecdir}/gsr-ui/gsr-video-editor
 %{_libexecdir}/gsr-ui/gsr-video-metadata
 %{_libexecdir}/gsr-ui/gsr-video-player
@@ -104,6 +102,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/gpu-screen-recorder.d
 
 
 %changelog
+* Thu Dec 31 2026 Phantom X <megaphantomx at hotmail dot com> - 2.0.6-1
+- 2.0.6
+
 * Wed Dec 02 2026 Phantom X <megaphantomx at hotmail dot com> - 2.0.1-1
 - 2.0.1
 
